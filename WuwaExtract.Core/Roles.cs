@@ -1081,6 +1081,14 @@ public static class Roles
 
     /// <summary>The .uasset files whose path starts with the prefix. Below Character/ from a sorted list made once per provider:
     /// going through every file name of the game takes a noticeable time, and the picker asks on each click.</summary>
+    /// <summary>The gameplay anim blueprints directly in a model's folder (with its closing slash): ABP_&lt;model&gt;_PC, whose name does
+    /// not always follow the model's.</summary>
+    public static IEnumerable<string> GameplayAnimBlueprints(IFileProvider prov, string folder) =>
+        AssetsBelow(prov, folder + "ABP_").Select(k => k.Substring(0, k.Length - ".uasset".Length))
+            .Where(p => p.IndexOf('/', folder.Length) < 0 && p.EndsWith("_PC", StringComparison.OrdinalIgnoreCase)
+                        && !p.Substring(folder.Length).StartsWith("ABP_Team_", StringComparison.OrdinalIgnoreCase)
+                        && !p.Substring(folder.Length).StartsWith("ABP_Performance_", StringComparison.OrdinalIgnoreCase));
+
     static IEnumerable<string> AssetsBelow(IFileProvider prov, string prefix)
     {
         if (!prefix.StartsWith(CharacterRoot, StringComparison.OrdinalIgnoreCase))

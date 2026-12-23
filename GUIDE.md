@@ -165,6 +165,7 @@ FModel's explorer is still there behind the Studio. It's built when you first ne
 ## Troubleshooting
 
 - **Blender finds no animations.** Export the character again with **All animations** ticked.
+- **Blender shows no Physics panel for a character.** The character was exported with a version before 4.4.4-wuwa.4. Export it again with **All animations** off, into the same folder, then select its armature in Blender. You don't have to import it again.
 - **The Studio stays on the loading ring.** The game files are still loading, which can take a minute on a slow drive. If something is wrong, the start page says what it is, with buttons to try again or choose another game folder.
 - **"The game files are still locked".** The Studio could not get the right keys. Check your internet connection and firewall, then press **Try again**. After a game update it can take a while until the new keys are available. Version 4.4.4-wuwa.1 shows "There is no game file with the path ... db_role.db" instead: install the newest version.
 - **Characters list is empty or old.** Close the Studio and open Characters again; the list rebuilds after a game update.

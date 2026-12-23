@@ -405,6 +405,37 @@ public class ChainExtractor
 
     public Attachment CharacterMesh;   // the BP's body (CharacterMesh0); its mesh is walked only with ChainOptions.IncludeBody
 
+    readonly HashSet<string> physicsFolders = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The chain physics (hair, skirt, ribbons) of a playable character's model: the gameplay anim blueprints beside its Model
+    /// folder (ABP_*_PC; not the role screen's ABP_Team_ or a cutscene's ABP_Performance_) and the curves their KawaiiPhysics nodes
+    /// name, as JSON. The add-on's Physics panel needs them. Nothing else of the blueprint is followed.</summary>
+    public ChainExtractor RunPhysics(string mesh)
+    {
+        int model = mesh?.IndexOf("/Model/", StringComparison.OrdinalIgnoreCase) ?? -1;
+        if (model < 0 || !mesh.Contains("/Character/Role/", StringComparison.OrdinalIgnoreCase)) return this;
+        string folder = mesh.Substring(0, model + 1);
+        if (!physicsFolders.Add(folder)) return this;
+        foreach (var abp in Roles.GameplayAnimBlueprints(prov, folder).ToList())
+        {
+            JArray exports;
+            Run(abp, mesh);
+            try { exports = ExportsOf(abp, mesh); }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception e) { Errors.Add(new ErrorItem(abp, mesh, e.GetType().Name + ": " + e.Message)); continue; }
+            if (exports == null) continue;
+            var curves = exports.OfType<JObject>().Select(o => o["Properties"]).OfType<JObject>().SelectMany(p => p.Properties())
+                .Where(p => p.Name.StartsWith("AnimGraphNode_KawaiiPhysics", StringComparison.Ordinal) && p.Value is JObject)
+                .SelectMany(p => ((JObject)p.Value).Descendants().OfType<JObject>())
+                .Where(r => ((string)(r["ObjectName"] as JValue) ?? "").StartsWith("CurveFloat'", StringComparison.Ordinal))
+                .Select(r => Rules.Normalize((string)r["ObjectPath"] ?? "", out _)).Where(c => c != null)
+                .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            foreach (var c in curves) Run(c, abp);
+            opt.Log?.Invoke($"chain physics {abp}: {curves.Count} curves");
+        }
+        return this;
+    }
+
     /// <summary>Character/monster BP: export it, read the mesh components it attaches by default, then walk each mesh
     /// (materials, parent chain, textures) like any other root. Results land in Attachments.</summary>
     public ChainExtractor RunBlueprint(string bp)
@@ -429,6 +460,7 @@ public class ChainExtractor
             // the add-on lists and imports
             if (CharacterMesh.Mesh.Contains("/Character/Role/", StringComparison.OrdinalIgnoreCase) &&
                 Roles.ModelParts(prov, CharacterMesh.Mesh).Full is { } whole && !whole.Equals(CharacterMesh.Mesh, StringComparison.OrdinalIgnoreCase)) Run(whole);
+            RunPhysics(CharacterMesh.Mesh);
         }
         foreach (var mesh in found.Select(a => a.Mesh).Distinct(StringComparer.OrdinalIgnoreCase))
             Run(mesh);

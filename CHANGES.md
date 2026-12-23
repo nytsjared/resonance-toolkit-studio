@@ -45,6 +45,7 @@ The export code behind the Studio, also usable from the command line.
 - **Game tables**: the tables whose layout changed in 4.0 are read again (characters, areas, instance levels, entity templates and quests, which are single files now), and texts split over two parts are joined.
 - **Patches**: when several patch folders are installed, files are taken in the game's own order, so an older patch no longer hides a newer file.
 - **Characters built from pieces** (Calcharo, Carlotta, Denia, Lupa, Rebecca, Zani): the export includes the complete model beside the pieces.
+- **Hair and cloth physics**: a playable character's export includes the physics settings that the add-on's Physics panel needs.
 - **Characters**: the new characters with their names, icons and props. Characters without an entry in the role table get their name from the dialogue texts where possible.
 - **The mech**: listed under Utilities and shown with its real armour, materials and paint. Exporting it with its body writes `WW_MechDIY.json` (parts, colours and presets), its icons and every part.
 - **New Federation**: the new region appears in World assets and Map export. Build map data also indexes the regions a map places.

@@ -108,7 +108,7 @@ public static class ChainExport
             files.Add(Path.GetFileName(Outputs.WriteAttachments(ex, exportRoot, bp)));
         }
         if (req.Body && !look)
-            foreach (var m in req.Meshes ?? Array.Empty<string>()) { ex.Step++; ex.Run(m); }
+            foreach (var m in req.Meshes ?? Array.Empty<string>()) { ex.Step++; ex.Run(m); ex.RunPhysics(m); }
         if (req.Body && look)
         {   // the look: its setup JSON at its own path, every mesh (with the materials the mesh binds) and the setup's own materials
             ex.Step++;
