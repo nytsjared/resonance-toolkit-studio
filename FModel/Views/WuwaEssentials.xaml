@@ -1,0 +1,241 @@
+<!-- ==== WuWa Studio: essentials (a mode of the WuWa Studio window, not upstream FModel; see WUWA_INTEGRATION.md). Hosted by WuwaStudio. ====
+     What the add-on needs besides the models: its shader textures and tables, the asset-library pictures, and the jobs to run after a
+     game update. Same layout as the other modes: sections on the left, the section's choices in the middle, the run on the right. -->
+<UserControl x:Class="FModel.Views.WuwaEssentials"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adonisUi="clr-namespace:AdonisUI;assembly=AdonisUI"
+             xmlns:v="clr-namespace:FModel.Views">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/WuwaPickerStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="EssPageTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+            </Style>
+            <Style x:Key="EssLead" TargetType="TextBlock" BasedOn="{StaticResource PickerSecondary}">
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="MaxWidth" Value="1100" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+            </Style>
+            <Style x:Key="EssStepTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+            </Style>
+            <Style x:Key="EssSectionItem" TargetType="ListBoxItem" BasedOn="{StaticResource PickerSourceItem}">
+                <Setter Property="Height" Value="54" />
+                <Setter Property="Padding" Value="6 0 8 0" />
+            </Style>
+            <Style x:Key="EssHeader" TargetType="TextBlock" BasedOn="{StaticResource PickerSectionHeader}">
+                <Setter Property="Margin" Value="0 0 0 4" />
+            </Style>
+            <Style x:Key="EssCheck" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+                <Setter Property="Margin" Value="0 6 0 0" />
+                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="252" MinWidth="200" />
+            <ColumnDefinition Width="6" />
+            <ColumnDefinition Width="*" MinWidth="360" />
+            <ColumnDefinition Width="6" />
+            <ColumnDefinition Width="400" MinWidth="320" />
+        </Grid.ColumnDefinitions>
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent" />
+        <GridSplitter Grid.Column="3" Width="6" HorizontalAlignment="Stretch" Background="Transparent" />
+
+        <!-- ======== left: the sections ======== -->
+        <DockPanel Grid.Column="0" Background="{DynamicResource StudioBand}">
+            <TextBlock DockPanel.Dock="Top" Text="For the add-on" Style="{StaticResource PickerSectionHeader}" Margin="12 12 8 4" />
+            <ListBox x:Name="Sections" DockPanel.Dock="Top" SelectionChanged="OnSection" HorizontalContentAlignment="Stretch"
+                     Background="Transparent" BorderThickness="0" ItemContainerStyle="{StaticResource EssSectionItem}"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled" Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}">
+                <ListBoxItem Tag="shader">
+                    <DockPanel Height="44">
+                        <v:GameGlyph Style="{DynamicResource StudioChromeIcon}" Fallback="sparkle" Width="20" Height="20" Margin="2 0 11 0" VerticalAlignment="Center" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Shader assets and tables" FontSize="12.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="ShaderSub" Text="textures, atlases, weathers, names" Style="{StaticResource PickerSecondary}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </DockPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="thumbs">
+                    <DockPanel Height="44">
+                        <v:GameGlyph Style="{DynamicResource StudioChromeIcon}" Fallback="grid4" Width="20" Height="20" Margin="2 0 11 0" VerticalAlignment="Center" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Thumbnails" FontSize="12.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="ThumbSub" Text="pictures for the asset library" Style="{StaticResource PickerSecondary}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </DockPanel>
+                </ListBoxItem>
+                <ListBoxItem Tag="update">
+                    <DockPanel Height="44">
+                        <v:GameGlyph Style="{DynamicResource StudioChromeIcon}" Fallback="gear" Width="20" Height="20" Margin="2 0 11 0" VerticalAlignment="Center" />
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="After a game update" FontSize="12.5" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                            <TextBlock x:Name="UpdateSub" Text="check, timings, old exports" Style="{StaticResource PickerSecondary}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </DockPanel>
+                </ListBoxItem>
+            </ListBox>
+            <Border />
+        </DockPanel>
+
+        <!-- ======== middle: the section's choices ======== -->
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="32 18 48 24" MaxWidth="1100" HorizontalAlignment="Left">
+                <!-- shader assets and tables -->
+                <StackPanel x:Name="ShaderPage">
+                    <TextBlock Text="Shader assets and tables" Style="{StaticResource EssPageTitle}" />
+                    <TextBlock Style="{StaticResource EssLead}" Margin="0 4 0 0"
+                               Text="The shared textures, atlases and data the add-on's shaders read, and the name lists it labels models with. Parts left unticked keep what an earlier run wrote." />
+                    <Border Style="{StaticResource PickerRule}" Margin="0 16 0 10" />
+                    <TextBlock Text="The add-on's list" Style="{StaticResource EssHeader}" />
+                    <DockPanel Margin="0 6 0 0" LastChildFill="True">
+                        <Button DockPanel.Dock="Right" x:Name="ListButton" Style="{StaticResource PickerLinkButton}" Content="Change…" Click="OnPickList" Margin="8 0 0 0"
+                                ToolTip="The add-on's shader asset list (ww_setup/data/shader_assets.json)" />
+                        <TextBlock x:Name="ListText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="12.5" Opacity="0.8" />
+                    </DockPanel>
+                    <TextBlock Text="Parts" Style="{StaticResource EssHeader}" Margin="0 18 0 0" />
+                    <StackPanel x:Name="ShaderChoices" Margin="0 2 0 0" />
+                    <CheckBox x:Name="NamesBox" Style="{StaticResource EssCheck}" Margin="0 10 0 0"
+                              Content="Model names · model, monster and weapon lists" />
+                    <TextBlock Style="{StaticResource PickerSecondary}" TextWrapping="Wrap" Margin="22 0 0 0"
+                               Text="Read from the game's tables, always in English, with the icons of the exported models and of all bikes, mechs and accessories; takes a few minutes." />
+                </StackPanel>
+
+                <!-- thumbnails -->
+                <StackPanel x:Name="ThumbPage" Visibility="Collapsed">
+                    <TextBlock Text="Thumbnails" Style="{StaticResource EssPageTitle}" />
+                    <TextBlock Style="{StaticResource EssLead}" Margin="0 4 0 0"
+                               Text="Flat base-colour pictures (256 x 256) of the exported models, for the add-on's asset library. Written to the Exports folder, in UI&#x2060;\&#x2060;Thumbnails." />
+                    <Border Style="{StaticResource PickerRule}" Margin="0 16 0 10" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource PickerLinkButton}" Content="None" Click="OnThumbNone" />
+                        <Button DockPanel.Dock="Right" Style="{StaticResource PickerLinkButton}" Content="All" Click="OnThumbAll" Margin="0 0 4 0" />
+                        <TextBlock Text="Groups" Style="{StaticResource EssHeader}" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <StackPanel x:Name="ThumbGroups" Margin="0 2 0 0" />
+                    <TextBlock Text="Options" Style="{StaticResource EssHeader}" Margin="0 18 0 0" />
+                    <CheckBox x:Name="ChangedBox" Style="{StaticResource EssCheck}" IsChecked="True" Content="Only missing or changed" Checked="OnThumbOption" Unchecked="OnThumbOption"
+                              ToolTip="Skip an entry whose picture exists and whose meshes, materials and textures are the ones it was drawn from" />
+                    <CheckBox x:Name="IconsBox" Style="{StaticResource EssCheck}" Content="Also entries that have a game icon" Checked="OnThumbOption" Unchecked="OnThumbOption"
+                              ToolTip="Characters, skins, most weapons and many monsters have an icon in the game; their pictures are made only with this ticked" />
+                </StackPanel>
+
+                <!-- after a game update -->
+                <StackPanel x:Name="UpdatePage" Visibility="Collapsed">
+                    <TextBlock Text="After a game update" Style="{StaticResource EssPageTitle}" />
+                    <TextBlock Style="{StaticResource EssLead}" Margin="0 4 0 0" Text="Run these from top to bottom. Each one is safe to run again." />
+                    <Border Style="{StaticResource PickerRule}" Margin="0 16 0 12" />
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" Text="1" FontFamily="{DynamicResource StudioNumbers}" FontSize="26" Opacity="0.45" Width="34" />
+                        <StackPanel>
+                            <TextBlock Text="Check what the update changed" Style="{StaticResource EssStepTitle}" />
+                            <TextBlock Style="{StaticResource EssLead}" Margin="0 3 0 8"
+                                       Text="Counts what this tool relies on in the game files (archives, tables, characters, scene meshes, sample reads) and compares it with the last check. Reads only; about two minutes and up to 2.5 GB of memory." />
+                            <DockPanel>
+                                <Button DockPanel.Dock="Left" x:Name="CheckInline" Content="Check now" Height="30" Padding="14 0" Click="OnCheck" Margin="0 0 14 0" Visibility="Collapsed"
+                                        ToolTip="The same as the Check now button at the bottom right" />
+                                <Button DockPanel.Dock="Right" Style="{StaticResource PickerLinkButton}" Content="Compare with a file…" Margin="12 0 0 0" Click="OnCompareWith"
+                                        VerticalAlignment="Center" ToolTip="Choose an earlier check report to compare with, instead of the newest one from another game version" />
+                                <TextBlock x:Name="CompareText" Style="{StaticResource PickerSecondary}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                            </DockPanel>
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel Margin="0 22 0 0">
+                        <TextBlock DockPanel.Dock="Left" Text="2" FontFamily="{DynamicResource StudioNumbers}" FontSize="26" Opacity="0.45" Width="34" />
+                        <StackPanel>
+                            <TextBlock Text="Rebuild animation timings" Style="{StaticResource EssStepTitle}" />
+                            <TextBlock Style="{StaticResource EssLead}" Margin="0 3 0 8"
+                                       Text="Reads every exported animation's effect and sound timings again from the game files (the WW_Notifies.json files the add-on reads)." />
+                            <Button HorizontalAlignment="Left" Content="Rebuild timings…" Height="30" Padding="14 0" Click="OnNotifies" />
+                        </StackPanel>
+                    </DockPanel>
+                    <DockPanel Margin="0 22 0 0">
+                        <TextBlock DockPanel.Dock="Left" Text="3" FontFamily="{DynamicResource StudioNumbers}" FontSize="26" Opacity="0.45" Width="34" />
+                        <StackPanel>
+                            <TextBlock Text="Move exports from older versions aside" Style="{StaticResource EssStepTitle}" />
+                            <TextBlock Style="{StaticResource EssLead}" Margin="0 3 0 8"
+                                       Text="Finds exported files whose game package no longer exists at that path and, after asking, moves them into WW_Stale\&lt;date&gt;. Nothing is deleted." />
+                            <Button x:Name="StaleButton" HorizontalAlignment="Left" Content="Clean up old exports…" Height="30" Padding="14 0" Click="OnStale" />
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- ======== right: the run ======== -->
+        <!-- the run column: game scenery under a veil, as behind world assets' inspector -->
+        <Grid Grid.Column="4" Background="{DynamicResource StudioBand}" IsHitTestVisible="False" ClipToBounds="True">
+            <Image x:Name="RunArt" Stretch="UniformToFill" VerticalAlignment="Top" Opacity="0" RenderOptions.BitmapScalingMode="HighQuality">
+                <Image.Effect><BlurEffect Radius="3" /></Image.Effect>
+            </Image>
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0 0" EndPoint="0 1">
+                        <GradientStop Color="#D914120F" Offset="0" />
+                        <GradientStop Color="#EB14120F" Offset="0.45" />
+                        <GradientStop Color="#F514120F" Offset="0.8" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+        </Grid>
+        <DockPanel Grid.Column="4">
+            <StackPanel DockPanel.Dock="Top" Margin="16 14 16 0">
+                <TextBlock x:Name="RunTitle" Text="This run" Style="{StaticResource EssHeader}" />
+                <TextBlock x:Name="SummaryText" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0 6 0 0" />
+                <TextBlock x:Name="SummaryNote" Style="{StaticResource PickerSecondary}" TextWrapping="Wrap" Margin="0 2 0 0" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom" Margin="16 8 16 14">
+                <ProgressBar x:Name="Bar" Height="2" Minimum="0" Maximum="1" BorderThickness="0" Visibility="Collapsed"
+                             Background="{DynamicResource {x:Static adonisUi:Brushes.Layer2BackgroundBrush}}"
+                             Foreground="{DynamicResource StudioSignal}" />
+                <TextBlock x:Name="StatusText" Style="{StaticResource PickerSecondary}" TextTrimming="CharacterEllipsis" Margin="0 4 0 8" />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="RunButton" Grid.Column="0" Content="Export" Height="32" FontWeight="SemiBold" Click="OnRun"
+                            Style="{DynamicResource WuwaPrimaryButton}" />
+                    <Button x:Name="CancelButton" Grid.Column="0" Content="Cancel" Height="32" Click="OnCancel" Visibility="Collapsed" />
+                    <Button x:Name="FolderButton" Grid.Column="1" Style="{StaticResource PickerLinkButton}" Content="Open folder" Margin="10 0 0 0" Click="OnOpenFolder" />
+                </Grid>
+            </StackPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Run log" Style="{StaticResource EssHeader}" Margin="16 16 16 4" />
+            <Border DockPanel.Dock="Top" Style="{StaticResource PickerRule}" Margin="16 0 16 6" />
+            <Grid Margin="16 0 16 0">
+            <StackPanel x:Name="LogEmpty" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="16 12 16 16" Orientation="Horizontal" IsHitTestVisible="False">
+                <v:GameGlyph Slot="map.compass" Fallback="compass" Width="40" Height="40" Opacity="0.12" VerticalAlignment="Top" />
+                <TextBlock x:Name="LogHint" Style="{StaticResource PickerSecondary}" FontStyle="Italic" FontSize="12" TextWrapping="Wrap"
+                           MaxWidth="300" Margin="12 2 0 0" />
+            </StackPanel>
+            <TextBox x:Name="LogBox" Margin="0" IsReadOnly="True" VerticalContentAlignment="Top" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" BorderThickness="0"
+                     Background="#33000000" FontFamily="Consolas" FontSize="12" Padding="8 6"
+                     Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+            </Grid>
+        </DockPanel>
+
+        <!-- status strip, as in the other modes -->
+        <Border Grid.Row="1" Grid.ColumnSpan="5" Height="26" Background="{DynamicResource StudioBand}" BorderBrush="{DynamicResource StudioLine}" BorderThickness="0 1 0 0">
+            <DockPanel Margin="12 0">
+                <Button DockPanel.Dock="Right" x:Name="StripReports" Style="{StaticResource PickerLinkButton}" Content="Reports folder" Click="OnOpenReports" Margin="12 0 0 0"
+                        ToolTip="The update check reports kept on this PC" />
+                <TextBlock x:Name="StripText" Style="{StaticResource PickerSecondary}" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

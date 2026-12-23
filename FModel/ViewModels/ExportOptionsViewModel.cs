@@ -1,0 +1,304 @@
+using System;
+using System.Collections.Generic;
+using System.Windows.Threading;
+using CUE4Parse.UE4.Assets.Exports.Material;
+using CUE4Parse.UE4.Assets.Exports.Texture;
+using CUE4Parse_Conversion.Options;
+using CUE4Parse_Conversion.Writers.UEFormat.Enums;
+using FModel.Framework;
+using FModel.Settings;
+
+namespace FModel.ViewModels;
+
+public class ExportOptionsViewModel : ViewModel
+{
+    public bool OverrideOptions
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    private DispatcherTimer? _feedbackTimer;
+    public string? FeedbackMessage
+    {
+        get;
+        private set
+        {
+            if (!SetProperty(ref field, value)) return;
+            RaisePropertyChanged(nameof(HasFeedback));
+            _feedbackTimer?.Stop();
+            if (string.IsNullOrWhiteSpace(value)) return;
+
+            if (_feedbackTimer == null)
+            {
+                _feedbackTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+#pragma warning disable CA2011
+                _feedbackTimer.Tick += (_, _) => FeedbackMessage = null;
+#pragma warning restore CA2011
+            }
+            _feedbackTimer.Start();
+        }
+    }
+    public bool HasFeedback => FeedbackMessage != null;
+
+    public string OutputDirectory
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public IEnumerable<EMeshFormat> MeshFormats { get; } = Enum.GetValues<EMeshFormat>();
+    public EMeshFormat SelectedMeshFormat
+    {
+        get;
+        set
+        {
+            if (!SetProperty(ref field, value)) return;
+            RaisePropertyChanged(nameof(CompressionSettingsEnabled));
+            RaisePropertyChanged(nameof(TextureFormatsEnabled));
+
+            if (value == EMeshFormat.USD)
+            {
+                _preUsdTextureFormat = SelectedTextureFormat;
+                SelectedTextureFormat = ETextureFormat.Png;
+            }
+            else if (_preUsdTextureFormat.HasValue)
+            {
+                SelectedTextureFormat = _preUsdTextureFormat.Value;
+                _preUsdTextureFormat = null;
+            }
+        }
+    }
+
+    public IEnumerable<ENaniteMeshFormat> NaniteMeshFormats { get; } = Enum.GetValues<ENaniteMeshFormat>();
+    public ENaniteMeshFormat SelectedNaniteMeshFormat
+    {
+        get;
+        set
+        {
+            if (!SetProperty(ref field, value)) return;
+            RaisePropertyChanged(nameof(ShowNaniteWarning));
+        }
+    }
+
+    public bool ShowNaniteWarning => SelectedNaniteMeshFormat != ENaniteMeshFormat.NoNanite;
+
+    public IEnumerable<EMeshQuality> MeshQualities { get; } = Enum.GetValues<EMeshQuality>();
+    public EMeshQuality SelectedMeshQuality
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public IEnumerable<ESocketFormat> SocketFormats { get; } = Enum.GetValues<ESocketFormat>();
+    public ESocketFormat SelectedSocketFormat
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public IEnumerable<EFileCompressionFormat> CompressionFormats { get; } = Enum.GetValues<EFileCompressionFormat>();
+    public EFileCompressionFormat SelectedCompressionFormat
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public bool CompressionSettingsEnabled => SelectedMeshFormat == EMeshFormat.UEFormat;
+
+    public IEnumerable<EMaterialDepth> MaterialDepths { get; } = Enum.GetValues<EMaterialDepth>();
+    public EMaterialDepth SelectedMaterialDepth
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+    public bool ExportMaterials
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    /// <summary>Forwards straight to the user setting (applies to every export, not just overridden sessions).</summary>
+    public bool SkipAnimationJson
+    {
+        get => UserSettings.Default.SkipAnimationJson;
+        set
+        {
+            if (UserSettings.Default.SkipAnimationJson == value) return;
+            UserSettings.Default.SkipAnimationJson = value;
+            RaisePropertyChanged(nameof(SkipAnimationJson));
+        }
+    }
+
+    /// <summary>Forwards straight to the user setting.</summary>
+    public bool AutoExport
+    {
+        get => UserSettings.Default.AutoExport;
+        set
+        {
+            if (UserSettings.Default.AutoExport == value) return;
+            UserSettings.Default.AutoExport = value;
+            RaisePropertyChanged(nameof(AutoExport));
+        }
+    }
+
+    /// <summary>Forwards straight to the user setting.</summary>
+    public bool ExportParentMaterials
+    {
+        get => UserSettings.Default.ExportParentMaterials;
+        set
+        {
+            if (UserSettings.Default.ExportParentMaterials == value) return;
+            UserSettings.Default.ExportParentMaterials = value;
+            RaisePropertyChanged(nameof(ExportParentMaterials));
+        }
+    }
+
+    public bool ExportTexturesWithModel
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public IEnumerable<ETexturePlatform> TexturePlatforms { get; } = Enum.GetValues<ETexturePlatform>();
+    public ETexturePlatform SelectedTexturePlatform
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public IEnumerable<ETextureFormat> TextureFormats { get; } = Enum.GetValues<ETextureFormat>();
+    public ETextureFormat SelectedTextureFormat
+    {
+        get;
+        set
+        {
+            if (!SetProperty(ref field, value)) return;
+            RaisePropertyChanged(nameof(ShowTextureQuality));
+            RaisePropertyChanged(nameof(ShowPngCompression));
+            RaisePropertyChanged(nameof(ShowTgaCompression));
+        }
+    }
+
+    public bool ShowTextureQuality => SelectedTextureFormat is ETextureFormat.Jpeg or ETextureFormat.Webp;
+    public bool ShowPngCompression => SelectedTextureFormat is ETextureFormat.Png;
+    public bool ShowTgaCompression => SelectedTextureFormat is ETextureFormat.Tga;
+
+    private ETextureFormat? _preUsdTextureFormat;
+    public bool TextureFormatsEnabled => SelectedMeshFormat != EMeshFormat.USD;
+
+    public bool ExportHdrTexturesAsHdr
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public int TextureQuality
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public int PngCompressionLevel
+    {
+        get;
+        set => SetProperty(ref field, Math.Clamp(value, 0, 9));
+    }
+
+    public bool TgaRleCompression
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public bool ExportMorphTargets
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public bool ExportAllTextureMips
+    {
+        get;
+        set => SetProperty(ref field, value);
+    }
+
+    public ExportOptionsViewModel()
+    {
+        ResetToUserDefaults();
+    }
+
+    public void ResetToUserDefaults()
+    {
+        OutputDirectory = UserSettings.Default.ModelDirectory;
+        SelectedMeshFormat = UserSettings.Default.MeshExportFormat;
+        SelectedNaniteMeshFormat = UserSettings.Default.NaniteMeshExportFormat;
+        SelectedMeshQuality = UserSettings.Default.MeshQuality;
+        SelectedSocketFormat = UserSettings.Default.SocketExportFormat;
+        SelectedCompressionFormat = UserSettings.Default.CompressionFormat;
+        SelectedMaterialDepth = UserSettings.Default.MaterialExportFormat;
+        ExportMaterials = UserSettings.Default.SaveEmbeddedMaterials;
+        ExportTexturesWithModel = UserSettings.Default.SaveTexturesWithModel;
+        SelectedTexturePlatform = UserSettings.Default.CurrentDir.TexturePlatform;
+        SelectedTextureFormat = UserSettings.Default.TextureExportFormat;
+        if (SelectedMeshFormat is EMeshFormat.USD)
+        {
+            _preUsdTextureFormat = SelectedTextureFormat;
+            SelectedTextureFormat = ETextureFormat.Png;
+        }
+        ExportHdrTexturesAsHdr = UserSettings.Default.SaveHdrTexturesAsHdr;
+        ExportMorphTargets = UserSettings.Default.SaveMorphTargets;
+        TextureQuality = UserSettings.Default.TextureQuality;
+        PngCompressionLevel = UserSettings.Default.PngCompressionLevel;
+        TgaRleCompression = UserSettings.Default.TgaRleCompression;
+        ExportAllTextureMips = UserSettings.Default.ExportAllTextureMips;
+
+        OverrideOptions = false;
+        FeedbackMessage = "Reset to defaults";
+    }
+
+    public void SaveAsUserDefaults()
+    {
+        UserSettings.Default.ModelDirectory = OutputDirectory;
+        UserSettings.Default.MeshExportFormat = SelectedMeshFormat;
+        UserSettings.Default.NaniteMeshExportFormat = SelectedNaniteMeshFormat;
+        UserSettings.Default.MeshQuality = SelectedMeshQuality;
+        UserSettings.Default.SocketExportFormat = SelectedSocketFormat;
+        UserSettings.Default.CompressionFormat = SelectedCompressionFormat;
+        UserSettings.Default.MaterialExportFormat = SelectedMaterialDepth;
+        UserSettings.Default.SaveEmbeddedMaterials = ExportMaterials;
+        UserSettings.Default.SaveTexturesWithModel = ExportTexturesWithModel;
+        UserSettings.Default.CurrentDir.TexturePlatform = SelectedTexturePlatform;
+        UserSettings.Default.TextureExportFormat = SelectedTextureFormat;
+        UserSettings.Default.SaveHdrTexturesAsHdr = ExportHdrTexturesAsHdr;
+        UserSettings.Default.SaveMorphTargets = ExportMorphTargets;
+        UserSettings.Default.TextureQuality = TextureQuality;
+        UserSettings.Default.PngCompressionLevel = PngCompressionLevel;
+        UserSettings.Default.TgaRleCompression = TgaRleCompression;
+        UserSettings.Default.ExportAllTextureMips = ExportAllTextureMips;
+        UserSettings.Save();
+
+        OverrideOptions = false;
+        FeedbackMessage = "Saved as default";
+    }
+
+    public ExportOptions BuildOptions() => new(
+        SelectedMeshFormat,
+        SelectedNaniteMeshFormat,
+        SelectedMeshQuality,
+        SelectedTexturePlatform,
+        SelectedTextureFormat,
+        TextureQuality,
+        ExportHdrTexturesAsHdr,
+        ExportAllTextureMips,
+        SelectedMaterialDepth,
+        !UserSettings.SuppressModelAttachments, // models always export their materials (json) ...
+        ExportMorphTargets,
+        SelectedSocketFormat,
+        SelectedCompressionFormat,
+        PngCompressionLevel,
+        TgaRleCompression,
+        !UserSettings.SuppressModelAttachments, // ... and their textures, next to the model
+        UserSettings.Default.ExportParentMaterials
+    );
+}

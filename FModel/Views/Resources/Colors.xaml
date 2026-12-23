@@ -1,0 +1,73 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="NeutralBrush" Color="White" />
+
+    <SolidColorBrush x:Key="BlueprintBrush" Color="#5FB8D6" />
+    <SolidColorBrush x:Key="BlueprintWidgetBrush" Color="#C9D86A" />
+    <SolidColorBrush x:Key="BlueprintAnimBrush" Color="#D07A86" />
+    <SolidColorBrush x:Key="BlueprintRigVMBrush" Color="#A0A7B4" />
+
+    <SolidColorBrush x:Key="CookedMetaDataBrush" Color="#B8C4D6" />
+    <SolidColorBrush x:Key="UserDefinedEnumBrush" Color="#B8C4D6" />
+    <SolidColorBrush x:Key="UserDefinedStructBrush" Color="#B8C4D6" />
+
+    <SolidColorBrush x:Key="GroomAssetBrush" Color="#A0A7B4" />
+    <SolidColorBrush x:Key="ChaosClothBrush" Color="#A0A7B4" />
+    <SolidColorBrush x:Key="CustomizableObjectBrush" Color="#A0A7B4" />
+    <SolidColorBrush x:Key="NaniteDisplacedMeshBrush" Color="#A0A7B4" />
+
+    <SolidColorBrush x:Key="MaterialBrush" Color="#E3C78F" />
+    <SolidColorBrush x:Key="MaterialEditorBrush" Color="#E3C78F" />
+
+    <SolidColorBrush x:Key="RigBrush" Color="#A0A7B4" />
+
+    <SolidColorBrush x:Key="BinaryBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="TextureBrush" Color="#A48CE0" />
+    <SolidColorBrush x:Key="ConfigBrush" Color="#7F8794" />
+
+    <SolidColorBrush x:Key="AudioBrush" Color="#6FB38A" />
+    <SolidColorBrush x:Key="SoundBankBrush" Color="#6FB38A" />
+    <SolidColorBrush x:Key="AudioEventBrush" Color="#6FB38A" />
+
+    <SolidColorBrush x:Key="VideoBrush" Color="#9C8F7E" />
+    <SolidColorBrush x:Key="DataTableBrush" Color="#B8C4D6" />
+    <SolidColorBrush x:Key="CurveBrush" Color="#B8C4D6" />
+    <SolidColorBrush x:Key="PluginBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="ProjectBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="LocalizationBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="WorldBrush" Color="#B39A6F" />
+    <SolidColorBrush x:Key="BuildDataBrush" Color="#B39A6F" />
+    <SolidColorBrush x:Key="LevelSequenceBrush" Color="#E08A5A" />
+    <SolidColorBrush x:Key="FoliageBrush" Color="#B39A6F" />
+    <SolidColorBrush x:Key="ParticleBrush" Color="#B5C4A0" />
+    <SolidColorBrush x:Key="AnimationBrush" Color="#E08A5A" />
+    <SolidColorBrush x:Key="LuaBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="JsonXmlBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="CodeBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="HtmlBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="JavaScriptBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="CssBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="GitBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="CsvBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="AIBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="SQLBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="PythonBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="CSharpBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="FlashBrush" Color="#7F8794" />
+
+    <!-- Asset family brushes -->
+    <SolidColorBrush x:Key="CriwareBrush" Color="#6FB38A" />
+    <SolidColorBrush x:Key="WwiseBrush" Color="#6FB38A" />
+    <SolidColorBrush x:Key="FModBrush" Color="#6FB38A" />
+    <SolidColorBrush x:Key="HoudiniBrush" Color="#7F8794" />
+
+    <!-- For specific games -->
+    <SolidColorBrush x:Key="BorderlandsBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="AionBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="RocoKingdomWorldBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="DeltaForceBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="BatmanBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="ArcSysBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="NascarBrush" Color="#7F8794" />
+    <SolidColorBrush x:Key="DbdBrush" Color="#7F8794"/>
+</ResourceDictionary>

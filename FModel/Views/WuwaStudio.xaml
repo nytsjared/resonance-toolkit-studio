@@ -1,0 +1,375 @@
+<!-- ==== WuWa Studio (our own window, not upstream FModel; see WUWA_INTEGRATION.md). Opened from the WuWa menu.
+     One window for everything WuWa: a start page, then characters, world assets, map export and essentials, switched from the
+     header words (Ctrl+1..4; Ctrl+0 or the house for the start page).
+     Each mode is created the first time it is opened and keeps its state while another is shown. Exports from every mode
+     run one after another through one queue (header, right). ==== -->
+<adonisControls:AdonisWindow x:Class="FModel.Views.WuwaStudio"
+                             xmlns:local="clr-namespace:FModel.Views"
+                             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                             xmlns:adonisUi="clr-namespace:AdonisUI;assembly=AdonisUI"
+                             xmlns:adonisControls="clr-namespace:AdonisUI.Controls;assembly=AdonisUI"
+                             WindowStartupLocation="CenterScreen" ResizeMode="CanResize" ShowInTaskbar="True"
+                             Icon="/FModel;component/Resources/FModel.ico" IconVisibility="Visible" Width="1500" Height="920" MinWidth="1180" MinHeight="700"
+                             WindowState="Maximized" Title="Resonance Toolkit: Studio">
+    <adonisControls:AdonisWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/WuwaStudioTheme.xaml" />
+                <ResourceDictionary Source="Resources/WuwaPickerStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <!-- the mode words: large and light; the active one bright, the others dim -->
+            <Style x:Key="StudioModeWord" TargetType="RadioButton">
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+                <Setter Property="FontFamily" Value="Segoe UI" />
+                <Setter Property="FontSize" Value="23" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="Margin" Value="0 0 40 0" />
+                <Setter Property="VerticalAlignment" Value="Bottom" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid Background="Transparent">
+                                <!-- every word keeps the width it has when active, so switching modes never moves the others -->
+                                <StackPanel x:Name="Word" Orientation="Horizontal" Margin="0 0 0 8">
+                                    <Grid Width="30" Height="30" Margin="0 0 8 0" VerticalAlignment="Bottom">
+                                        <local:GameGlyph x:Name="Glyph" Style="{DynamicResource StudioChromeIcon}" Slot="{TemplateBinding Uid}" Width="24" Height="24" VerticalAlignment="Center" HorizontalAlignment="Center" />
+                                    </Grid>
+                                    <Grid VerticalAlignment="Bottom">
+                                        <TextBlock Text="{TemplateBinding Content}" FontSize="23" FontFamily="Segoe UI" Visibility="Hidden" />
+                                        <ContentPresenter x:Name="Text" VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="0 0 0 4" Opacity="0.55" />
+                                    </Grid>
+                                </StackPanel>
+                                <Rectangle x:Name="Mark" Height="2" HorizontalAlignment="Stretch" Margin="0 0 6 0" VerticalAlignment="Bottom" Fill="{DynamicResource StudioSignal}" Visibility="Hidden" />
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Text" Property="Opacity" Value="0.8" />
+                                    <Setter TargetName="Glyph" Property="Foreground" Value="#DDD8D0" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Text" Property="Opacity" Value="1" />
+                                    <Setter TargetName="Mark" Property="Visibility" Value="Visible" />
+                                    <Setter TargetName="Glyph" Property="Foreground" Value="{DynamicResource StudioSignal}" />
+                                    <Setter Property="FontFamily" Value="Segoe UI" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!-- start page entries: a large plate per mode; brighter on hover, the signal line on the left -->
+            <Style x:Key="StudioHomeEntry" TargetType="Button">
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Margin" Value="0 0 14 14" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Grid>
+                                <Border x:Name="Plate" Background="#EB161411" BorderBrush="#332E28" BorderThickness="1" />
+                                <Rectangle x:Name="Signal" Width="3" HorizontalAlignment="Left" Fill="{DynamicResource StudioSignal}" Opacity="0" />
+                                <ContentPresenter Margin="30 28 26 22" />
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Plate" Property="Background" Value="{DynamicResource StudioBandHeader}" />
+                                    <Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource StudioSignal}" />
+                                    <Setter TargetName="Signal" Property="Opacity" Value="1" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Signal" Property="Opacity" Value="1" />
+                                    <Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource StudioSignal}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!-- header tools: icon and word, no frame; dim at rest, bright on hover, the signal colour while open -->
+            <Style x:Key="StudioHeaderButton" TargetType="ButtonBase">
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Height" Value="30" />
+                <Setter Property="Padding" Value="8 0" />
+                <Setter Property="Margin" Value="6 0 0 0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ButtonBase">
+                            <Border x:Name="Back" Background="Transparent" BorderBrush="Transparent" BorderThickness="0 0 0 1" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter x:Name="Content" VerticalAlignment="Center" Opacity="0.62" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Content" Property="Opacity" Value="1" />
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Back" Property="BorderBrush" Value="{DynamicResource StudioSignal}" />
+                                </Trigger>
+                                <Trigger Property="ToggleButton.IsChecked" Value="True">
+                                    <Setter TargetName="Content" Property="Opacity" Value="1" />
+                                    <Setter TargetName="Back" Property="BorderBrush" Value="{DynamicResource StudioSignal}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </adonisControls:AdonisWindow.Resources>
+
+    <Grid>
+        <!-- backdrop: a night gradient; in the picker modes the selected item's picture, blurred, under a dark veil -->
+        <Grid IsHitTestVisible="False">
+            <Rectangle>
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0.4,1">
+                        <GradientStop Color="#1A1713" Offset="0" />
+                        <GradientStop Color="#272219" Offset="1" />
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Image x:Name="BackA" Stretch="UniformToFill" Opacity="0" RenderOptions.BitmapScalingMode="HighQuality" />
+            <Image x:Name="BackB" Stretch="UniformToFill" Opacity="0" RenderOptions.BitmapScalingMode="HighQuality" />
+            <Rectangle Fill="#B813110E" />
+        </Grid>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- header: mode words, then the queue, the exports folder and maintenance -->
+            <Grid x:Name="Header" Grid.Row="0" Height="58">
+                <DockPanel Margin="18 0 14 0" LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Bottom">
+                        <RadioButton x:Name="ModeHome" Style="{StaticResource StudioModeWord}" Content="" Tag="-1" Uid="house" Checked="OnModeWord" Margin="0 0 20 0"
+                                     ToolTip="The start page (Ctrl+0)" />
+                        <RadioButton x:Name="ModeCharacters" Style="{StaticResource StudioModeWord}" Content="Characters" Tag="0" Uid="group.characters" Checked="OnModeWord"
+                                     ToolTip="Characters, NPCs, monsters and weapons (Ctrl+1)" />
+                        <RadioButton x:Name="ModeWorld" Style="{StaticResource StudioModeWord}" Content="World assets" Tag="1" Uid="world.globe" Checked="OnModeWord"
+                                     ToolTip="Every scene mesh by purpose and region (Ctrl+2)" />
+                        <RadioButton x:Name="ModeMap" Style="{StaticResource StudioModeWord}" Content="Map export" Tag="2" Uid="map.compass" Checked="OnModeWord"
+                                     ToolTip="Cells of the game's map, or a location, with their placements (Ctrl+3)" />
+                        <RadioButton x:Name="ModeEssentials" Style="{StaticResource StudioModeWord}" Content="Essentials" Tag="3" Uid="ui.settings" Checked="OnModeWord"
+                                     ToolTip="Add-on and shader essentials: shader textures and tables, asset-library pictures, the checks after a game update (Ctrl+4)" />
+                    </StackPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource StudioHeaderButton}" Click="OnOpenExports" x:Name="ExportsButton">
+                        <StackPanel Orientation="Horizontal">
+                            <local:GameGlyph Style="{DynamicResource StudioChromeIcon}" Fallback="folder" Width="14" Height="14" Margin="0 0 7 0" VerticalAlignment="Center" />
+                            <TextBlock Text="Exports folder" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <ToggleButton DockPanel.Dock="Right" x:Name="QueueButton" Style="{StaticResource StudioHeaderButton}" MinWidth="190"
+                                  ToolTip="Exports from every mode wait here and run one after another">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal">
+                                <local:GameGlyph Style="{DynamicResource StudioChromeIcon}" Slot="ui.queue" Fallback="box" Width="14" Height="14" Margin="0 0 7 0" VerticalAlignment="Center" />
+                                <TextBlock x:Name="QueueText" Text="Queue · empty" TextTrimming="CharacterEllipsis" MaxWidth="320" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Rectangle x:Name="QueueBar" Height="2" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0 0 0 -6" Width="0"
+                                       Fill="{DynamicResource StudioSignal}" />
+                        </Grid>
+                    </ToggleButton>
+                </DockPanel>
+                <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{DynamicResource StudioTicks}" IsHitTestVisible="False" />
+                <!-- while the game files load: a thin bar running along the header's bottom edge -->
+                <Canvas x:Name="LoadBar" Height="2" VerticalAlignment="Bottom" ClipToBounds="True" IsHitTestVisible="False" Visibility="Collapsed">
+                    <Rectangle Width="240" Height="2" Fill="{DynamicResource StudioSignal}">
+                        <Rectangle.RenderTransform><TranslateTransform x:Name="LoadBarMove" /></Rectangle.RenderTransform>
+                        <Rectangle.Triggers>
+                            <EventTrigger RoutedEvent="Loaded">
+                                <BeginStoryboard>
+                                    <Storyboard RepeatBehavior="Forever">
+                                        <DoubleAnimation Storyboard.TargetName="LoadBarMove" Storyboard.TargetProperty="X" From="-240" To="2400" Duration="0:0:1.8">
+                                            <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </EventTrigger>
+                        </Rectangle.Triggers>
+                    </Rectangle>
+                </Canvas>
+            </Grid>
+
+            <Popup x:Name="QueuePopup" PlacementTarget="{Binding ElementName=QueueButton}" Placement="Bottom" HorizontalOffset="-290" VerticalOffset="4"
+                   StaysOpen="False" IsOpen="{Binding IsChecked, ElementName=QueueButton, Mode=TwoWay}" AllowsTransparency="True">
+                <Border Width="480" Background="{DynamicResource StudioBandSolid}" BorderBrush="{DynamicResource StudioLine}" BorderThickness="1" Margin="0 0 8 8">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.5" />
+                    </Border.Effect>
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Height="30" Background="{DynamicResource StudioBandHeader}">
+                            <Button DockPanel.Dock="Right" Style="{StaticResource PickerLinkButton}" Content="Clear finished" Margin="0 0 6 0" Click="OnClearFinished" />
+                            <TextBlock Text="Export queue" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10 0" />
+                        </DockPanel>
+                        <TextBlock x:Name="QueueEmpty" DockPanel.Dock="Top" Margin="10 12" Foreground="{DynamicResource StudioDim}" TextWrapping="Wrap"
+                                   Text="Nothing here yet. Export in any mode adds a job; jobs run one after another, so you can keep browsing." />
+                        <ItemsControl x:Name="QueueList" MaxHeight="420" Margin="0 1 0 0">
+                            <ItemsControl.Template>
+                                <ControlTemplate TargetType="ItemsControl">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter /></ScrollViewer>
+                                </ControlTemplate>
+                            </ItemsControl.Template>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0 0 0 1" Background="{DynamicResource StudioBand}" MinHeight="40">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="92" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Mode}" Foreground="{DynamicResource StudioDim}" FontSize="12" VerticalAlignment="Center" Margin="10 0 6 0" />
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0 4">
+                                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding Result}" FontSize="12" Foreground="{DynamicResource StudioDim}" TextTrimming="CharacterEllipsis"
+                                                       ToolTip="{Binding Result}" />
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="2" Text="{Binding StateText}" FontFamily="{DynamicResource StudioNumbers}" Width="64" TextAlignment="Right"
+                                                   VerticalAlignment="Center" Margin="6 0" />
+                                        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0 0 6 0">
+                                            <Button Style="{StaticResource PickerLinkButton}" Content="Cancel" Click="OnCancelJob"
+                                                    Visibility="{Binding CanCancel, Converter={StaticResource BoolToVisibility}}" />
+                                            <Button Style="{StaticResource PickerLinkButton}" Content="Open" Click="OnOpenJob" ToolTip="Open the folder the export went into" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </DockPanel>
+                </Border>
+            </Popup>
+
+            <Grid x:Name="Host" Grid.Row="1" />
+
+            <!-- the start page: game scenery under a veil, darkest where the title and plates sit -->
+            <Grid x:Name="HomeArt" Grid.Row="1" IsHitTestVisible="False" ClipToBounds="True" Visibility="Collapsed">
+                <Image x:Name="HomeArtImage" Stretch="UniformToFill" HorizontalAlignment="Right" Opacity="0" RenderOptions.BitmapScalingMode="HighQuality">
+                    <Image.Effect><BlurEffect Radius="3" /></Image.Effect>
+                </Image>
+                <Rectangle>
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="1 0" EndPoint="0 1">
+                            <GradientStop Color="#B314120F" Offset="0" />
+                            <GradientStop Color="#CC14120F" Offset="0.5" />
+                            <GradientStop Color="#E614120F" Offset="1" />
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+                <Rectangle>
+                    <Rectangle.Fill>
+                        <RadialGradientBrush Center="0.45 0.45" GradientOrigin="0.45 0.45" RadiusX="0.45" RadiusY="0.5">
+                            <GradientStop Color="#9914120F" Offset="0" />
+                            <GradientStop Color="#0014120F" Offset="1" />
+                        </RadialGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+            </Grid>
+            <!-- the start page: one plate per mode -->
+            <local:GameGlyph x:Name="HomeMark" Grid.Row="1" Slot="map.compass" Fallback="compass" Width="620" Height="620" Opacity="0.05"
+                             HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0 0 -110 -150" IsHitTestVisible="False" Visibility="Collapsed" />
+            <ScrollViewer x:Name="HomePage" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Collapsed">
+                <Grid MaxWidth="1180" Margin="48 0 34 32" VerticalAlignment="Top">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <DockPanel Grid.Row="0" Margin="0 0 14 30" x:Name="HomeTop">
+                        <Image DockPanel.Dock="Left" Source="{StaticResource StudioAppIcon}" Width="88" Height="88" Margin="0 4 24 0" VerticalAlignment="Top" />
+                        <StackPanel>
+                            <TextBlock Text="Resonance Toolkit: Studio" FontFamily="Segoe UI Light, Segoe UI" FontSize="40" Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+                            <Rectangle Width="56" Height="2" HorizontalAlignment="Left" Fill="{DynamicResource StudioSignal}" Margin="2 8 0 12" />
+                            <TextBlock x:Name="HomeLead" FontSize="14" Foreground="{DynamicResource StudioDim}" TextWrapping="Wrap"
+                                       Text="Export characters, scene meshes and parts of the map from the game files, with what the add-on needs to set them up." />
+                            <!-- while the game files load: a turning ring and the current step; the entries below wait, dimmed -->
+                            <StackPanel x:Name="LoadingPanel" Orientation="Horizontal" Margin="0 16 0 0" Visibility="Collapsed">
+                                <Ellipse Width="24" Height="24" StrokeThickness="3" Stroke="{DynamicResource StudioSignal}" StrokeDashArray="12 14" StrokeDashCap="Round"
+                                         RenderTransformOrigin="0.5 0.5" VerticalAlignment="Center">
+                                    <Ellipse.RenderTransform><RotateTransform x:Name="LoadingTurn" /></Ellipse.RenderTransform>
+                                    <Ellipse.Triggers>
+                                        <EventTrigger RoutedEvent="Loaded">
+                                            <BeginStoryboard>
+                                                <Storyboard RepeatBehavior="Forever">
+                                                    <DoubleAnimation Storyboard.TargetName="LoadingTurn" Storyboard.TargetProperty="Angle" From="0" To="360" Duration="0:0:1.1" />
+                                                    <DoubleAnimation Storyboard.TargetProperty="StrokeDashOffset" From="0" To="-13" Duration="0:0:2.2" AutoReverse="True">
+                                                        <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut" /></DoubleAnimation.EasingFunction>
+                                                    </DoubleAnimation>
+                                                </Storyboard>
+                                            </BeginStoryboard>
+                                        </EventTrigger>
+                                    </Ellipse.Triggers>
+                                </Ellipse>
+                                <StackPanel Margin="14 0 0 0" VerticalAlignment="Center">
+                                    <TextBlock FontSize="14" Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Text="Loading the game files" />
+                                    <TextBlock x:Name="LoadingStep" FontSize="12" Foreground="{DynamicResource StudioDim}" Margin="0 2 0 0" Text="Starting ..." />
+                                </StackPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+                    <UniformGrid Grid.Row="1" Columns="2" x:Name="HomeEntries">
+                        <Button Style="{StaticResource StudioHomeEntry}" MinHeight="178" Tag="0" Click="OnHomeEntry">
+                            <DockPanel>
+                                <local:GameGlyph Style="{DynamicResource StudioChromeIcon}" Foreground="{DynamicResource StudioSignal}" DockPanel.Dock="Left" Slot="group.characters" Fallback="person" Width="44" Height="44" Margin="0 2 22 0" VerticalAlignment="Top" />
+                                <TextBlock DockPanel.Dock="Bottom" x:Name="HomeCharactersNote" FontSize="11.5" Foreground="{DynamicResource StudioDim}" Margin="0 14 0 0" HorizontalAlignment="Right" Text="Ctrl+1" />
+                                <StackPanel>
+                                    <TextBlock Text="Characters" FontFamily="Segoe UI Light, Segoe UI" FontSize="28" />
+                                    <TextBlock Text="Characters, NPCs, monsters and weapons, with their skins, effects and animations." TextWrapping="Wrap" FontSize="13" Opacity="0.72" Margin="0 4 0 0" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Button>
+                        <Button Style="{StaticResource StudioHomeEntry}" MinHeight="178" Tag="1" Click="OnHomeEntry">
+                            <DockPanel>
+                                <local:GameGlyph Style="{DynamicResource StudioChromeIcon}" Foreground="{DynamicResource StudioSignal}" DockPanel.Dock="Left" Slot="world.globe" Fallback="globe" Width="44" Height="44" Margin="0 2 22 0" VerticalAlignment="Top" />
+                                <TextBlock DockPanel.Dock="Bottom" x:Name="HomeWorldNote" FontSize="11.5" Foreground="{DynamicResource StudioDim}" Margin="0 14 0 0" HorizontalAlignment="Right" Text="Ctrl+2" />
+                                <StackPanel>
+                                    <TextBlock Text="World assets" FontFamily="Segoe UI Light, Segoe UI" FontSize="28" />
+                                    <TextBlock Text="Every scene mesh of the game by purpose and region: buildings, props, foliage, rocks and more." TextWrapping="Wrap" FontSize="13" Opacity="0.72" Margin="0 4 0 0" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Button>
+                        <Button Style="{StaticResource StudioHomeEntry}" MinHeight="178" Tag="2" Click="OnHomeEntry">
+                            <DockPanel>
+                                <local:GameGlyph Style="{DynamicResource StudioChromeIcon}" Foreground="{DynamicResource StudioSignal}" DockPanel.Dock="Left" Slot="map.compass" Fallback="compass" Width="44" Height="44" Margin="0 2 22 0" VerticalAlignment="Top" />
+                                <TextBlock DockPanel.Dock="Bottom" x:Name="HomeMapNote" FontSize="11.5" Foreground="{DynamicResource StudioDim}" Margin="0 14 0 0" HorizontalAlignment="Right" Text="Ctrl+3" />
+                                <StackPanel>
+                                    <TextBlock Text="Map export" FontFamily="Segoe UI Light, Segoe UI" FontSize="28" />
+                                    <TextBlock Text="A part of the game's map or a location, with every placement, the terrain and the lighting." TextWrapping="Wrap" FontSize="13" Opacity="0.72" Margin="0 4 0 0" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Button>
+                        <Button Style="{StaticResource StudioHomeEntry}" MinHeight="178" Tag="3" Click="OnHomeEntry">
+                            <DockPanel>
+                                <local:GameGlyph Style="{DynamicResource StudioChromeIcon}" Foreground="{DynamicResource StudioSignal}" DockPanel.Dock="Left" Slot="ui.settings" Fallback="gear" Width="44" Height="44" Margin="0 2 22 0" VerticalAlignment="Top" />
+                                <TextBlock DockPanel.Dock="Bottom" x:Name="HomeEssentialsNote" FontSize="11.5" Foreground="{DynamicResource StudioDim}" Margin="0 14 0 0" HorizontalAlignment="Right" Text="Ctrl+4" />
+                                <StackPanel>
+                                    <TextBlock Text="Essentials" FontFamily="Segoe UI Light, Segoe UI" FontSize="28" />
+                                    <TextBlock Text="For the add-on: shader textures and tables, pictures for the asset library, and the checks after a game update." TextWrapping="Wrap" FontSize="13" Opacity="0.72" Margin="0 4 0 0" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Button>
+                    </UniformGrid>
+                    <CheckBox Grid.Row="3" x:Name="OpenOnStartBox" Margin="0 14 0 0" HorizontalAlignment="Left" FontSize="13" Content="Start FModel in Resonance Toolkit: Studio"
+                              Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Checked="OnOpenOnStart" Unchecked="OnOpenOnStart"
+                              ToolTip="FModel opens on this start page and keeps its own window (file explorer, log, settings) hidden until you open it. Takes effect at the next start." />
+                    <!-- the same page as Help > Report a Studio bug in FModel's window -->
+                    <TextBlock Grid.Row="3" Margin="0 14 14 0" FontSize="13" HorizontalAlignment="Right" VerticalAlignment="Center"
+                               ToolTip="Opens this version's own bug page in the browser. Please report problems there, not to the FModel team.">
+                        <Hyperlink x:Name="HomeBugLink" Click="OnReportBug" Foreground="{DynamicResource StudioSignal}"><InlineUIContainer BaselineAlignment="Center"><Viewbox Width="15" Height="15" Margin="0 0 6 0"><Canvas Width="24" Height="24"><Path Fill="{DynamicResource StudioSignal}" Data="{DynamicResource BugIcon}" /></Canvas></Viewbox></InlineUIContainer><Run Text="Report a Studio bug" /></Hyperlink>
+                    </TextBlock>
+                    <TextBlock Grid.Row="2" Margin="0 10 14 0" FontSize="13" Foreground="{DynamicResource StudioDim}" TextWrapping="Wrap">
+                        <Run Text="Everything is written to " /><Hyperlink x:Name="HomeRootLink" Click="OnOpenExports" Foreground="{DynamicResource StudioSignal}"><Run x:Name="HomeRoot" /></Hyperlink><Run Text=". Exports from every mode wait in one queue (top right), so you can keep browsing. FModel's own " /><Hyperlink Click="OnOpenExplorer" Foreground="{DynamicResource StudioSignal}"><Run Text="file explorer, log and settings" /></Hyperlink><Run Text=" open in its window." />
+                    </TextBlock>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</adonisControls:AdonisWindow>

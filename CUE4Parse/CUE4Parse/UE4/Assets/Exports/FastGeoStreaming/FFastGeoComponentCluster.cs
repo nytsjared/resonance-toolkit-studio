@@ -1,0 +1,36 @@
+namespace CUE4Parse.UE4.Assets.Exports.FastGeoStreaming;
+
+public class FFastGeoComponentCluster
+{
+    public string Name;
+    public int ComponentClusterIndex;
+    public FFastGeoStaticMeshComponent[] StaticMeshComponents = [];
+    public FFastGeoInstancedStaticMeshComponent[] InstancedStaticMeshComponents = [];
+    public FFastGeoSkinnedMeshComponent[] SkinnedMeshComponents = [];
+    public FFastGeoInstancedSkinnedMeshComponent[] InstancedSkinnedMeshComponents = [];
+    public FFastGeoProceduralISMComponent[] ProceduralISMComponents = [];
+    public FFastGeoDecalComponent[] DecalComponents = [];
+
+    public FFastGeoComponentCluster(FFastGeoArchive Ar)
+    {
+        Name = Ar.ReadFString();
+        ComponentClusterIndex = Ar.Read<int>();
+        if (Ar.Game is GAME_GearsofWarEDay) Ar.Position += 16;
+        StaticMeshComponents = Ar.ReadArray(() => new FFastGeoStaticMeshComponent(Ar));
+        // WuWa writes only the static mesh components: with them read, all 19 test containers (6 grid kinds, 109
+        // components) end exactly at their last byte, so no instanced / skinned / decal arrays follow
+        if (Ar.Game is GAME_WutheringWaves) return;
+        InstancedStaticMeshComponents = Ar.ReadArray(() => new FFastGeoInstancedStaticMeshComponent(Ar));
+        if (Ar.Game is GAME_SilverPalace) return;
+        if (Ar.Game is GAME_Splitgate2)
+        {
+            DecalComponents = Ar.ReadArray(() => new FFastGeoDecalComponent(Ar));
+            return;
+        }
+        SkinnedMeshComponents = Ar.ReadArray(() => new FFastGeoSkinnedMeshComponent(Ar));
+        InstancedSkinnedMeshComponents = Ar.ReadArray(() => new FFastGeoInstancedSkinnedMeshComponent(Ar));
+        ProceduralISMComponents = Ar.Game >= GAME_UE5_7 ? Ar.ReadArray(() => new FFastGeoProceduralISMComponent(Ar)) : [];
+
+        if (Ar.Game is GAME_PhantomBladeZero) DecalComponents = Ar.ReadArray(() => new FFastGeoDecalComponent(Ar));
+    }
+}

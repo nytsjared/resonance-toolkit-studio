@@ -1,0 +1,174 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:settings="clr-namespace:FModel.Settings"
+                    xmlns:adonisUi="clr-namespace:AdonisUI;assembly=AdonisUI"
+                    xmlns:converters="clr-namespace:FModel.Views.Resources.Converters"
+                    xmlns:vm="clr-namespace:FModel.ViewModels"
+                    x:Class="FModel.Views.Resources.Controls.ContextMenus.FolderContextMenuDictionary">
+    <ContextMenu x:Key="FolderContextMenu" x:Shared="False"
+                 Opened="FolderContextMenu_OnOpened">
+        <MenuItem Header="Jump To Match" FontWeight="Bold" Click="OnJumpToMatchClick"
+                  CommandParameter="{Binding Tag, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6L8,10H11V16H13V10H16L12,6Z" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <Separator />
+        <MenuItem Header="Raw Data (.uasset)" IsCheckable="True"
+                  IsChecked="{Binding Data, Source={x:Static vm:ExportSelectionViewModel.Instance}, Mode=TwoWay}"
+                  StaysOpenOnClick="True"
+                  InputGestureText="{Binding ExportData, Source={x:Static settings:UserSettings.Default}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource ExportIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Header="Embedded Files" IsCheckable="True"
+                  IsChecked="{Binding EmbeddedFiles, Source={x:Static vm:ExportSelectionViewModel.Instance}, Mode=TwoWay}"
+                  StaysOpenOnClick="True"
+                  InputGestureText="{Binding ExportEmbeddedFiles, Source={x:Static settings:UserSettings.Default}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Stroke="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}"
+                              StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                              Data="{StaticResource EmbeddedFilesIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Header="Properties (.json)" IsCheckable="True"
+                  IsChecked="{Binding Properties, Source={x:Static vm:ExportSelectionViewModel.Instance}, Mode=TwoWay}"
+                  StaysOpenOnClick="True"
+                  InputGestureText="{Binding ExportProperties, Source={x:Static settings:UserSettings.Default}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource SaveIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Header="Textures" IsCheckable="True"
+                  IsChecked="{Binding Textures, Source={x:Static vm:ExportSelectionViewModel.Instance}, Mode=TwoWay}"
+                  StaysOpenOnClick="True"
+                  InputGestureText="{Binding ExportTextures, Source={x:Static settings:UserSettings.Default}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource TextureIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Header="Decompiled Blueprints" IsCheckable="True"
+                  IsChecked="{Binding Code, Source={x:Static vm:ExportSelectionViewModel.Instance}, Mode=TwoWay}"
+                  StaysOpenOnClick="True"
+                  InputGestureText="{Binding ExportCode, Source={x:Static settings:UserSettings.Default}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource CodeIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Header="Models" IsCheckable="True"
+                  IsChecked="{Binding Models, Source={x:Static vm:ExportSelectionViewModel.Instance}, Mode=TwoWay}"
+                  StaysOpenOnClick="True"
+                  InputGestureText="{Binding ExportModels, Source={x:Static settings:UserSettings.Default}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource ModelIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Header="Worlds" IsCheckable="True"
+                  IsChecked="{Binding Worlds, Source={x:Static vm:ExportSelectionViewModel.Instance}, Mode=TwoWay}"
+                  StaysOpenOnClick="True"
+                  InputGestureText="{Binding ExportWorlds, Source={x:Static settings:UserSettings.Default}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path StrokeThickness="2" Stroke="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource World1}" />
+                        <Path StrokeThickness="2" Stroke="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource World2}" />
+                        <Path StrokeThickness="2" Stroke="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource World3}" />
+                        <Path StrokeThickness="2" Stroke="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource World4}" />
+                        <Path StrokeThickness="2" Stroke="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource World5}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Header="Animations" IsCheckable="True"
+                  IsChecked="{Binding Animations, Source={x:Static vm:ExportSelectionViewModel.Instance}, Mode=TwoWay}"
+                  StaysOpenOnClick="True"
+                  InputGestureText="{Binding ExportAnimations, Source={x:Static settings:UserSettings.Default}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource AnimationIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Header="Audio" IsCheckable="True"
+                  IsChecked="{Binding Audio, Source={x:Static vm:ExportSelectionViewModel.Instance}, Mode=TwoWay}"
+                  StaysOpenOnClick="True"
+                  InputGestureText="{Binding ExportAudio, Source={x:Static settings:UserSettings.Default}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource AudioIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <Separator />
+        <MenuItem Header="Export" FontWeight="Bold" Command="{Binding RightClickMenuCommand}"
+                  IsEnabled="{Binding HasAnySelected, Source={x:Static vm:ExportSelectionViewModel.Instance}}">
+            <MenuItem.CommandParameter>
+                <MultiBinding Converter="{x:Static converters:MultiParameterConverter.Instance}">
+                    <Binding Source="Save_Selected" />
+                    <Binding Path="Tag" RelativeSource="{RelativeSource AncestorType=ContextMenu}" />
+                </MultiBinding>
+            </MenuItem.CommandParameter>
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource ExportIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <Separator />
+        <MenuItem Header="Favorite Directory" Click="OnFavoriteDirectoryClick"
+                  CommandParameter="{Binding Tag, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource DirectoriesAddIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+        <MenuItem Header="Copy Directory Path" Click="OnCopyDirectoryPathClick"
+                  CommandParameter="{Binding Tag, RelativeSource={RelativeSource AncestorType=ContextMenu}}">
+            <MenuItem.Icon>
+                <Viewbox Width="16" Height="16">
+                    <Canvas Width="24" Height="24">
+                        <Path Fill="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" Data="{StaticResource CopyIcon}" />
+                    </Canvas>
+                </Viewbox>
+            </MenuItem.Icon>
+        </MenuItem>
+    </ContextMenu>
+</ResourceDictionary>
