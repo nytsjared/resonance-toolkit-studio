@@ -1053,7 +1053,28 @@ public static class Roles
             string parent = e.Folder.Substring(0, e.Folder.LastIndexOf('/'));
             if (parent.Length > CharacterRoot.Length && parent.Substring(CharacterRoot.Length).Count(c => c == '/') >= 2) folders.Add(parent);
         }
-        return folders.SelectMany(f => AnimationPackages(prov, f)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var list = folders.SelectMany(f => AnimationPackages(prov, f));
+        if (e.Type is not (EntryType.Weapon or EntryType.Prop)) list = list.Concat(ModelAnimations(prov, e));
+        return list.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    static readonly Regex ModelFolder = new(@"Md(\d)\d{4}$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    /// <summary>The animations kept inside a character's model folder: the hair and skirt clips that go with each body clip
+    /// (Luxier/R2T1LuxierMd10011/RibbonAnim, RibbonAnim3) and those for riding (.../Gameplay/Motor/RibbonAnim). A skin has its own
+    /// model folder and its own entry, so a character leaves the skins' folders out unless its own body is in one.</summary>
+    static IEnumerable<string> ModelAnimations(IFileProvider prov, RoleEntry e)
+    {
+        string prefix = e.Folder.TrimEnd('/') + "/";
+        string body = e.Meshes?.FirstOrDefault();
+        return AssetsBelow(prov, prefix).Where(k =>
+        {
+            var dirs = k.Substring(prefix.Length).Split('/');   // the last one is the file
+            if (!dirs.Take(dirs.Length - 1).Any(d => AnimFolder.IsMatch(d))) return false;
+            if (e.Type == EntryType.Skin) return true;
+            var m = ModelFolder.Match(dirs[0]);
+            return m.Success && (m.Groups[1].Value is "0" or "1" || body != null && body.StartsWith(prefix + dirs[0] + "/", StringComparison.OrdinalIgnoreCase));
+        }).Select(k => k.Substring(0, k.Length - ".uasset".Length)).OrderBy(k => k, StringComparer.OrdinalIgnoreCase);
     }
 
     static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IFileProvider, string[]> characterFiles = new();
