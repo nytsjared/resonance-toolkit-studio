@@ -1,3 +1,4 @@
+// WuWa: changed in 2026 for this version. See CHANGES.md.
 using System.Runtime.CompilerServices;
 using System.Text;
 using CUE4Parse_Conversion.Options;

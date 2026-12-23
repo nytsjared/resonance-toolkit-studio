@@ -1,3 +1,4 @@
+// WuWa: changed in 2026 for this version. See CHANGES.md.
 using System;
 using System.Diagnostics;
 using System.Globalization;

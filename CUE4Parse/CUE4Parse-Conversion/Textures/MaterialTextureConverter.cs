@@ -1,3 +1,4 @@
+// WuWa: changed in 2026 for this version. See CHANGES.md.
 using System.Numerics;
 using System.Runtime.InteropServices;
 using CUE4Parse.UE4.Assets.Exports.Texture;

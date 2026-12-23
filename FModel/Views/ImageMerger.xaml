@@ -1,4 +1,5 @@
-﻿<adonisControls:AdonisWindow x:Class="FModel.Views.ImageMerger"
+﻿<!-- WuWa: changed in 2026 for this version. See CHANGES.md. -->
+<adonisControls:AdonisWindow x:Class="FModel.Views.ImageMerger"
                              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                              xmlns:local="clr-namespace:FModel"

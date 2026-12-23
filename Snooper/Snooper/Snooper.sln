@@ -1,5 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# WuWa: changed in 2026 for this version. See CHANGES.md.
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Snooper", "Snooper.csproj", "{535A890A-891F-4FD8-912A-FB6A0AA239D3}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CUE4Parse", "..\CUE4Parse\CUE4Parse\CUE4Parse.csproj", "{2B3A4C7B-F51B-4499-9D83-2C627FA74ABC}"
