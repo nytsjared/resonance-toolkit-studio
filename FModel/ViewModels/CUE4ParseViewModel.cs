@@ -361,23 +361,28 @@ public class CUE4ParseViewModel : ViewModel
         GC.Collect();
     }
 
-    public async Task RefreshAes()
+    /// <summary>WuWa fork: true when keys were received, so a failed download can be repeated.</summary>
+    public async Task<bool> RefreshAes()
     {
+        bool received = false;
         // game directory dependent, we don't have the provider game name yet since we don't have aes keys
         // except when this comes from the AES Manager
         if (!UserSettings.IsEndpointValid(EEndpointType.Aes, out var endpoint))
-            return;
+            return false;
 
         await _threadWorkerView.Begin(cancellationToken =>
         {
             // deprecated values
             if (endpoint.Url == "https://fortnitecentral.genxgames.gg/api/v1/aes") endpoint.Url = "https://uedb.dev/svc/api/v1/fortnite/aes";
 
-            var aes = _apiEndpointView.DynamicApi.GetAesKeys(cancellationToken, endpoint.Url, endpoint.Path);
+            var aes = WuwaKeys.IsGame ? WuwaKeys.Fetch(_apiEndpointView.DynamicApi, cancellationToken, endpoint)
+                : _apiEndpointView.DynamicApi.GetAesKeys(cancellationToken, endpoint.Url, endpoint.Path);
             if (aes is not { IsValid: true }) return;
 
             UserSettings.Default.CurrentDir.AesKeys = aes;
+            received = true;
         });
+        return received;
     }
 
     public async Task InitInformation()

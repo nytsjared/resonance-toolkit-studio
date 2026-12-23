@@ -109,7 +109,7 @@ public class ApplicationViewModel : ViewModel
 #endif
         LoadingModes = new LoadingModesViewModel();
 
-        UserSettings.Default.CurrentDir = AvoidEmptyGameDirectory(false);
+        UserSettings.Default.CurrentDir = WuwaGameDetection.Ready(AvoidEmptyGameDirectory(false));   // WuWa fork: complete settings for any folder of the install
         if (UserSettings.Default.CurrentDir is null)
         {
             //If no game is selected, many things will break before a shutdown request is processed in the normal way.

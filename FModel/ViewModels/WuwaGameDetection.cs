@@ -51,6 +51,58 @@ public static class WuwaGameDetection
     /// <summary>Install folder -> the game directory FModel loads (install\Client).</summary>
     public static string GameDirectory(string root) => Path.Combine(Path.GetFullPath(root), "Client");
 
+    /// <summary>The Wuthering Waves install a picked folder belongs to: the folder itself, one above it (someone picked Client,
+    /// Content or Paks), or its "Wuthering Waves Game" subfolder (the launcher's folder). Null for any other folder.</summary>
+    public static string InstallOf(string path)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(path) || !Path.IsPathRooted(path)) return null;
+            for (var d = new DirectoryInfo(path); d != null; d = d.Parent)
+                if (IsInstall(d.FullName)) return d.FullName;
+            string inner = Path.Combine(path, "Wuthering Waves Game");
+            return IsInstall(inner) ? inner : null;
+        }
+        catch (Exception) { return null; }
+    }
+
+    static bool SamePath(string a, string b) => string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>The settings a Wuthering Waves folder needs, whatever folder of the install was picked, whatever name it got and
+    /// however old the saved settings are: the install's Client folder (it holds every archive), the game's engine version and
+    /// an address for the keys. An address the user set stays. Settings of other games come back unchanged.</summary>
+    public static DirectorySettings Ready(DirectorySettings dir)
+    {
+        try
+        {
+            if (dir == null || InstallOf(dir.GameDirectory) is not { } root) return dir;
+            string target = GameDirectory(root);
+            if (!SamePath(target, dir.GameDirectory))
+            {
+                var perDirectory = UserSettings.Default.PerDirectory;
+                var known = perDirectory.FirstOrDefault(p => Path.IsPathRooted(p.Key) && SamePath(target, p.Key)).Value;
+                if (known == null)
+                {
+                    known = (DirectorySettings) dir.Clone();
+                    known.GameDirectory = target;
+                    known.IsManual = false;
+                    perDirectory[target] = known;
+                }
+                Log.Information("{GameName}: the picked folder {Old} belongs to the install in {New}", GameName, dir.GameDirectory, target);
+                dir = known;
+                UserSettings.Default.GameDirectory = dir.GameDirectory;
+            }
+            if (dir.GameName?.StartsWith(GameName, StringComparison.OrdinalIgnoreCase) != true) dir.GameName = GameName;
+            if (dir.UeVersion != EGame.GAME_WutheringWaves) dir.UeVersion = EGame.GAME_WutheringWaves;
+            var usual = EndpointSettings.Default(GameName);
+            if (dir.Endpoints is not { Length: >= 2 }) dir.Endpoints = usual;
+            else if (dir.Endpoints[0] is not { } keys || !keys.Overwrite && (!keys.IsValid || string.IsNullOrWhiteSpace(keys.Url)))
+                dir.Endpoints = new[] { usual[0] }.Concat(dir.Endpoints.Skip(1)).ToArray();
+        }
+        catch (Exception e) { Log.Warning(e, "WuWa detection: folder settings"); }
+        return dir;
+    }
+
     /// <summary>True when a game directory holds pak files (in Content\Paks, Content\HD or below it).</summary>
     static bool HasPaks(string gameDirectory)
     {

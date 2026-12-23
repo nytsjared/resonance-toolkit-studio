@@ -9,7 +9,7 @@ FModel's own features stay. Left out: its update check (an update would replace 
 | | Files |
 |---|---|
 | New projects | `WuwaExtract.Core` (65 source files), `WuwaExtract.Cli` (`wuwa_extract.exe`) |
-| New files in FModel | 27 (the Studio window, its modes, viewer, theme and caches) |
+| New files in FModel | 28 (the Studio window, its modes, viewer, theme and caches) |
 | New files in CUE4Parse / Snooper | 3 |
 | Changed upstream files | 59 (FModel 38, CUE4Parse 15, Snooper 4, README and NOTICE) |
 
@@ -63,7 +63,8 @@ The export code behind the Studio, also usable from the command line.
 - **Main window, Settings and theme**: the Studio's warm dark grey and gold theme applied app-wide, file-type colours aligned with the Studio's category colours, sentence-case labels, plain check boxes in Settings, and the Studio entry in the menu. The window can start hidden while the Studio loads the game files.
 - **Explorer**: 3D tile previews are drawn only for tiles on screen (or only under the mouse) through one shared queue, and never while an export runs. This makes the mesh view usable on folders with thousands of meshes.
 - **Export**: an "Export chain" action in the right-click menu and the export dialog. Exports always land in an `Exports` folder under the chosen output folder.
-- **Game detection**: Wuthering Waves is found by itself, also after its folder moved.
+- **Game detection**: Wuthering Waves is found by itself, also after its folder moved. Any folder of the installation can be picked by hand, and settings saved by another FModel version are completed.
+- **Keys**: a failed download is repeated instead of waiting for the next day. If the game files stay locked, the Studio's start page says so and offers to try again.
 - **Images**: saving a texture writes its JSON beside it.
 
 ### CUE4Parse

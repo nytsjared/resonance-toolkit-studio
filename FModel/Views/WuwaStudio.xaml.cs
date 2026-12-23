@@ -53,9 +53,18 @@ public partial class WuwaStudio
     /// <summary>Whether the game files are loaded (set by FModel's window when its loading ends); the modes wait for it.</summary>
     public static bool GameReady { get; private set; }
 
-    /// <summary>FModel finished loading the game files: the modes open, the start page shows its scenery.</summary>
+    private static (string Title, string Text)? _problem;
+
+    /// <summary>FModel finished loading: the modes open and the start page shows its scenery, or it says why the game cannot be read.</summary>
     public static void OnGameLoaded()
     {
+        _problem = WuwaKeys.Problem(ApplicationService.ApplicationView);
+        if (_problem is { } p)
+        {
+            Serilog.Log.Warning("Studio: {Title}", p.Title);
+            Application.Current.Windows.OfType<WuwaStudio>().FirstOrDefault()?.UpdateLoading();
+            return;
+        }
         GameReady = true;
         StudioIcons.OnGameLoaded();
         if (Application.Current.Windows.OfType<WuwaStudio>().FirstOrDefault() is { } w) { w.UpdateLoading(); w.ShowHomeArt(); }
@@ -66,7 +75,11 @@ public partial class WuwaStudio
     private void UpdateLoading()
     {
         HomeLead.Text = LeadText;
-        LoadingPanel.Visibility = GameReady ? Visibility.Collapsed : Visibility.Visible;
+        LoadingPanel.Visibility = GameReady || _problem != null ? Visibility.Collapsed : Visibility.Visible;
+        ProblemPanel.Visibility = !GameReady && _problem != null ? Visibility.Visible : Visibility.Collapsed;
+        ProblemTitle.Text = _problem?.Title ?? "";
+        ProblemText.Text = _problem?.Text ?? "";
+        ProblemRetry.Visibility = WuwaKeys.IsGame ? Visibility.Visible : Visibility.Collapsed;
         HomeEntries.IsEnabled = GameReady;
         HomeEntries.Opacity = 1;   // the cards stay readable while they wait; the ring and the bar say why
         LoadBar.Visibility = LoadingPanel.Visibility;
@@ -84,6 +97,24 @@ public partial class WuwaStudio
         else if (GameReady && _watchingStatus) { status.PropertyChanged -= OnLoadStatus; _watchingStatus = false; }
         if (!GameReady) LoadingStep.Text = StepText(status.Label);
     }
+
+    /// <summary>Asks for the keys once more and opens the game files with them, without a restart.</summary>
+    private async void OnRetryKeys(object sender, RoutedEventArgs e)
+    {
+        var app = ApplicationService.ApplicationView;
+        if (!app.Status.IsReady) return;
+        _problem = null;
+        UpdateLoading();
+        try
+        {
+            await WuwaKeys.OpenLocked(app, true);
+            await app.CUE4Parse.LoadVirtualPaths();
+        }
+        catch (Exception ex) { Serilog.Log.Error(ex, "Studio: keys"); }
+        OnGameLoaded();
+    }
+
+    private void OnChooseGameFolder(object sender, RoutedEventArgs e) => ApplicationService.ApplicationView.AvoidEmptyGameDirectory(true);
 
     private bool _watchingStatus;
 

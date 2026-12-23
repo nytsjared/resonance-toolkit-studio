@@ -272,14 +272,15 @@ public partial class MainWindow
 
         // WuWa fork: no check against FModel's update server, whatever the saved settings say: its update would replace this app
 
+        bool newKeys = false;   // WuWa fork: whether this start received the keys; a day counts as done only when it did
         switch (UserSettings.Default.AesReload)
         {
             case EAesReload.Always:
-                await _applicationView.CUE4Parse.RefreshAes();
+                newKeys = await _applicationView.CUE4Parse.RefreshAes();
                 break;
             case EAesReload.OncePerDay when UserSettings.Default.CurrentDir.LastAesReload != DateTime.Today:
-                UserSettings.Default.CurrentDir.LastAesReload = DateTime.Today;
-                await _applicationView.CUE4Parse.RefreshAes();
+                newKeys = await _applicationView.CUE4Parse.RefreshAes();
+                if (newKeys || !WuwaKeys.IsGame) UserSettings.Default.CurrentDir.LastAesReload = DateTime.Today;
                 break;
         }
 
@@ -291,6 +292,7 @@ public partial class MainWindow
         await _applicationView.CUE4Parse.Initialize();
         await _applicationView.AesManager.InitAes();
         await _applicationView.UpdateProvider(true);
+        if (WuwaKeys.IsGame && !newKeys) await WuwaKeys.OpenLocked(_applicationView, false);
 #if !DEBUG
         await _applicationView.CUE4Parse.InitInformation();
 #endif
@@ -312,14 +314,8 @@ public partial class MainWindow
             UserSettings.Default.DecompileLua ? ApplicationViewModel.InitUnluac() : Task.CompletedTask
         ).ConfigureAwait(false);
 
-        // WuWa fork: the Studio's modes open once the game files are loaded; started in the Studio and nothing loaded (no game
-        // folder, keys refused), this window comes out with its log
-        bool loaded = _applicationView.CUE4Parse.Provider.Files.Count > 0;
-        await Application.Current.Dispatcher.InvokeAsync(() =>
-        {
-            if (loaded) WuwaStudio.OnGameLoaded();
-            else if (_studioOnly) ShowExplorer();
-        });
+        // WuWa fork: the Studio's modes open once the game's tables can be read; otherwise its start page says what is wrong
+        await Application.Current.Dispatcher.InvokeAsync(() => WuwaStudio.OnGameLoaded());
 
 #if DEBUG
         // await _threadWorkerView.Begin(cancellationToken =>

@@ -31,8 +31,8 @@ About 3 GB of free memory is enough for browsing. Building the character list fo
 
 ## First start
 
-1. Start `FModel.exe`. The Studio looks for Wuthering Waves in Steam, the Kuro launcher and Epic. If it finds the game, it's selected for you; otherwise pick the game folder yourself.
-2. The encryption keys are fetched automatically. If archives (the game's packed files) stay locked, open **Directory → AES** in FModel's window and refresh the keys.
+1. Start `FModel.exe`. The Studio looks for Wuthering Waves in Steam, the Kuro launcher and Epic. If it finds the game, it's selected for you; otherwise pick the game folder yourself. Any folder of the game's installation works.
+2. The encryption keys are fetched automatically. If that fails, the start page says so: check your internet connection and press **Try again**.
 3. The Studio opens on its own while the game files load. A loading ring shows the progress. You can start when it is gone.
 4. On the Characters page, **Export into** at the bottom right shows where the files go. At first that is `Output\Exports` beside `FModel.exe`. To change it, press the folder button beside the path. You can also set the **Output directory** in FModel's own window (menu **Settings**); the files then go to an `Exports` folder inside it. See [Where files go](#where-files-go).
 
@@ -165,8 +165,8 @@ FModel's explorer is still there behind the Studio. It's built when you first ne
 ## Troubleshooting
 
 - **Blender finds no animations.** Export the character again with **All animations** ticked.
-- **The Studio stays on the loading ring.** The game files are still loading, which can take a minute on a slow drive. If it never finishes, check that the game folder and keys are right in FModel's window (Ctrl+Shift+W reopens the Studio).
-- **Archives stay locked.** In FModel's window, open **Directory → AES** and refresh the keys.
+- **The Studio stays on the loading ring.** The game files are still loading, which can take a minute on a slow drive. If something is wrong, the start page says what it is, with buttons to try again or choose another game folder.
+- **"The game files are still locked".** The Studio could not get the right keys. Check your internet connection and firewall, then press **Try again**. After a game update it can take a while until the new keys are available. Version 4.4.4-wuwa.1 shows "There is no game file with the path ... db_role.db" instead: install the newest version.
 - **Characters list is empty or old.** Close the Studio and open Characters again; the list rebuilds after a game update.
 - **A picture looks wrong.** Pictures are drawn without the game's full shaders. The exported files are what matter for Blender.
 - **Exports go to the wrong place.** Check **Export into** at the bottom right of the Characters page and change it with the folder button beside it. The **Output directory** in FModel's own window (menu **Settings**) sets it too: exports then go into its `Exports` folder. For maps, check **Output folder** on the Map export page.

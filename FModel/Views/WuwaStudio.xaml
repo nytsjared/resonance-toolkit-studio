@@ -313,6 +313,16 @@
                                     <TextBlock x:Name="LoadingStep" FontSize="12" Foreground="{DynamicResource StudioDim}" Margin="0 2 0 0" Text="Starting ..." />
                                 </StackPanel>
                             </StackPanel>
+                            <!-- the game cannot be read: what is wrong and what to do -->
+                            <StackPanel x:Name="ProblemPanel" Margin="0 16 0 0" Visibility="Collapsed">
+                                <TextBlock x:Name="ProblemTitle" FontSize="16" Foreground="{DynamicResource StudioSignal}" TextWrapping="Wrap" />
+                                <TextBlock x:Name="ProblemText" FontSize="13" Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" TextWrapping="Wrap" Margin="0 4 0 10" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="ProblemRetry" Content="Try again" Padding="16 6" Click="OnRetryKeys" />
+                                    <Button x:Name="ProblemFolder" Content="Choose game folder" Padding="16 6" Margin="8 0 0 0" Click="OnChooseGameFolder" />
+                                    <Button Content="Show the log" Padding="16 6" Margin="8 0 0 0" Click="OnOpenExplorer" ToolTip="Opens FModel's own window" />
+                                </StackPanel>
+                            </StackPanel>
                         </StackPanel>
                     </DockPanel>
                     <UniformGrid Grid.Row="1" Columns="2" x:Name="HomeEntries">
