@@ -2,7 +2,7 @@
 
 # Resonance Toolkit: Studio
 
-**A modified version of [FModel](https://github.com/4sval/FModel) by JaredNyts, building on the Wuthering Waves fork by EMIL.** It exports Wuthering Waves characters, weapons, bikes, mechs, scene meshes and map areas from your own copy of the game, ready for the [Resonance Toolkit](https://github.com/nytsjared/resonance-toolkit) add-on for Blender.
+**My modified version of [FModel](https://github.com/4sval/FModel), building on the Wuthering Waves fork by EMIL.** It exports Wuthering Waves characters, weapons, bikes, mechs, scene meshes and map areas from your own copy of the game, ready for the [Resonance Toolkit](https://github.com/nytsjared/resonance-toolkit) add-on for Blender.
 
 It is a fan project. It is not made by or affiliated with the FModel team or Kuro Games.
 
@@ -27,7 +27,7 @@ There is no automatic update. New versions appear on the Releases page (Help ▸
 
 ## Problems and questions
 
-Please report them [here](https://github.com/nytsjared/resonance-toolkit-studio/issues), not to the FModel team: they can't help with this version.
+Please report them to me [here](https://github.com/nytsjared/resonance-toolkit-studio/issues), not to the FModel team: they can't help with this version.
 
 ## Build it yourself
 
@@ -41,7 +41,7 @@ The build stops with a message when that library is missing. More for developers
 
 ## Use of AI
 
-Most of the programming that this version adds to FModel was done by Claude, an AI model by Anthropic, under the direction of JaredNyts, who made the decisions and tested the app. This is about the additions listed in [CHANGES.md](CHANGES.md), not about FModel, CUE4Parse or Snooper themselves.
+Most of the programming that this version adds to FModel was done by Claude, an AI model by Anthropic, under my direction. I made the decisions and tested the app. This is about the additions listed in [CHANGES.md](CHANGES.md), not about FModel, CUE4Parse or Snooper themselves.
 
 ## Credits
 
