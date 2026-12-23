@@ -6,7 +6,7 @@
     <UseWPF>true</UseWPF>
     <ApplicationIcon>FModel.ico</ApplicationIcon>
     <Version>4.4.4.0</Version>
-    <InformationalVersion>4.4.4-wuwa.2</InformationalVersion>
+    <InformationalVersion>4.4.4-wuwa.3</InformationalVersion>
     <AssemblyVersion>4.4.4.0</AssemblyVersion>
     <FileVersion>4.4.4.0</FileVersion>
     <IsPackable>false</IsPackable>

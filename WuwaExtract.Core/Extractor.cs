@@ -422,7 +422,14 @@ public class ChainExtractor
             CharacterMesh = Roles.Body(prov, bpPkg, parents);
             if (CharacterMesh != null) foreach (var parent in parents) Run(parent);
         }
-        if (CharacterMesh != null && opt.IncludeBody) Run(CharacterMesh.Mesh);
+        if (CharacterMesh != null && opt.IncludeBody)
+        {
+            Run(CharacterMesh.Mesh);
+            // a playable character whose blueprint names a piece of its model (Denia's _Body): the complete model too, which is what
+            // the add-on lists and imports
+            if (CharacterMesh.Mesh.Contains("/Character/Role/", StringComparison.OrdinalIgnoreCase) &&
+                Roles.ModelParts(prov, CharacterMesh.Mesh).Full is { } whole && !whole.Equals(CharacterMesh.Mesh, StringComparison.OrdinalIgnoreCase)) Run(whole);
+        }
         foreach (var mesh in found.Select(a => a.Mesh).Distinct(StringComparer.OrdinalIgnoreCase))
             Run(mesh);
         if (opt.FollowAnimBlueprints) RunFollowMaps(found);

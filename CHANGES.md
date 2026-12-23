@@ -44,6 +44,7 @@ The export code behind the Studio, also usable from the command line.
 
 - **Game tables**: the tables whose layout changed in 4.0 are read again (characters, areas, instance levels, entity templates and quests, which are single files now), and texts split over two parts are joined.
 - **Patches**: when several patch folders are installed, files are taken in the game's own order, so an older patch no longer hides a newer file.
+- **Characters built from pieces** (Calcharo, Carlotta, Denia, Lupa, Rebecca, Zani): the export includes the complete model beside the pieces.
 - **Characters**: the new characters with their names, icons and props. Characters without an entry in the role table get their name from the dialogue texts where possible.
 - **The mech**: listed under Utilities and shown with its real armour, materials and paint. Exporting it with its body writes `WW_MechDIY.json` (parts, colours and presets), its icons and every part.
 - **New Federation**: the new region appears in World assets and Map export. Build map data also indexes the regions a map places.
@@ -64,7 +65,7 @@ The export code behind the Studio, also usable from the command line.
 - **Explorer**: 3D tile previews are drawn only for tiles on screen (or only under the mouse) through one shared queue, and never while an export runs. This makes the mesh view usable on folders with thousands of meshes.
 - **Export**: an "Export chain" action in the right-click menu and the export dialog. Exports always land in an `Exports` folder under the chosen output folder.
 - **Game detection**: Wuthering Waves is found by itself, also after its folder moved. Any folder of the installation can be picked by hand, and settings saved by another FModel version are completed.
-- **Keys**: a failed download is repeated instead of waiting for the next day. If the game files stay locked, the Studio's start page says so and offers to try again.
+- **Keys**: for Wuthering Waves the Studio always asks its own address first, so settings left by another FModel version cannot give it outdated keys. A failed download is repeated instead of waiting for the next day. If the game files stay locked, the Studio's start page says so and offers to try again.
 - **Images**: saving a texture writes its JSON beside it.
 
 ### CUE4Parse

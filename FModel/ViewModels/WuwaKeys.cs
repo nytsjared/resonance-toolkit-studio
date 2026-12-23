@@ -19,11 +19,12 @@ public static class WuwaKeys
     /// <summary>True when the selected folder is a Wuthering Waves install.</summary>
     public static bool IsGame => WuwaGameDetection.InstallOf(UserSettings.Default.CurrentDir?.GameDirectory) != null;
 
-    /// <summary>The keys from the saved address; from the usual one when that gives none.</summary>
+    /// <summary>The keys from the Studio's own address, whatever another FModel saved in the shared settings (an old address there can
+    /// answer with outdated keys); from the saved address only when the own one gives none.</summary>
     public static AesResponse Fetch(DynamicApiEndpoint api, CancellationToken token, EndpointSettings saved)
     {
         var usual = EndpointSettings.Default(WuwaGameDetection.GameName)[0];
-        foreach (var address in new[] { saved, usual }.DistinctBy(a => a.Url + a.Path))
+        foreach (var address in new[] { usual, saved }.DistinctBy(a => a.Url + a.Path))
         {
             try
             {
