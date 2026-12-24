@@ -2,25 +2,43 @@ This software includes material developed by the following third-party libraries
 
 - ACL, Animation Compression Library (https://github.com/nfrechette/acl/blob/develop/LICENSE) - Copyright (c) 2017 Nicholas Frechette & Animation Compression Library contributors. Licensed under the MIT License. Uses RTM, Realtime Math (https://github.com/nfrechette/rtm/blob/develop/LICENSE) - Copyright (c) 2018 Nicholas Frechette. Licensed under the MIT License.
 - Adonis UI (https://github.com/benruehl/adonis-ui/blob/master/LICENSE) - Copyright (c) 2018 Benjamin Rühl. Licensed under the MIT License.
+- AsyncKeyedLock (https://github.com/MarkCiliaVincenti/AsyncKeyedLock) - Copyright (c) 2026 Mark Cilia Vincenti. Licensed under the MIT License.
 - AutoUpdater.NET (https://github.com/ravibpatel/AutoUpdater.NET/blob/master/LICENSE) - Copyright (c) 2012-2023 RBSoft. Licensed under the MIT License.
 - AvalonEdit (https://github.com/icsharpcode/AvalonEdit/blob/master/LICENSE) - Copyright (c) AvalonEdit Contributors. Licensed under the MIT License.
+- CommunityToolkit.HighPerformance (https://github.com/CommunityToolkit/dotnet) - Copyright (c) .NET Foundation and Contributors. Licensed under the MIT License.
 - CSCore (https://github.com/filoe/cscore/blob/master/license.md) - Licensed under the MS-PL License.
 - CUE4Parse (https://github.com/FabianFG/CUE4Parse/blob/master/LICENSE) - Copyright 2023 CUE4Parse Contributors. Licensed under the Apache License 2.0.
+- Detex (https://github.com/hglm/detex) - Copyright (c) 2015 Harm Hanemaaijer. Licensed under the ISC License. It is inside CUE4Parse-Conversion.dll.
 - DiscordRichPresence (https://github.com/Lachee/discord-rpc-csharp/blob/master/LICENSE) - Copyright (c) 2021 Lachee. Licensed under the MIT License.
 - EpicManifestParser (https://github.com/NotOfficer/EpicManifestParser/blob/master/LICENSE) - Copyright (c) 2020 NotOfficer. Licensed under the MIT License.
+- ExCSS (https://github.com/TylerBrinks/ExCSS) - Tyler Brinks. Licensed under the MIT License.
+- Flurl (https://flurl.dev) - Copyright (c) Todd Menier 2023. Licensed under the MIT License.
+- GLFW (https://www.glfw.org) - Copyright (c) 2002-2006 Marcus Geelnard, Copyright (c) 2006-2019 Camilla Löwy. Licensed under the zlib License.
+- HarfBuzzSharp (https://github.com/mono/SkiaSharp) - Copyright (c) Microsoft Corporation. Licensed under the MIT License.
 - ImGui.NET (https://github.com/mellinoe/ImGui.NET/blob/master/LICENSE) - Copyright (c) 2017 Eric Mellino and ImGui.NET contributors. Licensed under the MIT License.
+- IndexRange (https://github.com/bgrainger/IndexRange) - Copyright 2019-2025 Bradley Grainger. Licensed under the MIT License.
 - K4os.Compression.LZ4 (https://github.com/MiloszKrajewski/K4os.Compression.LZ4/blob/master/LICENSE) - Copyright (c) 2017 Milosz Krajewski. Licensed under the MIT License.
+- MemoryPack (https://github.com/Cysharp/MemoryPack) - Copyright (c) Cysharp, Inc. Licensed under the MIT License.
+- Microsoft.Bcl.Memory, System.IO.Hashing, System.Numerics.Tensors (https://github.com/dotnet/runtime) - Copyright (c) Microsoft Corporation, .NET Foundation and Contributors. Licensed under the MIT License.
 - Microsoft.Data.Sqlite (https://github.com/dotnet/efcore/blob/main/LICENSE.txt) - Copyright (c) .NET Foundation and Contributors. Licensed under the MIT License. Used by WuwaExtract; it bundles SQLitePCLRaw (https://github.com/ericsink/SQLitePCL.raw/blob/master/LICENSE.TXT, Copyright 2014-2024 SourceGear, LLC, Apache License 2.0) and SQLite (https://sqlite.org/copyright.html, public domain).
+- Microsoft.Web.WebView2 (https://aka.ms/webview) - Copyright (C) Microsoft Corporation. Licensed under the BSD 3-Clause License.
+- NAudio.Core (https://github.com/naudio/NAudio) - Copyright (c) Mark Heath 2023. Licensed under the MIT License.
 - Newtonsoft.Json (https://github.com/JamesNK/Newtonsoft.Json/blob/master/LICENSE.md) - Copyright (c) 2007 James Newton-King. Licensed under the MIT License.
 - NVorbis (https://github.com/NVorbis/NVorbis/blob/master/LICENSE) - Copyright (c) 2020 Andrew Ward. Licensed under the MIT License.
+- OggVorbisEncoder (https://github.com/SteveLillis/.NET-Ogg-Vorbis-Encoder) - Steve Lillis. Licensed under the MIT License.
 - Oodle.NET (https://github.com/NotOfficer/Oodle.NET/blob/master/LICENSE) - Copyright (c) 2021 Officer. Licensed under the MIT License.
+- OodleSharp - Copyright (c) 2026 NotOfficer. Licensed under the MIT License.
 - Ookii.Dialogs.Wpf (https://github.com/ookii-dialogs/ookii-dialogs-wpf/blob/master/LICENSE) - Copyright (c) C. Augusto Proiete 2018-2021 & Sven Groot 2009-2018. Licensed under the BSD 3-Clause License.
 - OpenTK (https://github.com/opentk/opentk/blob/master/LICENSE.md) - Copyright (c) 2006-2019 Stefanos Apostolopoulos for the Open Toolkit project. Licensed under the MIT License.
 - RestSharp (https://github.com/restsharp/RestSharp/blob/dev/LICENSE.txt) - Copyright (c) .NET Foundation and Contributors. Licensed under the Apache License 2.0.
 - Serilog (https://github.com/serilog/serilog/blob/dev/LICENSE) - Copyright 2013-2015 Serilog Contributors. Licensed under the Apache License 2.0.
+- SharpGLTF (https://github.com/vpenades/SharpGLTF) - Copyright (c) 2025 Vicente Penades. Licensed under the MIT License.
 - SixLabors.ImageSharp (https://github.com/SixLabors/ImageSharp/blob/main/LICENSE) - Copyright (c) Six Labors. Licensed under the Apache License 2.0.
 - SkiaSharp (https://github.com/mono/SkiaSharp/blob/main/LICENSE.md) - Copyright (c) 2015-2016 Xamarin, Inc. & 2017-2018 Microsoft Corporation. Licensed under the MIT License.
+- Svg.Skia, ShimSkiaSharp, Svg.Animation, Svg.Model, Svg.SceneGraph (https://github.com/wieslawsoltes/Svg.Skia) - Copyright (c) Wiesław Šoltés 2026. Licensed under the MIT License. Svg.Custom, from the same project, is licensed under the MS-PL License.
 - VirtualizingWrapPanel (https://github.com/sbaeumlisberger/VirtualizingWrapPanel/blob/master/LICENSE) - Copyright (c) 2019 S. Bäumlisberger. Licensed under the MIT License.
+
+CUE4Parse and Snooper contain further libraries. They are listed in their own files: CUE4Parse/NOTICE and Snooper/NOTICE in the source, and the folder "licences" in the download.
 
 ---------------------------------------------------------------------------
 
@@ -29,6 +47,8 @@ LICENSE TEXTS
 2. MS-PL License
 3. BSD 3-Clause License
 4. Apache License 2.0
+5. ISC License (Detex)
+6. zlib License (GLFW)
 
 ---------------------------------------------------------------------------
 
@@ -293,3 +313,40 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
    END OF TERMS AND CONDITIONS
 
 ---------------------------------------------------------------------------
+
+ISC License (Detex)
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---------------------------------------------------------------------------
+
+zlib License (GLFW)
+
+This software is provided 'as-is', without any express or implied
+warranty. In no event will the authors be held liable for any damages
+arising from the use of this software.
+
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not
+   claim that you wrote the original software. If you use this software
+   in a product, an acknowledgment in the product documentation would
+   be appreciated but is not required.
+
+2. Altered source versions must be plainly marked as such, and must not
+   be misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source
+   distribution.
