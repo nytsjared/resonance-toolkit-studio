@@ -270,6 +270,7 @@ public static class MechDiy
                 ex.Run(p.DataAsset, "<mech part>");   // brings the part's materials and their textures
             }
             foreach (var mat in model.Fixed.SelectMany(x => x.Materials).Where(x => !IsEmpty(x)).Distinct(StringComparer.OrdinalIgnoreCase)) ex.Run(mat, "<mech part>");
+            ExportRecord.AddShared(exportRoot, "mechs", ex.Exported);
             foreach (var e in ex.Errors) log?.Invoke($"mech: error {e.Package}: {e.Error}");
             log?.Invoke($"mech: {ex.Exported.Count} packages of its parts exported");
         }

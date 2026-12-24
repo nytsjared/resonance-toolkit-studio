@@ -269,6 +269,7 @@ public static class VehicleDiy
                 if (prov.TryGetGameFile(g + ".uasset", out _)) exFx.Run(g, "<vehicle effect>");
                 else notes.Add($"effect not in the paks: {g}");
             }
+            ExportRecord.AddShared(exportRoot, "bikes", exFx.Exported);
             int nl = Layering.WriteAll(exFx.Exported, exportRoot, exFx.Errors);
             foreach (var e in exFx.Errors) log?.Invoke($"vehicle DIY: error {e.Package}: {e.Error}");
             log?.Invoke($"vehicle DIY: frame effects: {effectGroups.Distinct(StringComparer.OrdinalIgnoreCase).Count()} roots, {exFx.Exported.Count} packages exported, {nl} layering files");
@@ -286,6 +287,7 @@ public static class VehicleDiy
                 foreach (var b in abps) exAnim.Run(b, "<accessory>");
                 foreach (var a in anims) exAnim.Run(a, abps.FirstOrDefault() ?? "<accessory>");
             }
+            ExportRecord.AddShared(exportRoot, "bikes", exMesh.Exported.Concat(exAnim.Exported));
             foreach (var m in exMesh.Missing.Concat(exAnim.Missing)) log?.Invoke($"vehicle DIY: missing {m.Reference} (from {m.From}): {m.Reason}");
             foreach (var e in exMesh.Errors.Concat(exAnim.Errors)) log?.Invoke($"vehicle DIY: error {e.Package}: {e.Error}");
             var lost = accAssets.SelectMany(a => a.anims).Distinct().Where(a => !File.Exists(Local(exportRoot, a + ".ueanim"))).ToList();
@@ -302,6 +304,7 @@ public static class VehicleDiy
                 cancel.ThrowIfCancellationRequested();
                 if (prov.TryGetGameFile(r + ".uasset", out _)) exWrap.Run(r, "<vehicle wrap>");
             }
+            ExportRecord.AddShared(exportRoot, "bikes", exWrap.Exported);
             foreach (var e in exWrap.Errors) log?.Invoke($"vehicle DIY: error {e.Package}: {e.Error}");
             log?.Invoke($"vehicle DIY: wraps: {roots.Count} roots, {exWrap.Exported.Count} packages exported");
         }

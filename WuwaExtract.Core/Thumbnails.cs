@@ -50,7 +50,7 @@ public static class Thumbnails
     public record Job(string Group, string Key, string Label, string Kind, string Source, bool FigureType, bool HasIcon, string FirstMesh,
                       List<string> Aliases);
 
-    public record Options(HashSet<string> Groups, bool OnlyChanged = true, bool WithGameIcons = false, int Limit = 0, string Only = null);
+    public record Options(HashSet<string> Groups, bool OnlyChanged = true, bool WithGameIcons = false, int Limit = 0, string Only = null, bool OnlyExported = false);
     public record GroupResult(string Group, int Planned, int Rendered, int Unchanged, int IconSkipped, int Failed, double Seconds, long Bytes,
                               Dictionary<string, int> Reasons, string Example);
     public record Result(List<GroupResult> Groups, string Index, double Seconds, bool Cancelled);
@@ -143,9 +143,23 @@ public static class Thumbnails
 
     /// <summary>Every job of the catalog (all groups; Run filters), then every model exported below Character/ that no catalog job
     /// draws (NPC parts, cube models, one-file NPCs and props the addon's Find Model lists by their first file): its own picture,
-    /// keyed by its package path (exportRoot null = catalog only).</summary>
-    public static List<Job> Plan(JObject catalog, string exportRoot = null)
+    /// keyed by its package path (exportRoot null = catalog only). onlyExported leaves out the entries whose model is not in the
+    /// export: the ones the addon's library does not show.</summary>
+    public static List<Job> Plan(JObject catalog, string exportRoot = null, bool onlyExported = false)
     {
+        var onDisk = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);   // looks share most of their parts
+        bool There(string package)
+        {
+            if (package == null) return false;
+            if (!onDisk.TryGetValue(package, out bool there))
+                onDisk[package] = there = File.Exists(Path.Combine(exportRoot, package.Replace('/', Path.DirectorySeparatorChar) + ".uemodel"));
+            return there;
+        }
+        // a look is made of several models and needs them all
+        bool Exported(JObject e) => (string)e["type"] == "NpcLook"
+            ? e["meshes"] is JArray { Count: > 0 } parts && parts.All(m => There((string)m))
+            : There(FirstMesh(e["meshes"]));
+        onlyExported &= exportRoot != null;
         var entries = catalog["entries"] as JArray ?? new JArray();
         var jobs = new List<Job>(); var seen = new HashSet<string>();
         var roleAliases = new Dictionary<string, List<string>>();
@@ -155,7 +169,7 @@ public static class Thumbnails
         foreach (var r in RoleRows(entries).OfType<JObject>())
         {
             string key = (string)r["thumbnail_key"];
-            if (key == null || !seen.Add(key)) continue;
+            if (key == null || onlyExported && !There((string)r["model"]) || !seen.Add(key)) continue;
             jobs.Add(new Job("characters", key, (string)r["skin_name"] ?? (string)r["character"] ?? Leaf(key), "single", (string)r["model"], true,
                              r["icon"]?.Type == JTokenType.String, key, roleAliases.GetValueOrDefault(key) ?? new List<string>()));
         }
@@ -164,7 +178,7 @@ public static class Thumbnails
             string type = (string)e["type"];
             if (type == "Skin" || type == "Blueprint" && (string)e["kind"] == "Role") continue;   // the roles list covers them
             string key = EntryKey(e);
-            if (key == null || !seen.Add(key)) continue;
+            if (key == null || onlyExported && !Exported(e) || !seen.Add(key)) continue;
             string kind = type switch { "NpcLook" => "look", "Blueprint" => "blueprint", _ => "single" };
             string source = type switch { "NpcLook" => (string)e["setup"], "Blueprint" => (string)e["blueprint"], _ => FirstMesh(e["meshes"]) };
             bool figure = type == "NpcLook";   // Blueprints decide from their skeleton and box
@@ -290,7 +304,7 @@ public static class Thumbnails
             catalog = ReadCatalog(exportRoot) ?? throw new InvalidOperationException("WW_Catalog.json could not be written");
         }
         using var imports = new ImportCache();   // packages several entries refer to are opened once
-        var all = Plan(catalog, exportRoot);
+        var all = Plan(catalog, exportRoot, opt.OnlyExported);
         var todo = all.Where(j => opt.Groups.Contains(j.Group) && (opt.Only == null || j.Key.Contains(opt.Only.ToLowerInvariant()))).ToList();
         int total = todo.Count(j => opt.WithGameIcons || !j.HasIcon);
         if (opt.Limit > 0) total = Math.Min(total, opt.Limit * opt.Groups.Count);
@@ -319,7 +333,9 @@ public static class Thumbnails
                     bool figure = scene.IsFigure(j.FigureType), head = figure && scene.HeadPos != null && scene.HeadScale() != null;   // upright models only: a four-legged head sits as low as its pelvis
                     if (Environment.GetEnvironmentVariable("WUWA_THUMB_DEBUG") != null) log?.Invoke($"thumbnails: debug {j.Key}: {scene.Describe()}, head shot {head}");
                     bool extra = figure || head;   // a full picture beside the main one
-                    if (opt.OnlyChanged && entries[j.Key] is JObject old && (string)old["sig"] == scene.Signature && File.Exists(file)
+                    bool whole = head && scene.HeadGrown() == 0;   // its head cannot be told from its body: the whole model in every picture
+                    string sig = scene.Signature + (head && scene.HeadGrown() != 1 ? "+wider" : "");   // drawn again only where the frame is another one now
+                    if (opt.OnlyChanged && entries[j.Key] is JObject old && (string)old["sig"] == sig && File.Exists(file)
                         && (!extra || File.Exists(fullFile)) && (!(figure && head) || File.Exists(upperFile)))
                     { unchanged++; done++; continue; }
                     scene.LoadTextures();
@@ -327,8 +343,8 @@ public static class Thumbnails
                     float yaw = figure || scene.Turned ? 30 : 90, pitch = figure || scene.Turned ? 5 : 15;
                     // main picture: a head shot where the model has Bip001Head (straight on, HeadZoom x the head scale), else the
                     // figure's upper body or the whole object
-                    var px = head ? scene.RenderHead(Size, Supersample, 90 - HeadYaw, HeadPitch, HeadZoom, HeadLift) : null;
-                    px ??= scene.Render(Size, Supersample, 90 - yaw, pitch, figure ? scene.PelvisZ : null);
+                    var px = head ? scene.HeadShot(Size, Supersample) : null;
+                    px ??= scene.Render(Size, Supersample, 90 - yaw, pitch, figure && !whole ? scene.PelvisZ : null);
                     if (px == null) { failed++; reasons["nothing drawn"] = reasons.GetValueOrDefault("nothing drawn") + 1; done++; continue; }
                     Png.WriteRgba8(file, Size, Size, px);
                     bytes += new FileInfo(file).Length;
@@ -341,14 +357,14 @@ public static class Thumbnails
                     else if (File.Exists(fullFile)) File.Delete(fullFile);
                     if (figure && head)
                     {
-                        var pu = scene.Render(Size, Supersample, 90 - yaw, pitch, scene.PelvisZ);
+                        var pu = scene.Render(Size, Supersample, 90 - yaw, pitch, whole ? null : scene.PelvisZ);
                         if (pu != null) { Png.WriteRgba8(upperFile, Size, Size, pu); bytes += new FileInfo(upperFile).Length; upperRel = FileRelS(j.Key, "_upper"); }
                     }
                     else if (File.Exists(upperFile)) File.Delete(upperFile);
                     var row = new JObject
                     {
                         ["group"] = gk, ["file"] = FileRel(j.Key, false), ["full"] = fullRel, ["upper"] = upperRel, ["head"] = head,
-                        ["mtime"] = File.GetLastWriteTimeUtc(file).ToString("yyyy-MM-ddTHH:mm:ssZ"), ["mesh"] = j.FirstMesh, ["sig"] = scene.Signature,
+                        ["mtime"] = File.GetLastWriteTimeUtc(file).ToString("yyyy-MM-ddTHH:mm:ssZ"), ["mesh"] = j.FirstMesh, ["sig"] = sig,
                     };
                     entries[j.Key] = row;
                     foreach (var a in j.Aliases) entries[a] = new JObject(row) { ["alias_of"] = j.Key };
@@ -370,7 +386,7 @@ public static class Thumbnails
             }
             var gr = new GroupResult(gk, jobs.Count, rendered, unchanged, iconSkip, failed, gsw.Elapsed.TotalSeconds, bytes, reasons, example);
             results.Add(gr);
-            if (!cancelled && opt.Limit == 0 && opt.Only == null && index["groups_done"] is JArray gd && !gd.Any(t => (string)t == gk)) gd.Add(gk);
+            if (!cancelled && opt.Limit == 0 && opt.Only == null && !opt.OnlyExported && index["groups_done"] is JArray gd && !gd.Any(t => (string)t == gk)) gd.Add(gk);
             WriteIndex(exportRoot, index);
             log?.Invoke($"thumbnails: {glabel}: {rendered} rendered, {unchanged} unchanged, {iconSkip} with a game icon skipped, {failed} failed, " +
                         $"{gsw.Elapsed.TotalSeconds:F0} s, {bytes / 1024} KB" + (reasons.Count > 0 ? " (" + string.Join("; ", reasons.Select(r => $"{r.Key} x{r.Value}")) + ")" : ""));
@@ -413,8 +429,9 @@ public static class Thumbnails
         scene.LoadTextures();
         bool figure = scene.IsFigure(figureType), head = figure && scene.HeadPos != null && scene.HeadScale() != null;
         float yaw = figure || scene.Turned ? 30 : 90, pitch = figure || scene.Turned ? 5 : 15;
-        var px = head ? scene.RenderHead(size, supersample, 90 - HeadYaw, HeadPitch, HeadZoom, HeadLift) : null;
-        return px ?? scene.Render(size, supersample, 90 - yaw, pitch, figure ? scene.PelvisZ : null);
+        bool whole = head && scene.HeadGrown() == 0;
+        var px = head ? scene.HeadShot(size, supersample) : null;
+        return px ?? scene.Render(size, supersample, 90 - yaw, pitch, figure && !whole ? scene.PelvisZ : null);
     }
 
     /// <summary>One mesh, flat look, for FModel's asset-grid previews: RGBA8 rows top-down (straight alpha), or null. azimuth =
@@ -459,6 +476,33 @@ public static class Thumbnails
         if (scene.Error != null) return null;
         scene.LoadTextures(textureSize);
         return scene.BuildView();
+    }
+
+    /// <summary>A blueprint's model put together for an interactive viewer: its main mesh with the head, hair and other parts the
+    /// blueprint hangs on it. main = the mesh to show in place of the blueprint's own (the model kept whole), parts = the pieces
+    /// that one already holds. Null when nothing hangs on it, so that the main mesh alone is the model.</summary>
+    public static ViewMesh BuildViewBlueprint(IFileProvider prov, string bp, string main, ICollection<string> parts, int textureSize = 1024)
+    {
+        using var scene = Scene.Of(prov);
+        try { if (scene.AddBlueprint(prov, bp, main, parts, true) < 2) return null; }
+        catch (MeshMissing) { return null; }
+        scene.LoadTextures(textureSize);
+        return scene.BuildView();
+    }
+
+    /// <summary>What to leave out when an entry's blueprint is put together for the viewer, or null when its main mesh is the
+    /// whole model: only NPCs and monsters are built from several meshes. whole = the model kept whole, pieces = its parts.
+    /// A playable character's model is complete, so of what an NPC version of it wears only the things on the head count (a
+    /// crown, a mask), not its weapons, effects or a second outfit.</summary>
+    public static HashSet<string> ViewSkips(RoleEntry e, string whole, IEnumerable<string> pieces)
+    {
+        if (e.Type != EntryType.Blueprint || e.Blueprint == null || e.Group is not (Roles.Npcs or Roles.Monsters)) return null;
+        static bool OfRole(string mesh) => mesh != null && mesh.Contains("/Character/Role/", StringComparison.OrdinalIgnoreCase);
+        var skip = new HashSet<string>(pieces, StringComparer.OrdinalIgnoreCase);
+        if (OfRole(whole ?? e.Meshes.FirstOrDefault()))
+            foreach (var c in e.Components ?? new List<MeshPart>())
+                if (c.Mesh != null && !(c.Socket == "Bip001Head" || whole == null && OfRole(c.Mesh))) skip.Add(c.Mesh);
+        return skip;
     }
 
     /// <summary>The mech, whole (its blueprint) or one of its part meshes, with the materials the game puts on, for an interactive
@@ -611,6 +655,8 @@ public static class Thumbnails
                    ?? exports.FirstOrDefault(o => o is USkeletalMesh || o is UStaticMesh);
         }
 
+        public static Scene Of(IFileProvider prov) => new() { prov = prov };
+
         public static Scene Build(IFileProvider prov, Job j)
         {
             var s = new Scene { prov = prov };
@@ -680,7 +726,9 @@ public static class Thumbnails
             return pos.Count > 0;
         }
 
-        void AddBlueprint(IFileProvider prov, string bp)
+        /// <summary>The blueprint's visible meshes at their places. placedOnly leaves out what the game puts in its place only while
+        /// playing (a weapon without a socket would lie at the feet). Returns how many meshes were added.</summary>
+        public int AddBlueprint(IFileProvider prov, string bp, string main = null, ICollection<string> skip = null, bool placedOnly = false)
         {
             if (!prov.TryGetGameFile(bp + ".uasset", out _)) throw new MeshMissing();
             var exports = Roles.ComponentExports(prov.LoadPackage(bp + ".uasset"));
@@ -688,7 +736,8 @@ public static class Thumbnails
             var list = new List<Attachment>();
             if (root != null) list.Add(root);
             list.AddRange(Blueprint.ReadAttachments(exports).Where(a => a.Component != "CharacterMesh0"));
-            if (list.Count == 0) { Error = "no mesh components"; return; }
+            if (list.Count == 0) { Error = "no mesh components"; return 0; }
+            if (root != null && main != null) list[0] = root = root with { Mesh = main };
             var byName = list.GroupBy(a => a.Component).ToDictionary(g => g.Key, g => g.First());
             var world = new Dictionary<string, FTransform>(); var meshes = new Dictionary<string, UObject>();
             UObject MeshOf(Attachment a)
@@ -713,12 +762,48 @@ public static class Thumbnails
             }
             // the blueprint in its CharacterMesh0's space (mesh forward +Y)
             var toMesh = root != null ? World(root, 0).Inverse() : FTransform.Identity;
+            int added = 0;
             foreach (var a in list)
             {
-                if (!a.Visible) continue;
+                if (!a.Visible || a != root && skip != null && skip.Contains(a.Mesh)) continue;
                 var mesh = MeshOf(a);
-                if (mesh == null) continue;
-                AddMesh(mesh, World(a, 0) * toMesh, a.Mesh, a == root);
+                if (mesh == null || placedOnly && a != root && !Placed(a, mesh)) continue;
+                int from = pos.Count / 9;
+                if (!AddMesh(mesh, World(a, 0) * toMesh, a.Mesh, a == root)) continue;
+                if (placedOnly && a != root && root != null && from > 0 && Dwarfs(from)) { Cut(from); continue; }
+                added++;
+            }
+            return added;
+
+            // a part that would make the model small in the view: a boss's giant weapon, a ring of debris, a sheet of smoke
+            bool Dwarfs(int from)
+            {
+                var (mn, mx) = Box(0, from * 9); var (pn, px) = Box(from * 9, pos.Count);
+                float size = 0, part = 0, beyond = 0;
+                for (int i = 0; i < 3; i++)
+                {
+                    size = Math.Max(size, mx[i] - mn[i]); part = Math.Max(part, px[i] - pn[i]);
+                    beyond = Math.Max(beyond, Math.Max(mn[i] - pn[i], px[i] - mx[i]));
+                }
+                bool plain = Enumerable.Range(from, triTex.Count - from).All(t => triTex[t] is var s && (s < 0 || s >= textures.Count || textures[s] is { Source: null, ArraySource: null, Px: null }));
+                return beyond > 0.5f * size || plain && part > 0.15f * size;
+            }
+
+            void Cut(int from)
+            {
+                pos.RemoveRange(from * 9, pos.Count - from * 9); uv.RemoveRange(from * 6, uv.Count - from * 6);
+                triTex.RemoveRange(from, triTex.Count - from); triSlice.RemoveRange(from, triSlice.Count - from);
+            }
+
+            // it has a place of its own: a socket, an offset, or the bones of the mesh it follows
+            bool Placed(Attachment a, UObject mesh)
+            {
+                if (a.Location is { } l && l.Any(x => Math.Abs(x) > 0.01) || mesh is not USkeletalMesh part) return true;
+                if (a.Parent == null || !byName.TryGetValue(a.Parent, out var p) || MeshOf(p) is not { } pm) return false;
+                if (a.Bone != null) return SocketTransform(pm, a.Bone) != null;
+                if (pm is not USkeletalMesh body) return false;
+                var own = ComponentBones(part); var theirs = ComponentBones(body);
+                return own.Count > 1 && own.Keys.Count(theirs.ContainsKey) >= 0.6 * own.Count;
             }
         }
 
@@ -1312,6 +1397,53 @@ public static class Thumbnails
             var (mn, mx) = Box();
             return (mx[2] - mn[2]) / 6f;
         }
+
+        /// <summary>How full a head shot may be: above this share of covered picture it shows a piece of the model, not its head.
+        /// It then grows until no more than Roomy is covered.</summary>
+        internal static float FullPicture = 0.85f, Roomy = 0.62f;
+        const float FrameStep = 1.2f;
+
+        bool measured; float grown = 1;
+
+        /// <summary>How much wider than usual the head shot has to be: 1 for people. The distance from hips to head does not say how
+        /// large the head of an animal, a machine or a masked giant is; the frame then grows until the model's outline shows in it.
+        /// 0 = not before the whole model fits: it is drawn whole.</summary>
+        public float HeadGrown()
+        {
+            if (measured) return grown;
+            measured = true;
+            if (HeadPos is null || HeadScale() is not { } hs) return grown = 1;
+            var (mn, mx) = Box();
+            float whole = Math.Max(mx[2] - mn[2], Math.Max(mx[0] - mn[0], mx[1] - mn[1]));
+            for (grown = 1; grown * HeadZoom * hs < whole; grown *= FrameStep)
+                if (Covered(Render(48, 1, 90 - HeadYaw, HeadPitch, null, HeadFocus(HeadLift, grown), grown * HeadZoom * hs, 0)) <= (grown == 1 ? FullPicture : Roomy)) return grown;
+            return grown = 0;
+        }
+
+        static float Covered(byte[] rgba)
+        {
+            if (rgba == null) return 0;
+            int n = 0;
+            for (int i = 3; i < rgba.Length; i += 4) if (rgba[i] > 0) n++;
+            return n * 4f / rgba.Length;
+        }
+
+        /// <summary>What the head shot looks at. A wider one moves up, as far as the model goes on above it: hats, ears and horns.</summary>
+        FVector HeadFocus(float lift, float wider)
+        {
+            var h = HeadPos.Value;
+            float hs = HeadScale() ?? 0, z = h.Z + lift * hs;
+            if (wider > 1)
+            {
+                float frame = wider * HeadZoom * hs, above = Box().mx[2] - (z + frame / 2);
+                if (above > 0) z += Math.Min(above, 0.1f * frame);
+            }
+            return new FVector(h.X, h.Y, z);
+        }
+
+        /// <summary>The main picture of a figure with a head bone: its head shot, or null when the whole model has to be shown.</summary>
+        public byte[] HeadShot(int size, int ss)
+            => HeadGrown() is > 0 and var g && HeadScale() is { } hs ? Render(size, ss, 90 - HeadYaw, HeadPitch, null, HeadFocus(HeadLift, g), g * HeadZoom * hs, 0) : null;
 
         /// <summary>A head shot: the frame centred on Bip001Head raised by lift x the head scale, the frame's width = zoom x the
         /// head scale. Null without a head bone.</summary>

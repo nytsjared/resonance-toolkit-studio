@@ -1,12 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The command-line exporter (wuwa_extract.exe), built from the same sources as the standalone tool. FModel's
-       "Map export (WuWa)" panel runs it as a child process: <FModel folder>\wuwa_extract\wuwa_extract.exe. -->
+  <!-- The command-line exporter (wuwa_extract.exe), built into the Studio's folder. The Studio's map page
+       runs it as a child process. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>disable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
     <AssemblyName>wuwa_extract</AssemblyName>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
@@ -22,6 +24,6 @@
     <!-- the garbage collector gives freed memory back sooner (map exports: about 2 GB less peak and fewer forced collections) -->
     <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
     <!-- One collector heap on purpose: with four, a map export that just fits its memory limit is stopped (3.7 GB became more than
-         3.8 GB). The Studio's character exports run in FModel.exe, which has four. -->
+         3.8 GB). The Studio's character exports run in its own process, which has four. -->
   </ItemGroup>
 </Project>

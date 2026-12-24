@@ -98,10 +98,20 @@ public static class Outputs
     public static string WriteManifest(ChainExtractor ex, string outDir, string mode, IEnumerable<string> roots)
     {
         var list = roots.ToList();
-        string tag = list.Count > 0 ? Tag(list[0]) : mode ?? "run";
-        return WriteAt(ManifestPath(outDir, tag), new
+        string tag = list.Count > 0 ? Tag(list[0]) : mode ?? "run", root = string.Join(";", list), path = ManifestPath(outDir, tag);
+        var record = File.Exists(path) ? ExportRecord.Read(path) : null;
+        if (record?.Root != null && !record.Root.Equals(root, StringComparison.OrdinalIgnoreCase))
+        {   // another model whose file has the same name keeps its manifest
+            path = ManifestPath(outDir, tag + "_" + Convert.ToHexString(System.Security.Cryptography.SHA1.HashData(Encoding.UTF8.GetBytes(root.ToLowerInvariant())), 0, 4));
+            record = File.Exists(path) ? ExportRecord.Read(path) : null;
+        }
+        record ??= new ExportRecord();
+        record.Add(ex.Exported);
+        foreach (var (package, wrote) in ex.ReadOnly) { record.Used.Add(package); if (wrote) record.Written.Add(package); }
+        return WriteAt(path, new
         {
-            tool = "wuwa_extract", mode, root = string.Join(";", list), outDir,
+            tool = "wuwa_extract", mode, root, outDir,
+            packages = record.ToJson(),   // of every run of this root: what it wrote, and what was there before (ExportRemoval)
             counts = new { exported = ex.Exported.Count, missing = ex.Missing.Count, skipped = ex.Skipped.Count, errors = ex.Errors.Count, warnings = ex.Warnings.Count },
             exported = ex.Exported, missing = ex.Missing, skipped = ex.Skipped, errors = ex.Errors, warnings = ex.Warnings,
             bullets = ex.BulletList,   // the bullets the notifies spawn and the groups their rows bring (RunBullets)

@@ -1,0 +1,30 @@
+<!-- Resonance Toolkit: Studio - a newer version: what is new in it, the download, the restart. Shown under the header's update button. -->
+<UserControl x:Class="ResonanceStudio.Views.WuwaUpdate"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adonisUi="clr-namespace:AdonisUI;assembly=AdonisUI"
+             Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/WuwaPickerStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel Margin="18 14 18 16">
+        <TextBlock x:Name="TitleText" FontSize="18" FontWeight="SemiBold" />
+        <TextBlock x:Name="SubText" Style="{StaticResource PickerSecondary}" Margin="0 3 0 0" />
+        <ScrollViewer MaxHeight="320" VerticalScrollBarVisibility="Auto" Margin="-4 12 0 0">
+            <TextBlock x:Name="NotesText" TextWrapping="Wrap" FontSize="13" LineHeight="19" Margin="0 0 10 0" />
+        </ScrollViewer>
+        <ProgressBar x:Name="Bar" Height="3" Minimum="0" Maximum="1" BorderThickness="0" Margin="0 14 0 0" Visibility="Collapsed"
+                     Background="{DynamicResource {x:Static adonisUi:Brushes.Layer2BackgroundBrush}}" Foreground="{DynamicResource StudioSignal}" />
+        <TextBlock x:Name="StateText" TextWrapping="Wrap" FontSize="12.5" Margin="0 12 0 0" />
+        <DockPanel Margin="0 14 0 0" LastChildFill="False">
+            <Button x:Name="MainButton" Style="{DynamicResource WuwaPrimaryButton}" Height="30" Padding="16 0" Click="OnMain" />
+            <Button x:Name="PageButton" Style="{StaticResource PickerLinkButton}" Content="Its page on GitHub" Margin="10 0 0 0" Click="OnPage" ToolTip="Opens in the browser" />
+            <Button x:Name="SkipButton" DockPanel.Dock="Right" Style="{StaticResource PickerLinkButton}" Content="Skip this version" Click="OnSkip"
+                    ToolTip="Say nothing more about this one. The settings page still offers it" />
+        </DockPanel>
+    </StackPanel>
+</UserControl>

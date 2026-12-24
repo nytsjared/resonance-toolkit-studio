@@ -1,0 +1,3241 @@
+{
+ "format": "ww_setup.shader_assets",
+ "version": 2,
+ "generated": "2026-12-24",
+ "from": {
+  "shader": "ResonanceToolkit_Shader.blend",
+  "compendium": "ResonanceToolkit_Compendium.blend",
+  "world": "ResonanceToolkit_World.blend"
+ },
+ "folders": {
+  "Client/Content/Aki/Character/Role/CommonTexture": "shared character textures; CharacterCubeMaps with every mip"
+ },
+ "defaults": {
+  "Client/Content/Aki/Character/Monster/Boss/MB1SuiguangMd00501/Model/T_MB1SuiguangMd00501Hair_D": [
+   "M_Char_WPOHair"
+  ],
+  "Client/Content/Aki/Character/Monster/Boss/MB1SuiguangMd00501/Model/T_MB1SuiguangMd00501Hair_Noise_D": [
+   "M_AdvancedEffect_CM",
+   "M_CharMonster",
+   "M_Char_WPOHair",
+   "M_GPU_CharMonster"
+  ],
+  "Client/Content/Aki/Character/NPC/GPUNPC/SetupResources/Others/GPUNPCTEST/GPUTexture2DArray": [
+   "M_Char_NPC",
+   "M_GPU_CharMonster",
+   "M_SimpleEffect_Depth_CM"
+  ],
+  "Client/Content/Aki/Character/Prop/RoleProp/LiliProp/ELiliYunduoMd10011/Platform/Mobile/Texture/T_CloudCardMask_Soft": [
+   "M_CloudCard_PCOpt"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/CharacterCubeMaps/T_Env_03_CUBE": [
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonster_SP",
+   "M_GPU_CharMonster",
+   "M_Motor_Com"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/CharacterCubeMaps/T_MC_premake07_D": [
+   "M_CharV2_Com"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/CharacterCubeMaps/T_MC_premake_D": [
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonster_SP",
+   "M_CharTear",
+   "M_CharWeapon_Com",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_GPU_CharMonster",
+   "M_Monster_SP_BuffEff",
+   "M_Motor_Com"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Eyes/T_EyesSecondHeightLight02_EG": [
+   "M_Char_Eye",
+   "M_Char_Younuo_DamageEff"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Eyes/T_HDMF_EM": [
+   "M_Char_Eye",
+   "M_Char_Younuo_DamageEff",
+   "M_WriteStencil"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Fur/T_FurHeight_M": [
+   "M_CharV2_Com"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Fur/T_Fur_M": [
+   "M_CharV2_Com",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Hair/T_HairNoise02_M": [
+   "M_CharV2_Com"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Monster/CommonNoise": [
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonster_SP",
+   "M_CharWeapon_Com",
+   "M_Char_Com_Special",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_GPU_CharMonster",
+   "M_MonsPlatform",
+   "M_Monster_NPC",
+   "M_TitanMonster_Com",
+   "M_Weapon_SP"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Monster/T_Baozi_M": [
+   "M_CharMonster",
+   "M_GPU_CharMonster"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Sparkle/T_Sparkle_SDF": [
+   "M_CharV2_Com",
+   "M_Char_Aimisi_SPSkirt",
+   "M_Motor_Com"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Star/T_3XingStar_D": [
+   "M_CharV2_Com",
+   "M_Char_Aimisi_Heart",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Eye",
+   "M_Char_XinHen",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Star/T_3XingStar_SDF": [
+   "M_CharV2_Com",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Eye",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Star/T_XingHenShakeNoise_D": [
+   "M_CharV2_Com",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Eye",
+   "M_Char_XinHen",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Star/T_XingHenSoundNoise": [
+   "M_CharV2_Com",
+   "M_Char_Aimisi_Heart",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Eye",
+   "M_Char_XinHen",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Star/T_XingHenSoundNoise02": [
+   "M_CharV2_Com",
+   "M_Char_Aimisi_Heart",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Eye",
+   "M_Char_XinHen",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_Circuit01_FX": [
+   "M_CharV2_Com"
+  ],
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_FlashDiamond_D": [
+   "M_Char_Aimisi_Heart"
+  ],
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_Heart_ColorBlendMask_FX": [
+   "M_Char_Aimisi_Heart"
+  ],
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_R2T1AimisiMd10011Alpha02_FX": [
+   "M_Char_Aimisi_Heart"
+  ],
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_R2T1AimisiMd10011Alpha_FX": [
+   "M_Char_Aimisi_Heart"
+  ],
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_R2T1AimisiMd10011Fx01_D": [
+   "M_Char_Aimisi_Heart"
+  ],
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_R2T1AimisiMd10011Heart_ID": [
+   "M_Char_Aimisi_Heart"
+  ],
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_Textbook_FX": [
+   "M_CharV2_Com",
+   "M_Char_Aimisi_Heart"
+  ],
+  "Client/Content/Aki/Character/Textures/LUT/LUT_Common_Default_Shadow": [
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonster_SP",
+   "M_CharV2_Com",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_NPC",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_GPU_CharMonster",
+   "M_Motor_Com"
+  ],
+  "Client/Content/Aki/Character/Textures/T_BubbleMask": [
+   "M_BPProp_Gobletliquid",
+   "M_CharWP_Gobletliquid"
+  ],
+  "Client/Content/Aki/Effect/Texture/Color/T_Color_15001": [
+   "M_Effect_CurveTrailDecal"
+  ],
+  "Client/Content/Aki/Effect/Texture/Color/T_Color_26003": [
+   "M_Character_RainbowCrystal"
+  ],
+  "Client/Content/Aki/Effect/Texture/Normal/T_Normal_Flowmap_230001": [
+   "M_CharV2_Com",
+   "M_Char_Aimisi_Heart",
+   "M_EffectDispersion_MP",
+   "M_EffectDispersion_S",
+   "M_FlashDiamond_MP",
+   "M_Weapon_SP"
+  ],
+  "Client/Content/Aki/Effect/Texture/Normal/T_Normal_Flowmap_40001_2": [
+   "M_CharV2_Com",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Dissolve_30003": [
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard",
+   "M_SpecularFoliageEffect_GrowingVAT_MP"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_017": [
+   "M_Clouds"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_10003": [
+   "M_Motor_Com"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_10005": [
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonster_SP",
+   "M_Char_NPC",
+   "M_GPU_CharMonster",
+   "M_Motor_Com",
+   "M_SimpleEffect_Depth_CM",
+   "M_Weapon_SP"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_10011": [
+   "M_CharMonster",
+   "M_MonsterOutline"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_13010": [
+   "M_CharTear",
+   "M_CharTear_Outline"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_17002": [
+   "M_OilPainting_CM"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_19_Vec": [
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonster_SP",
+   "M_Char_NPC",
+   "M_Char_WPOHair",
+   "M_Char_Younuo_OutlineDamageEff",
+   "M_Char_ZanNi_FireHair",
+   "M_CharacterOutline",
+   "M_CharacterOutline_Lite",
+   "M_GPU_CharMonster",
+   "M_MonsterOutline",
+   "M_Motor_Com",
+   "M_Refraction_CM",
+   "M_SimpleEffect_Depth_CM",
+   "M_Weapon_SP"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_26001": [
+   "M_CharV2_Com",
+   "M_Char_Aimisi_Heart",
+   "M_Char_Aimisi_SPSkirt",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Eye",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_CharacterOutline",
+   "M_CharacterOutline_Lite"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_262": [
+   "M_CharV2_Com",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_FlashDiamond_MP",
+   "M_Weapon_SP"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_30021": [
+   "M_Stylized_OL"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Cloud_50005": [
+   "M_AdvancedEffect_Depth_CM_ForDragon",
+   "M_EffectBatchMeshLeaves_MP"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Crystal_Dirt": [
+   "M_FlashDiamond_MP"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_TriTest_12001": [
+   "M_Motor_Com"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Wenli_11008": [
+   "M_Stylized_OL"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Wenli_230018": [
+   "M_Character_RainbowCrystal"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Wenli_26029": [
+   "M_Character_RainbowCrystal"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Wenli_MB1Shanghen_Noise": [
+   "M_Char_Com_WaterSword_Sword"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Wenli_ML1FerLian_Mask_80002": [
+   "M_CharMonster_SP"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Wenli_ML1Linren2Wing_D2": [
+   "M_Char_Com_WaterSword_Sword"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Wenli_Water_15002": [
+   "M_Char_Com_WaterSword_Sword"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_ZB001": [
+   "M_CharWeapon_Com"
+  ],
+  "Client/Content/Aki/Render/Common/Character/T_DefaultColorDetailTex_D": [
+   "M_CharV2_Com",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Render/Common/Character/T_DefaultColorEyeAniMap_D": [
+   "M_CharV2_Com",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Wet_Darken",
+   "M_Char_Wet_Reflect",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Render/Common/Character/T_DefaultColorFaceAniMap_D": [
+   "M_CharMonster_SP",
+   "M_CharV2_Com",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_NPC",
+   "M_Char_Wet_Darken",
+   "M_Char_Wet_Reflect",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_SimpleEffect_Depth_CM"
+  ],
+  "Client/Content/Aki/Render/Common/Character/T_DefaultColorMainSwitchTex_D": [
+   "M_CharV2_Com",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Wet_Darken",
+   "M_Char_Wet_Reflect",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Render/Common/Character/T_DefaultColorMainTex_D": [
+   "M_BPProp_Gobletliquid",
+   "M_CharV2_Com",
+   "M_CharWP_Gobletliquid",
+   "M_CharWeapon_Com",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_NPC",
+   "M_Char_Wet_Darken",
+   "M_Char_Wet_Reflect",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_FaceShadowMesh_ZanniFireHair",
+   "M_Motor_Com",
+   "M_Weapon_SP"
+  ],
+  "Client/Content/Aki/Render/Common/Character/T_DefaultColorTransTex_D": [
+   "M_CharV2_Com",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Render/Common/LaunchScene/BasicNoise": [
+   "M_InfiniteSpaceStencilWrite_FX"
+  ],
+  "Client/Content/Aki/Render/Common/Rain/T_RainPuddleMask_01": [
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/Caustics_Tex2dArray/T4_Com_Wat_01A_D_Array": [
+   "M_KuroSingleLayerWaterCommon",
+   "M_Landscape",
+   "M_OceanWave"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/Ocean/T_DefaultBlack": [
+   "M_OceanWave"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/Ocean/T_DefaultWaveProfile_Normal": [
+   "M_OceanWave"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_Caustics_Animated_07_M": [
+   "M_KuroSingleLayerWaterCommon"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_Noise_Stormy_M": [
+   "M_SimpleEffect_Fog_MPBatched",
+   "M_SimpleEffect_MPBatched"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_SpecularHighlights_M": [
+   "M_KuroSingleLayerWaterCommon",
+   "M_OceanWave"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_WaterTIlling_Default_M": [
+   "M_KuroSingleLayerWaterCommon",
+   "M_OceanWave"
+  ],
+  "Client/Content/Aki/Render/Common/T4_Array_Default": [
+   "M_Landscape"
+  ],
+  "Client/Content/Aki/Render/Common/TC_DefaultWaterCube": [
+   "M_Character_RainbowCrystal",
+   "M_KuroSingleLayerWaterCommon",
+   "M_MonsPlatform_River",
+   "M_OceanWave"
+  ],
+  "Client/Content/Aki/Render/Common/T_Blur_14": [
+   "M_MonsPlatform_River"
+  ],
+  "Client/Content/Aki/Render/Common/T_Caustic_001": [
+   "M_Character_Absorbed",
+   "M_Character_Absorbed_SoulFly",
+   "M_Character_Absorbed_SoulFly_3",
+   "M_Character_EffectBase_Hologram",
+   "M_Landscape"
+  ],
+  "Client/Content/Aki/Render/Common/T_CenterDissipate": [
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_CrystalEffect": [
+   "M_Weapon_SP"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorBlack_D": [
+   "M_CharMonsterDarkTide_OutLine",
+   "M_CharV2_Com",
+   "M_Char_Younuo_OutlineDamageEff",
+   "M_Char_ZanNi_FireHair",
+   "M_CharacterOutline",
+   "M_CharacterOutline_Lite",
+   "M_Distortion",
+   "M_Distortion_MP",
+   "M_Distortion_S",
+   "M_Distortion_ZanniFireHair",
+   "M_Effect",
+   "M_FaceShadowMesh_ZanniFireHair",
+   "M_MonsterOutline"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorBlack_D1": [
+   "M_CharV2_Com",
+   "M_SceneBuilding_DetailBlend"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorBlack_D1_VT": [
+   "M_SceneBuilding_DetailBlend"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorBlack_Linear_D": [
+   "M_CharMonster",
+   "M_CharMonsterDarkTide_OutLine",
+   "M_CharMonster_SP",
+   "M_CharV2_Com",
+   "M_CharWP",
+   "M_CharWeapon_Com",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_NPC",
+   "M_Char_Translucent",
+   "M_Char_Wet_Darken",
+   "M_Char_Wet_Reflect",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_OutlineDamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_CharacterOutline",
+   "M_CharacterOutline_Lite",
+   "M_FaceShadowMesh_ZanniFireHair",
+   "M_FlashDiamond_MP",
+   "M_GPU_CharMonster",
+   "M_MonsterOutline",
+   "M_PBREffect_InfiniteSpace_MP",
+   "M_PBREffect_MP",
+   "M_PBREffect_RigidBodyVAT_MP",
+   "M_PBRShadingEffect01_MP",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard",
+   "M_SimpleEffect_MeshSelect_MP",
+   "M_SpecularFoliageEffect_GrowingVAT_MP",
+   "M_TitanMonster_Com",
+   "M_VertexAnimation_Fog_MP",
+   "M_VertexAnimation_MP"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorBlack_Linear_D_VT": [
+   "M_SceneBuilding_DetailBlend"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorWhite_D": [
+   "M_AdvacedEffect_UI",
+   "M_AdvancedEffect_CA_MP",
+   "M_AdvancedEffect_CM",
+   "M_AdvancedEffect_DOF_MP",
+   "M_AdvancedEffect_DOF_S",
+   "M_AdvancedEffect_DepthDof_S_MP",
+   "M_AdvancedEffect_Depth_CM",
+   "M_AdvancedEffect_Depth_CM_ForDragon",
+   "M_AdvancedEffect_Depth_CM_ForDragon_Outline",
+   "M_AdvancedEffect_Depth_MP",
+   "M_AdvancedEffect_Depth_S",
+   "M_AdvancedEffect_Fog_MP",
+   "M_AdvancedEffect_Fog_S",
+   "M_AdvancedEffect_MP",
+   "M_AdvancedEffect_R",
+   "M_AdvancedEffect_S",
+   "M_AdvancedEffect_SK",
+   "M_AdvancedEffect_ToonMask",
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonsterDarkTide_OutLine",
+   "M_CharMonster_SP",
+   "M_CharTear_Outline",
+   "M_CharV2_Com",
+   "M_CharWP",
+   "M_CharWeapon_Com",
+   "M_Char_Aimisi_Heart",
+   "M_Char_Aimisi_SPSkirt",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Eye",
+   "M_Char_Glass",
+   "M_Char_NPC",
+   "M_Char_Translucent",
+   "M_Char_WPOHair",
+   "M_Char_Wet_Darken",
+   "M_Char_Wet_Reflect",
+   "M_Char_XinHen",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_OutlineDamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_CharacterEffect_DitherMask",
+   "M_CharacterEffect_Mask",
+   "M_CharacterEffect_Mask_3_6",
+   "M_CharacterEffect_Translucent",
+   "M_CharacterOutline",
+   "M_CharacterOutline_Lite",
+   "M_Character_Absorbed",
+   "M_Character_Absorbed_SoulFly",
+   "M_Character_Absorbed_SoulFly_3",
+   "M_Character_EffectBase_Hologram",
+   "M_Character_EffectYinshen",
+   "M_Character_Mask",
+   "M_Decal_MP",
+   "M_Distortion",
+   "M_Distortion_MP",
+   "M_Distortion_S",
+   "M_Distortion_ZanniFireHair",
+   "M_ES_AdvancedEffect_MP",
+   "M_Effect",
+   "M_EffectBatchMeshLeaves_MP",
+   "M_EffectBatchMeshPBR_MP",
+   "M_EffectSpaceWrite_CharacterUse",
+   "M_Effect_CurveTrailDecal",
+   "M_FlashDiamond_MP",
+   "M_GPU_CharMonster",
+   "M_InfiniteSpaceStencilWrite_FX",
+   "M_KuroSingleLayerWaterCommon",
+   "M_Landscape",
+   "M_MonsPlatform",
+   "M_MonsPlatform_River",
+   "M_MonsterOutline",
+   "M_Monster_NPC",
+   "M_Monster_SP_BuffEff",
+   "M_Motor_Com",
+   "M_PBREffect_FluidVAT_MP",
+   "M_PBREffect_InfiniteSpace_MP",
+   "M_PBREffect_MP",
+   "M_PBREffect_Paint_MP",
+   "M_PBREffect_RigidBodyVAT_MP",
+   "M_PBRShadingEffect01_MP",
+   "M_PBR_AdvancedEffect_CM",
+   "M_PBR_AdvancedEffect_MP",
+   "M_Ray_S",
+   "M_Refraction_CM",
+   "M_Refraction_Fog_S",
+   "M_Refraction_MP",
+   "M_Refraction_S",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard",
+   "M_SimpleCharacterEffect_Base",
+   "M_SimpleCharacterEffect_MaskLerp",
+   "M_SimpleEffect_Base",
+   "M_SimpleEffect_Base_Ref",
+   "M_SimpleEffect_CM",
+   "M_SimpleEffect_ClampY",
+   "M_SimpleEffect_Deprecated",
+   "M_SimpleEffect_DepthDof_S_MP",
+   "M_SimpleEffect_Depth_CM",
+   "M_SimpleEffect_Fog_MP",
+   "M_SimpleEffect_Fog_MPBatched",
+   "M_SimpleEffect_Fog_R",
+   "M_SimpleEffect_Fog_S",
+   "M_SimpleEffect_MP",
+   "M_SimpleEffect_MPBatched",
+   "M_SimpleEffect_MeshSelect_DOF_MP",
+   "M_SimpleEffect_MeshSelect_MP",
+   "M_SimpleEffect_R",
+   "M_SimpleEffect_S",
+   "M_SimpleEffect_SK",
+   "M_SkyEffect",
+   "M_SpLineOffset_Base",
+   "M_SpecularFoliageEffect_GrowingVAT_MP",
+   "M_SubUV1",
+   "M_SubUV_MP",
+   "M_Tiaodai",
+   "M_TitanMonster_Com",
+   "M_VertexAnimationTools_001",
+   "M_VertexAnimation_Fog_MP",
+   "M_VertexAnimation_MP",
+   "M_Weapon_SP",
+   "M_WriteStencil"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorWhite_D_VT": [
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorWhite_Linear_D": [
+   "M_AdvancedEffect_CM",
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonster_SP",
+   "M_CharV2_Com",
+   "M_Char_Aimisi_SPSkirt",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Eye",
+   "M_Char_NPC",
+   "M_Char_WPOHair",
+   "M_Char_Wet_Darken",
+   "M_Char_Wet_Reflect",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_FlashDiamond_MP",
+   "M_GPU_CharMonster",
+   "M_Motor_Com",
+   "M_PBREffect_InfiniteSpace_MP",
+   "M_PBREffect_MP",
+   "M_PBREffect_RigidBodyVAT_MP",
+   "M_PBRShadingEffect01_MP",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard",
+   "M_SimpleEffect_MeshSelect_MP",
+   "M_SpecularFoliageEffect_GrowingVAT_MP",
+   "M_VertexAnimationTools_001",
+   "M_VertexAnimation_Fog_MP",
+   "M_VertexAnimation_MP"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorWhite_Linear_D_VT": [
+   "M_SceneBuilding_DetailBlend"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultGrayscaleBlack_G": [
+   "M_CharV2_Com",
+   "M_CharWeapon_Com",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Wet_Darken",
+   "M_Char_Wet_Reflect",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_CharacterOutline",
+   "M_CharacterOutline_Lite",
+   "M_GhostNew"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultMaskBlack_M": [
+   "M_SceneBuilding_DetailBlend"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultMaskGreen_M": [
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonster_SP",
+   "M_CharV2_Com",
+   "M_CharWP",
+   "M_CharWeapon_Com",
+   "M_Char_Aimisi_SPSkirt",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Eye",
+   "M_Char_NPC",
+   "M_Char_Translucent",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_EffectSpaceWrite_CharacterUse",
+   "M_GPU_CharMonster",
+   "M_MonsPlatform",
+   "M_Monster_NPC",
+   "M_Motor_Com",
+   "M_SimpleEffect_Depth_CM",
+   "M_TitanMonster_Com",
+   "M_Weapon_SP",
+   "M_WriteStencil"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultMaskWhite_M": [
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonster_SP",
+   "M_CharV2_Com",
+   "M_CharWeapon_Com",
+   "M_Char_Eye",
+   "M_GPU_CharMonster",
+   "M_MonsPlatform",
+   "M_SceneObjStandard",
+   "M_SpecularFoliageEffect_GrowingVAT_MP"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultNormalMask_M": [
+   "M_BPProp_Gobletliquid",
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonsterDarkTide_OutLine",
+   "M_CharMonster_SP",
+   "M_CharV2_Com",
+   "M_CharWP",
+   "M_CharWeapon_Com",
+   "M_Char_Aimisi_SPSkirt",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Translucent",
+   "M_Char_Wet_Darken",
+   "M_Char_Wet_Reflect",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_FlashDiamond_MP",
+   "M_GPU_CharMonster",
+   "M_Landscape",
+   "M_MonsPlatform",
+   "M_MonsterOutline",
+   "M_Monster_NPC",
+   "M_Monster_SP_BuffEff",
+   "M_Motor_Com",
+   "M_TitanMonster_Com",
+   "M_Weapon_SP"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultNormal_N": [
+   "M_AdvancedEffect_Depth_CM_ForDragon",
+   "M_Decal_MP",
+   "M_Distortion",
+   "M_Distortion_MP",
+   "M_Distortion_S",
+   "M_Distortion_ZanniFireHair",
+   "M_KuroSingleLayerWaterCommon",
+   "M_MonsPlatform_River",
+   "M_PBREffect_FluidVAT_MP",
+   "M_PBREffect_InfiniteSpace_MP",
+   "M_PBREffect_MP",
+   "M_PBREffect_Paint_MP",
+   "M_PBREffect_RigidBodyVAT_MP",
+   "M_PBRShadingEffect01_MP",
+   "M_PBR_AdvancedEffect_CM",
+   "M_PBR_AdvancedEffect_MP",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard",
+   "M_SpecularFoliageEffect_GrowingVAT_MP"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultNormal_N_VT": [
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultNormal_TexArray": [
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_Matcap_Metal": [
+   "M_AdvacedEffect_UI",
+   "M_AdvancedEffect_CA_MP",
+   "M_AdvancedEffect_CM",
+   "M_AdvancedEffect_DOF_MP",
+   "M_AdvancedEffect_DOF_S",
+   "M_AdvancedEffect_DepthDof_S_MP",
+   "M_AdvancedEffect_Depth_CM",
+   "M_AdvancedEffect_Depth_CM_ForDragon",
+   "M_AdvancedEffect_Depth_CM_ForDragon_Outline",
+   "M_AdvancedEffect_Depth_MP",
+   "M_AdvancedEffect_Depth_S",
+   "M_AdvancedEffect_Fog_MP",
+   "M_AdvancedEffect_Fog_S",
+   "M_AdvancedEffect_MP",
+   "M_AdvancedEffect_R",
+   "M_AdvancedEffect_S",
+   "M_AdvancedEffect_SK",
+   "M_AdvancedEffect_ToonMask",
+   "M_ES_AdvancedEffect_MP",
+   "M_PBREffect_FluidVAT_MP",
+   "M_PBR_AdvancedEffect_CM",
+   "M_PBR_AdvancedEffect_MP",
+   "M_Refraction_CM",
+   "M_Refraction_Fog_S",
+   "M_Refraction_MP",
+   "M_Refraction_S"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_Noise": [
+   "M_AdvancedEffect_CM"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_SceneMask_M": [
+   "M_EffectBatchMeshPBR_MP",
+   "M_PBREffect_FluidVAT_MP",
+   "M_PBREffect_InfiniteSpace_MP",
+   "M_PBREffect_MP",
+   "M_PBREffect_Paint_MP",
+   "M_PBREffect_RigidBodyVAT_MP",
+   "M_PBRShadingEffect01_MP",
+   "M_PBR_AdvancedEffect_CM",
+   "M_PBR_AdvancedEffect_MP",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_SceneMask_M_VT": [
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_SceneMask_TexArray": [
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_TexArray": [
+   "M_CharMonster",
+   "M_CharMonsterDarkTide",
+   "M_CharMonster_SP",
+   "M_CharV2_Com",
+   "M_CharWP",
+   "M_CharWeapon_Com",
+   "M_Char_Aimisi_SPSkirt",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Eye",
+   "M_Char_NPC",
+   "M_Char_Translucent",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_EffectSpaceWrite_CharacterUse",
+   "M_GPU_CharMonster",
+   "M_Grass_4",
+   "M_Grass_4_LOD1",
+   "M_MonsPlatform",
+   "M_Monster_NPC",
+   "M_Motor_Com",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard",
+   "M_SimpleEffect_Depth_CM",
+   "M_TitanMonster_Com",
+   "M_Weapon_SP",
+   "M_WriteStencil"
+  ],
+  "Client/Content/Aki/Render/Common/T_Foliage_Noise02_M": [
+   "M_AdvancedEffect_Fog_MP",
+   "M_AdvancedEffect_Fog_S",
+   "M_Grass_4",
+   "M_Grass_4_LOD1",
+   "M_SpecularFoliageEffect_GrowingVAT_MP"
+  ],
+  "Client/Content/Aki/Render/Common/T_Foliage_Noise_M1": [
+   "M_Stars"
+  ],
+  "Client/Content/Aki/Render/Common/T_Ice_A_Sub": [
+   "M_Landscape"
+  ],
+  "Client/Content/Aki/Render/Common/T_MatCap_Glass": [
+   "M_OilPainting_CM"
+  ],
+  "Client/Content/Aki/Render/Common/T_MossDepth": [
+   "M_Landscape",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_Noise_Stormy": [
+   "M_GhostNew"
+  ],
+  "Client/Content/Aki/Render/Common/T_ParallaxJingyu_V2": [
+   "M_MonsPlatform_River"
+  ],
+  "Client/Content/Aki/Render/Common/T_PerlinNoiseBig": [
+   "M_BPProp_Gobletliquid",
+   "M_CharV2_Com",
+   "M_CharWP_Gobletliquid",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair"
+  ],
+  "Client/Content/Aki/Render/Common/T_RandomColorTex_test02": [
+   "M_Grass_4",
+   "M_Grass_4_LOD1"
+  ],
+  "Client/Content/Aki/Render/Common/T_RemapColor_V01": [
+   "M_CharV2_Com"
+  ],
+  "Client/Content/Aki/Render/Common/T_SingleLayerWaterNoise": [
+   "M_KuroSingleLayerWaterCommon"
+  ],
+  "Client/Content/Aki/Render/Common/T_Sparkle": [
+   "M_OilPainting_CM"
+  ],
+  "Client/Content/Aki/Render/Common/T_StarFlicker": [
+   "M_MonsPlatform_River"
+  ],
+  "Client/Content/Aki/Render/Common/T_TideRemapColor": [
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_TideTex": [
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_TileColor": [
+   "M_Motor_Com",
+   "M_SpecularFoliageEffect_GrowingVAT_MP"
+  ],
+  "Client/Content/Aki/Render/Common/T_Wenli_11012": [
+   "M_CharV2_Com",
+   "M_Char_Younuo_StarHair"
+  ],
+  "Client/Content/Aki/Render/Common/T_WetNoise_01": [
+   "M_CharV2_Com",
+   "M_Char_BlurTransLucentGlass",
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_Special",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Wet_Darken",
+   "M_Char_Wet_Reflect",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Render/Common/T_prismatic": [
+   "M_Character_RainbowCrystal"
+  ],
+  "Client/Content/Aki/Render/Common/T_soft_smoke": [
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair",
+   "M_MonsPlatform_River"
+  ],
+  "Client/Content/Aki/Render/Common/WaterSword/noise_mask": [
+   "M_Char_Com_WaterSword_Water"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudLayer/T_CloudNoiseVG_01": [
+   "M_Char_Com",
+   "M_Char_Com_LiliDiary",
+   "M_Char_Com_WaterSword_Sword",
+   "M_Char_Com_WaterSword_Water",
+   "M_Char_Younuo_DamageEff",
+   "M_Char_Younuo_StarHair",
+   "M_Char_ZanNi_FireHair"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/Textures/BasicNoise": [
+   "M_Clouds"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/Textures/BasicNoiseNoMip": [
+   "M_Char_Com_WaterSword_Water",
+   "M_CloudCard"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/Star": [
+   "M_Stars"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/Star_Glitter": [
+   "M_Stars"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_Galaxy02": [
+   "M_CharV2_Com",
+   "M_FlashDiamond_MP",
+   "M_Weapon_SP"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_StarNoise": [
+   "M_Stars"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_Star_V2": [
+   "M_Stars"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/LeavesInteraction/RT/RT_WindField": [
+   "M_Grass_4",
+   "M_Grass_4_LOD1",
+   "M_SpecularFoliageEffect_GrowingVAT_MP"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/Godray/CA_CloudGodrayRamp": [
+   "M_Clouds"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/KuroCS/Cloth/posRotRT": [
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/KuroRayMarchingCloud/T_DetailNoise": [
+   "M_VlomeCloud_VFX"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/KuroRayMarchingCloud/T_ShapeNoise": [
+   "M_VlomeCloud_VFX"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/LandscapeSandLayer/T_SandTex": [
+   "M_Landscape"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/LandscapeSandLayer/T_SandUV_Tex_V2": [
+   "M_Landscape"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/LightningFire/T4_Com2_Tre_04A_D": [
+   "M_Landscape"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/LightningFire/T_SceneBurnt": [
+   "M_Landscape"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/LightningFire/T_Test_Scene": [
+   "M_Landscape"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/SceneShader/3_3_FoliagePrint/Mat/T_PrintPattern": [
+   "M_SpecularFoliageEffect_GrowingVAT_MP"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/SceneShader/3_5_SeasonTransition/T_MW_WinterA_M": [
+   "M_SceneBuilding_DetailBlend"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/SceneShader/3_5_SeasonTransition/T_MW_WinterB_M": [
+   "M_SceneBuilding_DetailBlend"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/SceneShader/AvisionCrystal/T_Avision_Normal01_TGA": [
+   "M_Motor_Com"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/TrailFields/Textures/T_Ground_Gravel_N": [
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/TrailFields/Textures/T_Perlin_Noise_M": [
+   "M_Landscape",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Shaders/Effect/CloudCard/T_Smoke_SubUV": [
+   "M_CloudCard"
+  ],
+  "Client/Content/Aki/Render/Shaders/Scene/InfiniteSpace/InfiniteSpace_Decal/RT_InfiniteSpace": [
+   "M_InfiniteSpaceStencilWrite_FX"
+  ],
+  "Client/Content/Aki/Render/Shaders/Scene/InfiniteSpace/symmetrical_garden_02_2k_test": [
+   "M_InfiniteSpaceStencilClear_FX",
+   "M_InfiniteSpaceStencilWrite_FX"
+  ],
+  "Client/Content/Aki/Render/Shaders/SceneObjMatLib/Mat/Impostor/rdLODtools/Textures/LinearColor": [
+   "M_CharMonster_SP",
+   "M_Motor_Com"
+  ],
+  "Client/Content/Aki/Scene/Assets/PCG/BP_Tools/RippleSwim/RT_FinalRipple": [
+   "M_KuroSingleLayerWaterCommon",
+   "M_OceanWave"
+  ],
+  "Client/Content/Aki/Scene/Assets/PCG/Map_2_1_HaiDao/HaiDao/OceanWave/Tex/OceanWave": [
+   "M_AdvancedEffect_CA_MP",
+   "M_AdvancedEffect_Fog_MP",
+   "M_AdvancedEffect_MP",
+   "M_ES_AdvancedEffect_MP",
+   "M_PBR_AdvancedEffect_MP",
+   "M_SimpleEffect_Fog_MP"
+  ],
+  "Client/Content/Aki/Scene/Cubemaps/T_rrrrr_CUBE": [
+   "M_BPProp_Gobletliquid"
+  ],
+  "Client/Content/Aki/Scene/Landscape/ColorMap/T_LandscapeBaseColor_D": [
+   "M_Landscape"
+  ],
+  "Client/Content/Aki/Scene/Landscape/ColorMap/T_LandscapeColorMap_D": [
+   "M_Grass_4",
+   "M_Grass_4_LOD1",
+   "M_Landscape"
+  ],
+  "Client/Content/Aki/Scene/ReflectionCubemaps/LiNaXiTa/T_LiNaXiTa_04_RCUBE": [
+   "M_CharWP_Gobletliquid"
+  ],
+  "Client/Plugins/LGUI/LGUI/Content/Textures/LGUIPreset_WhiteSolid": [
+   "M_AdvacedEffect_UI"
+  ],
+  "Engine/Content/ArtTools/RenderToTexture/Textures/127grey": [
+   "M_KuroSingleLayerWaterCommon"
+  ],
+  "Engine/Content/EngineMaterials/DefaultDiffuse": [
+   "M_Kamola_Ghost_OL"
+  ],
+  "Engine/Content/EngineMaterials/DefaultNormal": [
+   "M_OilPainting_CM"
+  ],
+  "Engine/Content/EngineMaterials/DefaultWhiteGrid": [
+   "M_AdvancedEffect_CA_MP",
+   "M_AdvancedEffect_MP",
+   "M_ES_AdvancedEffect_MP"
+  ],
+  "Engine/Content/EngineMaterials/Good64x64TilingNoiseHighFreq": [
+   "M_CharV2_Com",
+   "M_Char_BlurTransLucentGlass",
+   "M_PBREffect_FluidVAT_MP"
+  ],
+  "Engine/Content/EngineResources/Black": [
+   "M_Clouds",
+   "M_SceneObjStandard",
+   "M_SpecularFoliageEffect_GrowingVAT_MP"
+  ],
+  "Engine/Content/EngineResources/DefaultTexture": [
+   "M_Char_Com_LiliDiary",
+   "M_Character_RainbowCrystal",
+   "M_Clouds",
+   "M_Decal_MP",
+   "M_EffectBatchMeshLeaves_MP",
+   "M_EffectSpaceWrite_CharacterUse",
+   "M_KuroSingleLayerWaterCommon",
+   "M_MultiLayerSky",
+   "M_MultiLayerSky_New",
+   "M_OceanWave",
+   "M_OilPainting_CM"
+  ],
+  "Engine/Content/EngineResources/DefaultTextureArray": [
+   "M_AdvacedEffect_UI",
+   "M_AdvancedEffect_CA_MP",
+   "M_AdvancedEffect_CM",
+   "M_AdvancedEffect_DOF_MP",
+   "M_AdvancedEffect_DOF_S",
+   "M_AdvancedEffect_DepthDof_S_MP",
+   "M_AdvancedEffect_Depth_CM",
+   "M_AdvancedEffect_Depth_CM_ForDragon",
+   "M_AdvancedEffect_Depth_CM_ForDragon_Outline",
+   "M_AdvancedEffect_Depth_MP",
+   "M_AdvancedEffect_Depth_S",
+   "M_AdvancedEffect_Fog_MP",
+   "M_AdvancedEffect_Fog_S",
+   "M_AdvancedEffect_MP",
+   "M_AdvancedEffect_R",
+   "M_AdvancedEffect_S",
+   "M_AdvancedEffect_SK",
+   "M_AdvancedEffect_ToonMask",
+   "M_ES_AdvancedEffect_MP",
+   "M_Effect_CurveTrailDecal",
+   "M_Landscape",
+   "M_PBREffect_FluidVAT_MP",
+   "M_PBREffect_InfiniteSpace_MP",
+   "M_PBREffect_MP",
+   "M_PBREffect_Paint_MP",
+   "M_PBREffect_RigidBodyVAT_MP",
+   "M_PBRShadingEffect01_MP",
+   "M_PBR_AdvancedEffect_CM",
+   "M_PBR_AdvancedEffect_MP",
+   "M_Refraction_CM",
+   "M_Refraction_Fog_S",
+   "M_Refraction_MP",
+   "M_Refraction_S",
+   "M_SimpleEffect_CM",
+   "M_SimpleEffect_DepthDof_S_MP",
+   "M_SimpleEffect_Depth_CM",
+   "M_SimpleEffect_Fog_MP",
+   "M_SimpleEffect_Fog_MPBatched",
+   "M_SimpleEffect_Fog_R",
+   "M_SimpleEffect_Fog_S",
+   "M_SimpleEffect_MP",
+   "M_SimpleEffect_MPBatched",
+   "M_SimpleEffect_MeshSelect_DOF_MP",
+   "M_SimpleEffect_MeshSelect_MP",
+   "M_SimpleEffect_R",
+   "M_SimpleEffect_S",
+   "M_SimpleEffect_SK",
+   "M_SkyEffect",
+   "M_SubUV_MP",
+   "M_VertexAnimation_Fog_MP",
+   "M_VertexAnimation_MP"
+  ],
+  "Engine/Content/EngineResources/DefaultTextureCube_Low": [
+   "M_PBRShadingEffect01_MP"
+  ],
+  "Engine/Content/EngineResources/DefaultVolumeTexture": [
+   "M_AdvancedEffect_CA_MP",
+   "M_AdvancedEffect_Fog_MP",
+   "M_AdvancedEffect_MP",
+   "M_ES_AdvancedEffect_MP",
+   "M_PBR_AdvancedEffect_MP",
+   "M_SimpleEffect_Fog_MP"
+  ],
+  "Engine/Content/Functions/Engine_MaterialFunctions02/PivotPainter2/Black_1x1_EXR_Texture": [
+   "M_PBREffect_FluidVAT_MP"
+  ],
+  "Engine/Plugins/rdLODtools/Content/Textures/LinearColor": [
+   "M_AdvancedEffect_CA_MP",
+   "M_AdvancedEffect_Fog_MP",
+   "M_AdvancedEffect_MP",
+   "M_ES_AdvancedEffect_MP",
+   "M_PBR_AdvancedEffect_MP",
+   "M_SimpleEffect_Fog_MP"
+  ]
+ },
+ "template_only": [
+  "Client/Content/Aki/Character/Role/CommonTexture/Monster/CommonNoise_Cloud",
+  "Client/Content/Aki/Effect/Texture/CharacterMask/T_Aimisi_Face_Shy",
+  "Client/Content/Aki/Effect/Texture/CharacterMask/T_Qianxia_Face_Blush",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/Textures/T_Com_Sky_07A_Flow",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_CloudNoise_Curl",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/SkyFlowMap_RGBA8/T_Ird3_Lig_06A_M",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/SkyFlowMap_RGBA8/T_Ird3_Lig_09B_M_png",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_06B_D",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_09D_D",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_09E_D",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_15C_D",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_18A_M",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_21A_M",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_03A_M",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_07A_M",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_07C_M",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_16A_M",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_17A_M",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_22A_M",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_24B_D",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_27A_M",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_28B_D",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_28C_D",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_29A_D",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/H_Sky/T_Dar_Sky_03A_M",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Moon_004",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_02A_M",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_04A_M",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_05A_M",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_06A_M",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_05A_D",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_20B_M",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_21A_D",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_22A_D",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_23A_M",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Dar_Sky_02A_D",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Rid_Sky_01A_M"
+ ],
+ "scene_max_texture": 2048,
+ "scene_defaults": {
+  "Client/Content/Aki/Character/Role/CommonTexture/CharacterCubeMaps/T_MC_premake_D": [
+   "M_Interaction_Crystal"
+  ],
+  "Client/Content/Aki/Character/Role/CommonTexture/Monster/CommonNoise": [
+   "M_Interaction_Crystal"
+  ],
+  "Client/Content/Aki/Effect/Texture/Mask/T_Mask_10002": [
+   "M_SceneUI"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Dissolve_30003": [
+   "M_Bush_SpecularFoliage",
+   "M_SceneBuilding_DetailBlend_IceSnow",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard",
+   "M_SceneObjStandard_IceSnow",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_18028": [
+   "M_VolumetricLightShaft"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_26006": [
+   "M_Glassdistortion_Grime_ShuiXia"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_30003": [
+   "M_Glassdistortion_Grime_ShuiXia"
+  ],
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_30009": [
+   "M_Glassdistortion_Grime_ShuiXia"
+  ],
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Cloud_50005": [
+   "M_Bush_SpecularFoliage"
+  ],
+  "Client/Content/Aki/Render/Common/Character/T_DefaultColorFaceAniMap_D": [
+   "M_Monitors_2"
+  ],
+  "Client/Content/Aki/Render/Common/Rain/T_RainLeaks_M": [
+   "M_MineralSubstance",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/Rain/T_RainLeaks_N": [
+   "M_MineralSubstance",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/Rain/T_RainPuddleMask_01": [
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/Rain/T_rainDrips": [
+   "M_MineralSubstance",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/Rain/T_rainDripsPacked_M": [
+   "M_MineralSubstance",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/Rain/T_rainDripsPacked_N": [
+   "M_MineralSubstance",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/Caustics_Tex2dArray/T4_Com_Wat_01A_D_Array": [
+   "M_KuroSingleLayerWaterCommon",
+   "M_SceneObjBlend"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/Ocean/T_DefaultBlack": [
+   "M_Grass_Long",
+   "M_OceanWave",
+   "M_OceanWave2_0",
+   "M_OceanWave3_1",
+   "M_SceneObjBlend_BuildingJade",
+   "M_SceneObjBlend_BuildingTransJade",
+   "M_SubsurfaceGrass",
+   "M_Subsurface_Jade"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/Ocean/T_DefaultWaveProfile_Normal": [
+   "M_OceanWave",
+   "M_OceanWave2_0",
+   "M_OceanWave3_1"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/Ocean/T_DetailWaveTexture_01": [
+   "M_OceanWave2_0",
+   "M_OceanWave3_1"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/Ocean/T_OceanWave_Volume": [
+   "M_OceanWave2_0",
+   "M_OceanWave3_1"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/Ocean/T_SmoothNoise": [
+   "M_OceanWave",
+   "M_OceanWave2_0",
+   "M_OceanWave3_1"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_Caustics_Animated_07_M": [
+   "M_KuroSingleLayerWaterCommon"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_EdgeFoamNoise": [
+   "M_KuroSingleLayerWaterCommon"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_Noise_Stormy_M": [
+   "M_CandleFire_Batched"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_SpecularHighlights_M": [
+   "M_KuroSingleLayerWaterCommon"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_WaterFall_Foam": [
+   "M_Waterfall_Translucent2"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_WaterNoise_02_M": [
+   "M_Waterfall_Translucent2"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_WaterTIlling_Default_M": [
+   "M_KuroSingleLayerWaterCommon",
+   "M_OceanWave",
+   "M_OceanWave2_0",
+   "M_OceanWave3_1"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_WaterfallMask_M": [
+   "M_Waterfall_Translucent2"
+  ],
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_WaterfallNoise": [
+   "M_Waterfall_Translucent2"
+  ],
+  "Client/Content/Aki/Render/Common/Skybox/T_ExtremeWeather/T_flowmap": [
+   "M_Sky_Parameter"
+  ],
+  "Client/Content/Aki/Render/Common/Skybox/T_ExtremeWeather/T_skybox_01": [
+   "M_Sky_Parameter"
+  ],
+  "Client/Content/Aki/Render/Common/Skybox/T_ExtremeWeather/T_skybox_01_top": [
+   "M_Sky_Parameter"
+  ],
+  "Client/Content/Aki/Render/Common/T4_Array_Default": [
+   "M_Landscape_2_Tesslation"
+  ],
+  "Client/Content/Aki/Render/Common/T4_RibbonTex": [
+   "M_Stone_FullPrecision"
+  ],
+  "Client/Content/Aki/Render/Common/T4_Sno_N": [
+   "M_StandarIce_3_0"
+  ],
+  "Client/Content/Aki/Render/Common/TC_DefaultWaterCube": [
+   "M_BottomFlowing",
+   "M_ColorsGlass",
+   "M_Glass_FakeInterior",
+   "M_Glass_FakeInterior_LOD",
+   "M_IceColumn",
+   "M_KuroSingleLayerWaterCommon",
+   "M_ObjBlendGlass",
+   "M_ObjBlendGlassRain",
+   "M_OceanWave",
+   "M_OceanWave2_0",
+   "M_OceanWave3_1",
+   "M_SceneBuilding_DetailBlend_IceSnow",
+   "M_SceneObjStandard_IceSnow",
+   "M_StandarIce_3_0",
+   "M_Waterfall_Translucent2"
+  ],
+  "Client/Content/Aki/Render/Common/T_BiaoLiShiJieMask": [
+   "M_SceneObjBlend"
+  ],
+  "Client/Content/Aki/Render/Common/T_Blur_14": [
+   "M_BottomFlowing",
+   "M_MineralSubstance",
+   "M_StandarIce_3_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_Caustic_001": [
+   "M_SceneObjBlend"
+  ],
+  "Client/Content/Aki/Render/Common/T_CenterDissipate": [
+   "M_SceneObjBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_Clouds_19": [
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_Color_Rainbow_70001": [
+   "M_Stone_FullPrecision"
+  ],
+  "Client/Content/Aki/Render/Common/T_CrystalNormal": [
+   "M_Interaction_Crystal"
+  ],
+  "Client/Content/Aki/Render/Common/T_Crystal_B_M": [
+   "M_Bush_subsurface",
+   "M_Bush_subsurface_HHA"
+  ],
+  "Client/Content/Aki/Render/Common/T_Crystal_B_M_VT": [
+   "M_Bush_subsurface_HHA"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorBlack_D": [
+   "M_SceneBuiHLOD",
+   "M_SceneRocHLOD"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorBlack_D1": [
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneBuilding_DetailBlend_IceSnow",
+   "M_SceneHightBlend",
+   "M_SceneObjBlend",
+   "M_SceneObjBlend_BuildingJade",
+   "M_SceneObjBlend_BuildingTransJade"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorBlack_D1_VT": [
+   "M_SceneObjBlend"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorBlack_Linear_D": [
+   "M_NewStone",
+   "M_SceneBuiHLOD",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneBuilding_DetailBlend_IceSnow",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorGray_D": [
+   "M_SceneBuiHLOD"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorWhite_D": [
+   "M_BottomFlowing",
+   "M_Bush_Flowers",
+   "M_Bush_SpecularFoliage",
+   "M_Bush_SpecularFoliage_PivotPainter_3_5",
+   "M_Bush_subsurface",
+   "M_Bush_subsurface_HHA",
+   "M_CandleFire_Batched",
+   "M_ColorsGlass",
+   "M_CustomStone",
+   "M_FoliageTrunk_Common",
+   "M_FoliageTrunk_EmiSimple_PivotPainter_3_5",
+   "M_Glassdistortion_Grime",
+   "M_Glassdistortion_Grime_CloseDither_3_5",
+   "M_Glassdistortion_Grime_ShuiXia",
+   "M_IceColumn",
+   "M_Interaction_Crystal",
+   "M_KuroSingleLayerWaterCommon",
+   "M_LandscapeStaticMesh",
+   "M_LandscapeStaticMeshLOD",
+   "M_Landscape_2_Tesslation",
+   "M_MeshDecal",
+   "M_MineralSubstance",
+   "M_NewStone",
+   "M_ObjBlendGlass",
+   "M_ObjBlendGlassRain",
+   "M_ParallaxOcclusion",
+   "M_ParallaxOcclusion_3_3",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneBuilding_DetailBlend_IceSnow",
+   "M_SceneDetailBlend_V3",
+   "M_SceneHightBlend",
+   "M_SceneInteraction",
+   "M_SceneObjBlend",
+   "M_SceneObjBlend_BuildingJade",
+   "M_SceneObjBlend_BuildingTransJade",
+   "M_SceneObjStandard",
+   "M_SceneObjStandard_IceSnow",
+   "M_SceneObjStandard_SeasonSnow",
+   "M_SceneObjStandard_SplineMesh",
+   "M_Scene_VA",
+   "M_Scene_VA_Balloons",
+   "M_Scene_VA_Skeletal",
+   "M_SpecularFoliage_Grass_3_0",
+   "M_SpecularFoliage_Grass_3_0_FullPrecision",
+   "M_SpecularFoliage_Grass_3_6",
+   "M_SpecularFoliage_MaskedGrass",
+   "M_SpecularFoliage_MaskedGrass_FullPrecision",
+   "M_StandardIce_Now",
+   "M_Stone_2_0",
+   "M_Stone_3_3_Dye",
+   "M_Stone_3_5_Jade",
+   "M_Stone_4_0",
+   "M_Stone_FullPrecision",
+   "M_Subsurface_Jade",
+   "M_Trunk"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorWhite_D_VT": [
+   "M_Bush_subsurface_HHA",
+   "M_ParallaxOcclusion",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorWhite_Linear_D": [
+   "M_Bush_SpecularFoliage",
+   "M_Glassdistortion_Overlay",
+   "M_NewStone",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneBuilding_DetailBlend_IceSnow",
+   "M_SceneDetailBlend_V3",
+   "M_SceneHightBlend",
+   "M_SceneObjBlend",
+   "M_SceneObjBlend_BuildingJade",
+   "M_SceneObjBlend_BuildingTransJade",
+   "M_SceneObjStandard",
+   "M_SpecularFoliage_Bush",
+   "M_SpecularFoliage_Bush_FullPrecision",
+   "M_SpecularFoliage_SpeedTree_3_5",
+   "M_StandardIce_Now",
+   "M_Stone_2_0",
+   "M_Stone_3_3_Dye",
+   "M_Stone_3_5_Jade",
+   "M_Stone_4_0",
+   "M_Stone_FullPrecision"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultColorWhite_Linear_D_VT": [
+   "M_SceneObjBlend",
+   "M_Stone_2_0",
+   "M_Stone_FullPrecision"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultGrayscaleBlack_G": [
+   "M_SceneBuiHLOD"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultMaskBlack_M": [
+   "M_Glassdistortion_Grime",
+   "M_Glassdistortion_Grime_CloseDither_3_5",
+   "M_Glassdistortion_Grime_ShuiXia",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneFlowingEffect",
+   "M_SceneObjBlend",
+   "M_StandarIce_3_0",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultMaskGreen_Linear_M": [
+   "M_SceneBuilding_DetailBlend_IceSnow"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultMaskGreen_M": [
+   "M_CustomStone",
+   "M_FoliageTrunk_EmiSimple_PivotPainter_3_5",
+   "M_Foliage_Bush",
+   "M_Foliage_Bush_2",
+   "M_Foliage_Leaf_LOD0",
+   "M_Glass_Dirty",
+   "M_Glass_FakeInterior",
+   "M_Glass_FakeInterior_LOD",
+   "M_IceColumn",
+   "M_Interaction_Crystal",
+   "M_MineralSubstance",
+   "M_NewStone",
+   "M_ParallaxOcclusion",
+   "M_ParallaxOcclusion_3_3",
+   "M_SceneBuiHLOD"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultMaskGreen_M_VT": [
+   "M_ParallaxOcclusion"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultMaskWhite_M": [
+   "M_Bush_Flowers",
+   "M_Bush_SpecularFoliage",
+   "M_Bush_SpecularFoliage_PivotPainter_3_5",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard",
+   "M_Stone_3_3_Dye"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultNormalLinear_M": [
+   "M_StandarIce_3_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultNormalMask_M": [
+   "M_FoliageTrunk_Common",
+   "M_FoliageTrunk_EmiSimple_PivotPainter_3_5",
+   "M_Landscape_2_Tesslation",
+   "M_SpecularFoliage_Grass_3_0",
+   "M_SpecularFoliage_Grass_3_0_FullPrecision",
+   "M_SpecularFoliage_Grass_3_6",
+   "M_SpecularFoliage_MaskedGrass",
+   "M_SpecularFoliage_MaskedGrass_FullPrecision",
+   "M_StandardIce_Now"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultNormal_N": [
+   "M_BottomFlowing",
+   "M_Bush_SpecularFoliage",
+   "M_Bush_SpecularFoliage_PivotPainter_3_5",
+   "M_Bush_subsurface",
+   "M_Bush_subsurface_HHA",
+   "M_ColorsGlass",
+   "M_FoliageTrunk_EmiSimple_PivotPainter_3_5",
+   "M_Glass_Dirty",
+   "M_Glassdistortion",
+   "M_Glassdistortion_Overlay",
+   "M_IceColumn",
+   "M_Interaction_Crystal",
+   "M_KuroSingleLayerWaterCommon",
+   "M_MineralSubstance",
+   "M_ObjBlendGlass",
+   "M_ParallaxOcclusion",
+   "M_ParallaxOcclusion_3_3",
+   "M_SceneBuiHLOD",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneBuilding_DetailBlend_IceSnow",
+   "M_SceneHightBlend",
+   "M_SceneInteraction",
+   "M_SceneObjBlend",
+   "M_SceneObjBlend_BuildingJade",
+   "M_SceneObjBlend_BuildingTransJade",
+   "M_SceneObjStandard",
+   "M_SceneObjStandard_IceSnow",
+   "M_SceneObjStandard_SeasonSnow",
+   "M_SceneObjStandard_SplineMesh",
+   "M_Scene_VA",
+   "M_Scene_VA_Balloons",
+   "M_Scene_VA_Skeletal",
+   "M_SpecularFoliage_Bush",
+   "M_SpecularFoliage_Bush_FullPrecision",
+   "M_SpecularFoliage_SpeedTree_3_5",
+   "M_StandardIce_Now",
+   "M_Stone_2_0",
+   "M_Stone_3_3_Dye",
+   "M_Stone_3_5_Jade",
+   "M_Stone_4_0",
+   "M_Stone_FullPrecision",
+   "M_Subsurface_Jade",
+   "M_Trunk"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultNormal_N_VT": [
+   "M_Bush_subsurface_HHA",
+   "M_ParallaxOcclusion",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_DefaultNormal_TexArray": [
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_LineTexArray": [
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_SceneMask_M": [
+   "M_ColorsGlass",
+   "M_Glassdistortion_Grime",
+   "M_Glassdistortion_Grime_CloseDither_3_5",
+   "M_Glassdistortion_Grime_ShuiXia",
+   "M_ObjBlendGlass",
+   "M_SceneInteraction",
+   "M_SceneObjStandard",
+   "M_SceneObjStandard_IceSnow",
+   "M_SceneObjStandard_SeasonSnow",
+   "M_SceneObjStandard_SplineMesh",
+   "M_Scene_VA",
+   "M_Scene_VA_Balloons",
+   "M_Scene_VA_Skeletal",
+   "M_Subsurface_Jade",
+   "M_Trunk"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_SceneMask_M_VT": [
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_SceneMask_TexArray": [
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/Common/T_Default_TexArray": [
+   "M_SceneObjBlend",
+   "M_SceneObjStandard",
+   "M_Stone_2_0",
+   "M_Subsurface_Jade"
+  ],
+  "Client/Content/Aki/Render/Common/T_FlareNoise_M": [
+   "M_Bush_SpecularFoliage"
+  ],
+  "Client/Content/Aki/Render/Common/T_Foliage_Noise02_M": [
+   "M_Bush_Flowers",
+   "M_Bush_SpecularFoliage",
+   "M_Bush_SpecularFoliage_PivotPainter_3_5",
+   "M_Bush_subsurface",
+   "M_Foliage_Bush",
+   "M_Foliage_Bush_2",
+   "M_Foliage_Leaf_2_LOD0",
+   "M_Foliage_Leaf_LOD0",
+   "M_Grass_4",
+   "M_Grass_4_LOD1",
+   "M_Grass_5",
+   "M_Grass_5_LOD1",
+   "M_Grass_Long",
+   "M_Moss",
+   "M_SpecularFoliage_Bush",
+   "M_SpecularFoliage_Bush_FullPrecision",
+   "M_SpecularFoliage_Grass_3_0",
+   "M_SpecularFoliage_Grass_3_0_FullPrecision",
+   "M_SpecularFoliage_MaskedGrass",
+   "M_SpecularFoliage_MaskedGrass_FullPrecision",
+   "M_SubsurfaceGrass"
+  ],
+  "Client/Content/Aki/Render/Common/T_Foliage_Noise_M": [
+   "M_Bush_Flowers",
+   "M_Bush_SpecularFoliage",
+   "M_Bush_SpecularFoliage_PivotPainter_3_5",
+   "M_Bush_subsurface",
+   "M_Foliage_Bush",
+   "M_Scene_VA",
+   "M_Scene_VA_Balloons",
+   "M_Scene_VA_Skeletal",
+   "M_SpecularFoliage_Bush",
+   "M_SpecularFoliage_Bush_FullPrecision"
+  ],
+  "Client/Content/Aki/Render/Common/T_GlitterNoise": [
+   "M_SceneBuilding_DetailBlend_IceSnow",
+   "M_SceneObjStandard_IceSnow",
+   "M_SceneObjStandard_SeasonSnow",
+   "M_StandarIce_3_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_Ice_A_Sub": [
+   "M_SceneObjBlend"
+  ],
+  "Client/Content/Aki/Render/Common/T_MossDepth": [
+   "M_Landscape_2_Tesslation",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_Nebula": [
+   "M_StandarIce_3_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_Noise_Stormy": [
+   "M_IceColumn",
+   "M_StandardIce_Now"
+  ],
+  "Client/Content/Aki/Render/Common/T_RandomColorTex_test02": [
+   "M_Bush_subsurface_HHA",
+   "M_Grass_4",
+   "M_Grass_4_LOD1",
+   "M_Grass_5",
+   "M_Grass_5_LOD1"
+  ],
+  "Client/Content/Aki/Render/Common/T_RemapColor_V01": [
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_SingleLayerWaterNoise": [
+   "M_KuroSingleLayerWaterCommon"
+  ],
+  "Client/Content/Aki/Render/Common/T_StoneCrystal_N": [
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_TideRemapColor": [
+   "M_SceneObjBlend",
+   "M_SceneObjStandard",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_TideTex": [
+   "M_SceneObjBlend",
+   "M_SceneObjStandard",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_TileColor": [
+   "M_Bush_SpecularFoliage",
+   "M_SceneObjBlend_BuildingJade",
+   "M_SceneObjBlend_BuildingTransJade",
+   "M_Stone_3_3_Dye"
+  ],
+  "Client/Content/Aki/Render/Common/T_Turbulence": [
+   "M_KuroSingleLayerWaterCommon"
+  ],
+  "Client/Content/Aki/Render/Common/T_Water_C": [
+   "M_Stone_2_0",
+   "M_Stone_3_3_Dye"
+  ],
+  "Client/Content/Aki/Render/Common/T_Wenli_11012": [
+   "M_SceneObjBlend"
+  ],
+  "Client/Content/Aki/Render/Common/T_WhiteNoise": [
+   "M_SceneFlowingEffect"
+  ],
+  "Client/Content/Aki/Render/Common/T_WindEmissiveNoise": [
+   "M_StandarIce_3_0"
+  ],
+  "Client/Content/Aki/Render/Common/T_fakeInteriorTest_basecolor": [
+   "M_Glassdistortion",
+   "M_Glassdistortion_Grime",
+   "M_Glassdistortion_Grime_CloseDither_3_5",
+   "M_Glassdistortion_Grime_ShuiXia",
+   "M_Glassdistortion_Overlay"
+  ],
+  "Client/Content/Aki/Render/Common/T_soft_smoke": [
+   "M_BottomFlowing",
+   "M_IceColumn",
+   "M_NewStone",
+   "M_StandardIce_Now",
+   "M_Stone_2_0",
+   "M_Stone_3_3_Dye",
+   "M_Stone_3_5_Jade",
+   "M_Stone_4_0",
+   "M_Stone_FullPrecision"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudLayer/T_CloudNoiseVG_01": [
+   "M_Subsurface_Jade"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_Moon_02": [
+   "M_Sky_Parameter"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/LeavesInteraction/RT/RT_WindField": [
+   "M_Bush_SpecularFoliage",
+   "M_SpecularFoliage_Grass_3_0"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/LongGrass/RT_WeaponInteraction": [
+   "M_Bush_SpecularFoliage"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/KuroCS/Cloth/posRotRT": [
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/LandscapeSandLayer/T_SandTex": [
+   "M_Landscape_2_Tesslation"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/LandscapeSandLayer/T_SandUV_Tex_V2": [
+   "M_Landscape_2_Tesslation"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/LightningFire/T4_Com2_Tre_04A_D": [
+   "M_Bush_SpecularFoliage",
+   "M_Landscape_2_Tesslation",
+   "M_SceneObjBlend",
+   "M_SpecularFoliage_Grass_3_0",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/LightningFire/T_SceneBurnt": [
+   "M_Bush_SpecularFoliage",
+   "M_Landscape_2_Tesslation",
+   "M_SceneObjBlend",
+   "M_SpecularFoliage_Grass_3_0",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/LightningFire/T_Test_Scene": [
+   "M_Bush_SpecularFoliage",
+   "M_Landscape_2_Tesslation",
+   "M_SceneObjBlend",
+   "M_SpecularFoliage_Grass_3_0",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/SceneShader/3_3_FoliagePrint/Mat/T_PrintPattern": [
+   "M_Bush_SpecularFoliage"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/SceneShader/3_5_SeasonTransition/T_MW_WinterA_M": [
+   "M_SceneObjStandard_SeasonSnow",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/SceneShader/3_5_SeasonTransition/T_MW_WinterB_M": [
+   "M_SceneObjStandard_SeasonSnow",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/SceneShader/ObjOverlayIce/Mat/T_Gia_Roc_UpFace_N": [
+   "M_Bush_SpecularFoliage",
+   "M_SceneBuilding_DetailBlend_IceSnow",
+   "M_SceneObjStandard_IceSnow"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/PCG/SceneShader/ObjOverlayIce/Mat/T_IceNoise_V2": [
+   "M_SceneBuilding_DetailBlend_IceSnow",
+   "M_SceneObjStandard_IceSnow"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/Rain2/Resources/RT_SurfaceRipple": [
+   "M_MineralSubstance",
+   "M_SceneBuilding_DetailBlend",
+   "M_SceneObjBlend",
+   "M_SceneObjStandard"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/SceneViedoPlay/VideoPlayer/MediaPlayExampleSetting/MPT_MediaPlayerTexture": [
+   "M_MediaPlayMat"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/TrailFields/Textures/T_Ground_Gravel_N": [
+   "M_Landscape_2_Tesslation",
+   "M_SceneObjStandard",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/TrailFields/Textures/T_Perlin_Noise_M": [
+   "M_Bush_SpecularFoliage",
+   "M_Landscape_2_Tesslation",
+   "M_SceneObjStandard",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Render/RuntimeBP/TrailFields/Textures/T_Perlin_Noise_N": [
+   "M_Landscape_2_Tesslation"
+  ],
+  "Client/Content/Aki/Render/Shaders/SceneObjMatLib/Mat/Foliage/Grass_3_6/T_WindDirNoise": [
+   "M_SpecularFoliage_Grass_3_6"
+  ],
+  "Client/Content/Aki/Render/Shaders/SceneObjMatLib/Mat/Foliage/Grass_3_6/T_WindForceTex": [
+   "M_SpecularFoliage_Grass_3_6"
+  ],
+  "Client/Content/Aki/Render/Shaders/SceneObjMatLib/SpecialEffect/CommonMineral/T_Guangtanke_Mask_11000_V2_TGA": [
+   "M_MineralSubstance",
+   "M_SceneObjBlend_BuildingJade",
+   "M_SceneObjBlend_BuildingTransJade"
+  ],
+  "Client/Content/Aki/Render/Shaders/SceneObjMatLib/SpecialEffect/CommonMineral/T_MineralColorAtlas": [
+   "M_MineralSubstance",
+   "M_SceneObjBlend_BuildingJade",
+   "M_SceneObjBlend_BuildingTransJade",
+   "M_Subsurface_Jade"
+  ],
+  "Client/Content/Aki/Scene/Assets/Common/Foliage/Tex/T4_Com_Lea_01A_D": [
+   "M_Foliage_Bush",
+   "M_Foliage_Bush_2",
+   "M_Foliage_Leaf_2_LOD0",
+   "M_Foliage_Leaf_LOD0"
+  ],
+  "Client/Content/Aki/Scene/Assets/Levels/HeiHaiAn/Foliage/Tex/T_Dar_Gra_01B_D": [
+   "M_Moss"
+  ],
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/Foliage/Lut/T_Com2_Tre_01A_Lut_Array": [
+   "M_Foliage_Bush_2",
+   "M_Foliage_Leaf_2_LOD0",
+   "M_SpecularFoliage_Bush",
+   "M_SpecularFoliage_Bush_FullPrecision",
+   "M_SpecularFoliage_SpeedTree_3_5"
+  ],
+  "Client/Content/Aki/Scene/Assets/PCG/BP_Tools/RippleSwim/RT_FinalRipple": [
+   "M_KuroSingleLayerWaterCommon",
+   "M_Landscape_2_Tesslation"
+  ],
+  "Client/Content/Aki/Scene/Cubemaps/T_Zbudio_0011_CUBE": [
+   "M_Glass_Dirty",
+   "M_Glassdistortion",
+   "M_Glassdistortion_Grime",
+   "M_Glassdistortion_Grime_CloseDither_3_5",
+   "M_Glassdistortion_Grime_ShuiXia",
+   "M_Glassdistortion_Overlay",
+   "M_Monitors_2",
+   "M_SceneFlowingEffect",
+   "M_SceneUI"
+  ],
+  "Client/Content/Aki/Scene/Cubemaps/T_cubemap_03_CUBE": [
+   "M_SceneObjBlend_BuildingTransJade"
+  ],
+  "Client/Content/Aki/Scene/Landscape/ColorMap/T_LandscapeBaseColor_D": [
+   "M_Landscape_2_Tesslation"
+  ],
+  "Client/Content/Aki/Scene/Landscape/ColorMap/T_LandscapeColorMap_D": [
+   "M_Bush_SpecularFoliage",
+   "M_Landscape_2_Tesslation",
+   "M_SpecularFoliage_Grass_3_0",
+   "M_Stone_2_0"
+  ],
+  "Client/Content/Aki/Scene/Landscape/ColorMap/T_LandscapeLongShanTesslation_D": [
+   "M_Landscape_2_Tesslation"
+  ],
+  "Client/Content/Aki/UI/UIResources/Common/Image/IconRoleHead256/T_IconRoleHead256_1_UI": [
+   "M_SceneUI"
+  ],
+  "Engine/Content/ArtTools/RenderToTexture/Textures/127grey": [
+   "M_KuroSingleLayerWaterCommon",
+   "M_OceanWave2_0",
+   "M_OceanWave3_1"
+  ],
+  "Engine/Content/EngineMaterials/BaseFlattenNormalMap": [
+   "M_SceneRocHLOD"
+  ],
+  "Engine/Content/EngineResources/Black": [
+   "M_Bush_SpecularFoliage",
+   "M_SceneObjStandard"
+  ],
+  "Engine/Content/EngineResources/Black_Low": [
+   "M_SceneFlowingEffect"
+  ],
+  "Engine/Content/EngineResources/DefaultTexture": [
+   "M_Grass_Long",
+   "M_KuroSingleLayerWaterCommon",
+   "M_Moss",
+   "M_OceanWave",
+   "M_OceanWave2_0",
+   "M_OceanWave3_1"
+  ],
+  "Engine/Content/EngineResources/DefaultTextureArray": [
+   "M_Landscape_2_Tesslation"
+  ],
+  "Engine/Content/Functions/Engine_MaterialFunctions02/ExampleContent/PivotPainter2/PP2_rgb_XVect_a_XExtent": [
+   "M_Bush_SpecularFoliage_PivotPainter_3_5",
+   "M_SpecularFoliage_SpeedTree_3_5"
+  ],
+  "Engine/Content/Functions/Engine_MaterialFunctions02/ExampleContent/PivotPainter2/SimpExPivPos": [
+   "M_Bush_SpecularFoliage_PivotPainter_3_5",
+   "M_SpecularFoliage_SpeedTree_3_5"
+  ],
+  "Engine/Content/Functions/Engine_MaterialFunctions02/ExampleContent/Textures/WindTurblenceVectorAndGustMagnitude": [
+   "M_Bush_SpecularFoliage_PivotPainter_3_5",
+   "M_SpecularFoliage_SpeedTree_3_5"
+  ],
+  "Engine/Content/Functions/Engine_MaterialFunctions02/ExampleContent/Textures/flipbook": [
+   "M_SceneFlowingEffect"
+  ]
+ },
+ "scene": {
+  "Client/Content/Aki/Effect/MaterialController/Texture/T_Noise_1": "instance sky noise",
+  "Client/Content/Aki/Effect/MaterialController/Texture/T_Noise_2": "instance sky noise",
+  "Client/Content/Aki/Effect/MaterialController/Texture/T_Noise_5": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Effect/MaterialController/Texture/T_Noise_6": "cloud layer picture",
+  "Client/Content/Aki/Effect/Texture/Normal/T_Normal_015": "instance sky noise",
+  "Client/Content/Aki/Render/Common/LaunchScene/BasicNoise": "cloud layer picture",
+  "Client/Content/Aki/Render/Common/SingleLayerWater/T_EdgeFoamNoise": "water edge foam (fixed in the shader)",
+  "Client/Content/Aki/Render/Common/TC_DefaultWaterCube": "water reflection cube",
+  "Client/Content/Aki/Render/Common/T_Caustic_002": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/Common/T_CharacterDissolve": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/Common/T_Foliage_Noise02_M": "grass wind field",
+  "Client/Content/Aki/Render/Common/T_Foliage_Noise_M": "bush and flower wind field",
+  "Client/Content/Aki/Render/Common/T_Foliage_Noise_M1": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/Common/T_PerlinNoiseBig": "cloud layer picture",
+  "Client/Content/Aki/Render/Common/T_PerlinNoiseMid": "instance sky noise",
+  "Client/Content/Aki/Render/Common/T_PerlinNoiseSmall": "landscape blend noise (fixed in the shader)",
+  "Client/Content/Aki/Render/Common/T_soft_smoke": "stone rim noise (fixed in the shader)",
+  "Client/Content/Aki/Render/Data/MPC_GlobalShaderParameters": "scene global defaults",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud_CXS": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud_DDTshadow": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud_HSBD": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud_HSBDRw": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud_HSBD_Blur": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud_HeihaianDown": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud_LGNGC": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud_LNXT": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud_Perml": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_2DCloud_WYQ": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudCard/T_LS_2DCloud": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/CloudLayer/T_CloudNoiseVG_01": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/DA_CloudPreset": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/DA_Rogue_CloudPreset": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_CanPoJingJiChang": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_ChengXiaoShan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_ChuJianQiQiu": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_ChuJianYeWan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_DiSiTaiDiBaiTian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_DiSiTaiDiLieRiTianKong": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_DiSiTaiDiRiYueTongHui": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_DiSiTaiDiShouShiDi": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_DiSiTaiDiYeWan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_DiSiTaiDiYueXiang": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_GuanCeTa": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_HeiHaiAnUP": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_HeiHaiAnUpper": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_JianCiShan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_LiNaXiTa": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_PaErMiLuoMuDi": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_QiQiu": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_QiQiuYinTian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_SuiBoBaiTian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_SuiBoKuShanShui": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_SuiBoKuYinTian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_SuiBoYeWan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_TianCheng": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_WuGuangZhiSen": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_YiLuoYuanXiang": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_YuanNiaoZe": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA/DA_Cloud_ZhongQuTaiDi": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_CiBaoHouZhi": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_CiBaoQianZhi": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_FanGao": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_FuGuangLinYeWan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_FuGunagLinBaiTian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_GaoDaBossSanJie": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_GaoDaBossYiJie": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LaHaiLuoBaiTian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LaHaiLuoBaiYeWan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LaHaiLuoChuJian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LaHaiLuoYinTian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LuXinLingZhu": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LuXinNeiBu": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LuoYiBaiTian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LuoYiChuJian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LuoYiHongSeJiGuang": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LuoYiJiGuang": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_LuoYiYeWan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_RiLingGuanJieMiHou": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_RiLingGuanJieMiQian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_XingHaiBOSSSanJie": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_XingHaiBOSSYiJie": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_XingMenBOSS": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/MapAreaDA_V3/DA_Cloud_ZhuiLuoLuXin": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_ChaiHongTianQi": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_AnQuanDianBaiTian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_AnQuanDianYeWan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_ChengXiaoShanYiXiang": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_DSLHJYYJM_H": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_DSLHJYYJM_Q": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_HeiChaoFengBao": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_HeiChaoFengBaoJiaQiang": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_HeiChaoGuangLuHuanJing": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_HeiChaoNeiBiaoShiJie": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_HeiChaoNeiLIShiJie": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_HeiChaoQinShi": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_HeiChaoXunYouTianGuo": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_HeiHaiAnNight": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_HeiHaiAnOvercast": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_HuShengBanDao": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_JinKuShangCheng": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_LieYangTianQi": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_Loading": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_MingChaoTianQi": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_NightEffect": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_NightfallEffect": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_ShiWangBiAn": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WYQIdle": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WYQ_01": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WYQ_02": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WYQ_03": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WYQ_04": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WYQ_05": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WorldRogueMoon_01": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WorldRogueMoon_02": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WorldRogueMoon_03": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WorldRogueMoon_04": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_WorldRogueMoon_05": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_XuanWo": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_YinHaiShiYanChang": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_YuanHua": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_Cloud_ZongDuRiYueTongHui": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_CloudyEffect": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_DianDaoTaBaiTian": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_DianDaoTaLiuXin": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_DianDaoTaYeWan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_FeiLuoLuoChuChang": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_HuShengBanDaoJieMiHou": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_JinKuShangJieMiHou": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_KuangHuanJie": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_LiNaXiTaYin": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_LuoMuDaoYeWan": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_NotRender": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/DA_YunHaiQu": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/BP/DA/SpecialDA/LaunchSceneDA/DA_Cloud_DSLHJYYJM_Q1_LaunchScene": "cloud layer preset",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/Mesh/CloudTop": "cloud layer mesh",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/Textures/BasicNoise": "instance sky noise",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/Textures/BasicNoiseNoMip": "cloud layer picture",
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/Textures/T_Com_Sky_07A_Flow": "flow sky flow map",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Material/MI_Stars": "sky star material",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Material/MI_Stars_v2": "sky star material (newer stars)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/01286-1233416283-nebula": "cloud layer picture",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/DS360_001_v01_Ref": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/Star_Glitter": "sky star cube",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_CloudNoise_Curl": "sky milky way curl noise",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_MilkyWay": "sky milky way picture",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_MilkyWayMask": "sky milky way star mask",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_Moon": "sky dome moon picture",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_Moon_02": "sky dome moon picture",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_Moon_03": "sky dome moon picture",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_Moon_04": "sky dome moon picture",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_Star_V2": "sky star picture (newer stars)",
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_Stars": "sky star sparkle picture",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/DA_NoHeightMapSettings": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/DA_NoHeightMapStreamerSettings1": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/DA_WPHeightMapSettings": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/DA_WPHeightMapStreamerSettings": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/InstanceTree_CollapseCity/DA_HeightMapSettings_InstanceTree_CollapseCity": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/InstanceTree_CollapseCity/DA_HeightMapStreamerSettings_InstanceTree_CollapseCity": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/InstanceTree_HHA_Underground_Escape/DA_HeightMapSettings_InstanceTree_HHA_Underground_Escape": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/InstanceTree_HHA_Underground_Escape/DA_HeightMapStreamerSettings_InstanceTree_HHA_Underground_Escape": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/InstanceTree_Heichao/DA_HeightMapSettings_Instance_Heichao": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/InstanceTree_Heichao/DA_HeightMapStreamerSettings_Instance_Heichao": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/InstanceTree_TianJing/DA_HeightMapSettings_InstanceTree_TianJing": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/InstanceTree_TianJing/DA_HeightMapStreamerSettings_InstanceTree_TianJing": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/Instance_Changli/DA_HeightMapSettings_Instance_Changli": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/Instance_Changli/DA_HeightMapStreamerSettings_Instance_Changli": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/Instance_Lucy_DuanHou/DA_HeightMapSettings_Instance_Lucy_DuanHou": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/Instance_Lucy_DuanHou/DA_HeightMapStreamerSettings_Instance_Lucy_DuanHou": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/Instance_Lucy_ShiNei/DA_HeightMapSettings_Instance_Lucy_ShiNei": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/Instance_Lucy_ShiNei/DA_HeightMapStreamerSettings_Instance_Lucy_ShiNei": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/Instance_Lucy_ZhuiChe/DA_HeightMapSettings_Instance_Lucy_ZhuiChe": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/Instance_Lucy_ZhuiChe/DA_HeightMapStreamerSettings_Instance_Lucy_ZhuiChe": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/T_ZeroHeight": "rain shelter: the no-shelter tile",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/WP_2_8_Cafe/DA_HeightMapSettings_WP_2_8_Cafe": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/WP_2_8_Cafe/DA_HeightMapStreamerSettings_WP_2_8_Cafe": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/WP_2_8_Suibo/DA_HeightMapSettings_WP_2_8_Suibo": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/WP_2_8_Suibo/DA_HeightMapStreamerSettings_WP_2_8_Suibo": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/WP_3_3_RLG/DA_HeightMapSettings_WP_3_3_RLG": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/WP_3_3_RLG/DA_HeightMapStreamerSettings_WP_3_3_RLG": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/WP_3_7_WXSG/DA_HeightMapSettings_WP_3_7_WXSG": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/WP_3_7_WXSG/DA_HeightMapStreamerSettings_WP_3_7_WXSG": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/WP_XueYuan/DA_HeightMapSettings_WP_Xueyuan": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap/WP_XueYuan/DA_HeightMapStreamerSettings_WP_Xueyuan": "rain shelter settings",
+  "Client/Content/Aki/Render/RuntimeBP/KuroTetCubemapLerp/FubenStatic/KuroTet_Cubemap_2": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Render/RuntimeBP/KuroTetCubemapLerp/FubenStatic/KuroTet_Cubemap_7": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Render/RuntimeBP/TrailFields/Textures/T_SphereStamp": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Render/Shaders/Scene/AntiRepetition/T_VoronoiPerurbed": "landscape anti-repetition (fixed in the shader)",
+  "Client/Content/Aki/Render/Shaders/Scene/Ice/Textures/IceSceneReflection": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Render/Shaders/Scene/Interaction/MPC_SceneInteraction": "scene interaction defaults",
+  "Client/Content/Aki/Scene/Assets/Common/LaunchScene/Tex/T_Lau_Sky_01E_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Common/LightFog/Decal/Tex/T_Dec_Lig_01B_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Common/LightFog/Decal/Tex/T_Dec_Lig_04Y_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Common/LightFog/Tex/T_Ird_Spe_03E_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/2DCloud/T_Dec_Shd_01A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/2DCloud/T_Dec_Shd_04A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/2DCloud/T_Dec_Shd_05A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/2DCloud/T_Dec_Shd_06A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/SkyFlowMap_RGBA8/T_Ird3_Lig_06A_M": "flow sky flow map",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/SkyFlowMap_RGBA8/T_Ird3_Lig_09B_M_png": "flow sky flow map",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_03A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_06B_D": "flow sky colour map",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_08A_D": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_09D_D": "flow sky colour map",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_09E_D": "flow sky colour map",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_10A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_15C_D": "flow sky colour map",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_15E_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_18A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_19A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_19B_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_20A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_20B_M": "sky milky way picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_20D_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_21A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_21B_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_21G_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_21H_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_21J_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_22E_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_28A_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_31A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_36A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_01A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_02A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_03A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_04A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_05A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_06A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_07A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_08A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_09A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_10A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/2DCloud/T_Inv_Shd_11A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/Lightfog/Decal/Tex/T_Dar_Lig_04D_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/Lightfog/Decal/Tex/T_Dar_Lig_08A_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/Lightfog/Decal/Tex/T_Dar_Lig_08B_D": "weather cloud picture (sun cloud shadow)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/Lightfog/Tex/T_Dar_Lig_06E_D": "sky star noise (newer stars)",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_01A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_03A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_06A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_07A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_07C_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_08A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_12A_D": "sky milky way picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_12B_M": "sky milky way picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_12C_D": "sky milky way picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_12D_M": "sky milky way picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_13A_M": "sky star cube",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_14A_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_14E_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_15A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_16A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_17A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_17B_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_17D_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_19A_D": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_21B_D": "sky milky way picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_22A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_22B_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_22C_M": "sky milky way picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_23B_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_24A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_24B_D": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_25C_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_25E_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_27A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_28B_D": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_28C_D": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_29A_D": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_33C_D": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_33D_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/DiSiTaiDi/LightFog/Tex/T_Ird_Lig_10I_D": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/XinLianBang/Common/SkyBox/Tex/T_Com4_Sky_01C_D": "sky milky way picture",
+  "Client/Content/Aki/Scene/Assets/Levels/XinLianBang/Common/SkyBox/Tex/T_Com4_Sky_06A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/Levels/XinLianBang/Common/SkyBox/Tex/T_Com4_Sky_09B_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/H_Sky/T_Dar_Sky_03A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/H_Sky/T_Tra_Sky_10A_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Com_Sky_06B_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Moon_004": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_02A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_04A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_05A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_06A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_05A_D": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_06A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_20B_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_21A_D": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_22A_D": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_23A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Dar_Sky_01A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Dar_Sky_02A_D": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Dar_Sky_02B_D": "sky dome moon picture",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Dar_Sky_03A_D": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Mis_Sky_01A_D": "cloud layer picture",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Rid_Sky_01A_M": "instance sky cloud mask",
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Sca_Sky_02A_M": "cloud layer picture",
+  "Client/Content/Aki/Scene/Cubemaps/T_NoonSky02_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_Zbudio_0011_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_ZbyStudio_0028_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_Zbytudio_0018_4k_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_cubemap_01_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_cubemap_02_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_cubemap_03_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_cubemap_05_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_cubemap_06_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_cubemap_07_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_cubemap_08_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_konigsallee_2k_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_learner_park_2k_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_palermo_square_2k_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_quattro_canti_2k_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_small_cathedral_02_2k_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_spruit_sunrise_2k_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_syferfontein_0d_clear_2k_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_venice_sunset_2k_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Cubemaps/T_wide_street_02_2k_CUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/Landscape/ColorMap/T_LandscapeColorMap_D": "scene colour map default",
+  "Client/Content/Aki/Scene/ReflectionCubemaps/LaHaiLuo/T_LaHaiLuo_04_RCUBE": "weather sky picture (scene reflections, map world)",
+  "Client/Content/Aki/Scene/UIRes/SkyCubemap/T_UIDefault_Cube": "weather sky picture (scene reflections, map world)"
+ },
+ "optional_folders": {
+  "Client/Content/Aki/Render/RuntimeBP/HeightMap": "rain shelter height tiles and their settings, about 700 MB of float images"
+ },
+ "icons": {
+  "Client/Content/Aki/UI/UIResources/UiFunc/Atlas/SP_FuncIconPreDownload": "Import",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconShopSkin": "Look",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconSynthesis": "Rig",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconArchiveWeapon": "Weapon",
+  "Client/Content/Aki/UI/UIResources/UiPhotograph/Atlas/SP_TabIconAction": "Animation",
+  "Client/Content/Aki/UI/UIResources/UiFunc/Atlas/SP_FuncIconRole": "Face",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconFlySkin": "Physics",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconGuideAll": "Blocks",
+  "Client/Content/Aki/UI/UIResources/UiRole/Atlas/SP_RoleBofang2": "Effect Tools, Default Effects",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/PopupIcon/SP_IconClean": "Clean Up",
+  "Client/Content/Aki/UI/UIResources/UiFunc/Atlas/SP_FuncIconPaizhao": "Scene",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconMotorcycle": "Vehicle",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconShopSkinMoto": "Wraps",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconMotorcycleDev": "Frame Parts",
+  "Client/Content/Aki/UI/UIResources/UiMecha/Image/MechaDIY/T_MechaIconParts01": "Mech",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconVisionAssemble": "Presets",
+  "Client/Content/Aki/UI/UIResources/UiMecha/Image/MechaDIY/T_MechaIconParts02": "Parts",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconGuideCompass": "Map",
+  "Client/Content/Aki/UI/UIResources/UiArchive/Atlas/SP_ArchiveCailiao": "Map Objects",
+  "Client/Content/Aki/UI/UIResources/Common/Atlas/TabIcon/SP_IconActivityDreamland": "Particle Spawner"
+ },
+ "packages": {
+  "Client/Content/Aki/Character/Role/CommonTexture/CharacterCubeMaps/T_MC_premake06_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Monster / MatCapTex"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/CharacterCubeMaps/T_MC_premake_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Character_V1 / MatCapTex"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Eyes/T_EyesSecondHeightLight02_EG": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Eye / HeightLightMap"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Eyes/T_HDMF_EM": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Eye / EM"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Glass/T_GlassHeightLight_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Glass / HeightLightTex"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Hair/T_HairNoise02_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Character_V2 / HairNoise"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/MatCap/T_Reflection2_MC": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Glass / MatCapTex"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Monster/CommonNoise": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Monster / CommonNoise",
+    "shader: WW_Shader_MonsterPBR / CommonNoise",
+    "code: monster PBR noise"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Monster/CommonNoise_Cloud": {
+   "colorspace": "sRGB",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: GrainTexture / CircGrain",
+    "compendium: GrainTexture.001 / CircGrain",
+    "compendium: NG_HairFX_Final / CircGrain"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Sparkle/T_Sparkle_SDF": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: SparkleSDF / Sparkle SDF A"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Star/T_3XingStar_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: Compendium / Image Texture",
+    "shader: WW_XingStar / XingStar"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Star/T_6XingStar_D": {
+   "colorspace": "sRGB",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HeartEffect / XingHen_Tex"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Star/T_XingHenSoundNoise": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: NoiseTaps / Image Texture.001",
+    "shader: NoiseTaps / Image Texture.001"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/Star/T_XingHenSoundNoise02": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: NoiseTaps / Image Texture.002",
+    "shader: NoiseTaps / Image Texture.002"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/T_FemaleMFace_SDF": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: FaceLogic / FaceAtlas",
+    "shader: WW_Shader_Character_V2 / MaskTex_Face",
+    "shader: WW_Shader_Eye / MaskTex"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_Circuit01_FX": {
+   "colorspace": "Non-Color",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HairFX_Final / Tex_CircuitMask"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_FlashDiamond_D": {
+   "colorspace": "sRGB",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HeartEffect / Diamond_MainTex"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_Heart_ColorBlendMask_FX": {
+   "colorspace": "Non-Color",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HeartEffect / Heart_ColorBlend"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_R2T1AimisiMd10011Alpha02_FX": {
+   "colorspace": "Non-Color",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HeartEffect / FlowLight_ColorTex"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_R2T1AimisiMd10011Alpha_FX": {
+   "colorspace": "Non-Color",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HeartEffect / FlowLight_NoiseTex",
+    "compendium: NG_HeartEffect / FlowLight_NoiseTex.Noise"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_R2T1AimisiMd10011Fx01_D": {
+   "colorspace": "sRGB",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HeartEffect / BaseCol"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_R2T1AimisiMd10011Fx_N": {
+   "colorspace": "Non-Color",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HeartEffect / HightLight_Normal"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_R2T1AimisiMd10011Hair01_FX": {
+   "colorspace": "Non-Color",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HairFX_Final / R_Noise_A_Mask"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_R2T1AimisiMd10011Heart_ID": {
+   "colorspace": "Non-Color",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: Heart_FlowLight / Heart_FlowLight_Height"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Aimisi/R2T1AimisiMd10011/Model/T_Textbook_FX": {
+   "colorspace": "Non-Color",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: GlyphTexture / String_Tex",
+    "compendium: NG_HeartEffect / String_Tex"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleM/Shouanren/R2T1ShouanrenMd10011/Model/T_StarrySkyNoise_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: CommonNoiseMap / CommonNoiseMap"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleMS/Daniya/R2T1DaniyaMd10011/Model/T_R2T1DaniyaMd10011Fx_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: WW - DaniyaFXMaterial / MainTex"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/FemaleZ2/AimisiGD/R2T1AimisiGDMd10011/Model/T_GlassHeightLight_D": {
+   "colorspace": "sRGB",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HeartEffect / HeightLightTex"
+   ]
+  },
+  "Client/Content/Aki/Character/Weapon/Prop/ComonProp/P1Yl01/Model/P1Yl01_01": {
+   "colorspace": null,
+   "alpha": null,
+   "users": [
+    "code: tear bead mesh"
+   ]
+  },
+  "Client/Content/Aki/Character/Weapon/Prop/ComonProp/P1Yl01/Model/T_P1Yl01_Skin": {
+   "colorspace": "sRGB",
+   "alpha": null,
+   "users": [
+    "code: tear ramp"
+   ]
+  },
+  "Client/Content/Aki/Effect/MaterialController/Texture/T_Noise_1": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Noise"
+   ]
+  },
+  "Client/Content/Aki/Effect/MaterialController/Texture/T_Noise_2": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Noise"
+   ]
+  },
+  "Client/Content/Aki/Effect/Mesh/Common/Mod_PlaneEye_40001": {
+   "colorspace": null,
+   "alpha": null,
+   "users": [
+    "code: lid tear mesh"
+   ]
+  },
+  "Client/Content/Aki/Effect/Sequence/Texture/Wenli/T_Wenli_350049": {
+   "colorspace": "Non-Color",
+   "alpha": null,
+   "users": [
+    "code: lid tear Image Base"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Aura/T_Aura_001": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: WW_RefractionCM / Image Mask.001"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Aura/T_Aura_30037_2": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: WW_RefractionCM / Image Base.001"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/CharacterMask/T_Aimisi_Face_Shy": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_FaceBlush / Image Texture"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/CharacterMask/T_Qianxia_Face_Blush": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_FaceBlush / Image Texture.002"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Mask/T_Mask_160002": {
+   "colorspace": "Non-Color",
+   "alpha": null,
+   "users": [
+    "code: lid tear Image Mask"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Normal/T_Normal_001": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: WW - Distortion / Normal Tex"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Normal/T_Normal_015": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_SceneAnomalies / Anomaly Noise"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Normal/T_Normal_30002": {
+   "colorspace": "Non-Color",
+   "alpha": null,
+   "users": [
+    "code: lid tear Image Noise"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Normal/T_Normal_Flowmap_230001": {
+   "colorspace": "Non-Color",
+   "alpha": "STRAIGHT",
+   "users": [
+    "compendium: NG_HeartEffect / StructureNormal_Tex"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Normal/T_Normal_Flowmap_40001_2": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: WW_RefractionCM / Image Noise.001"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Sdf_Volume/T_SDF_Lili_64x64x64_Volume_750001": {
+   "colorspace": null,
+   "alpha": null,
+   "users": [
+    "code: volume cloud atlas (M_VlomeCloud_VFX: <tex>_atlas.png)"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Sdf_Volume/T_SDF_Lili_64x64x64_Volume_750002": {
+   "colorspace": null,
+   "alpha": null,
+   "users": [
+    "code: volume cloud atlas (M_VlomeCloud_VFX: <tex>_atlas.png)"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Sdf_Volume/sdf-atlas-64x64x64_Volume": {
+   "colorspace": null,
+   "alpha": null,
+   "users": [
+    "code: volume cloud atlas (M_VlomeCloud_VFX: <tex>_atlas.png)"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_015": {
+   "colorspace": "Non-Color",
+   "alpha": null,
+   "users": [
+    "code: tear ring swell noise"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_19_Vec": {
+   "colorspace": null,
+   "alpha": null,
+   "users": [
+    "code: outline effect tile"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_20002": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: Compendium / Image DissolveTex"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_21001": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: Compendium / Image FlowTex",
+    "compendium: WW - Distortion / Mask Tex"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_26001": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: Compendium / Holo E Tex",
+    "compendium: Compendium / Holo OL Tex"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_30009": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Character_V1 / Diamond_MainTex"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_300185": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: WW_RefractionCM / Image Dissolve.001"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_30076": {
+   "colorspace": null,
+   "alpha": null,
+   "users": [
+    "code: Lupa's fire E_Tex (data/fire_hair.json)"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Tile/T_Tile_530002": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_Shader_Monster / Nightmare",
+    "shader: WW_Shader_Outline / SLTex",
+    "code: Nightmare Mode tile"
+   ]
+  },
+  "Client/Content/Aki/Effect/Texture/Wenli/T_Wenli_029": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: WW_RefractionCM / Image Second.001"
+   ]
+  },
+  "Client/Content/Aki/Render/Common/T_DefaultColorBlack_D": {
+   "colorspace": null,
+   "alpha": null,
+   "users": [
+    "code: outline default"
+   ]
+  },
+  "Client/Content/Aki/Render/Common/T_DefaultColorWhite_Linear_D": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Character_V1 / MaskTex",
+    "shader: WW_Shader_Character_V1 / TypeMask"
+   ]
+  },
+  "Client/Content/Aki/Render/Common/T_DefaultNormalMask_M": {
+   "colorspace": "sRGB",
+   "alpha": "STRAIGHT",
+   "users": [
+    "shader: WW_Shader_Monster / Normal_Roughness_Metallic"
+   ]
+  },
+  "Client/Content/Aki/Render/Common/T_Default_Ramp": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Character_V1 / Ramp",
+    "shader: WW_Shader_Character_V2 / Ramp"
+   ]
+  },
+  "Client/Content/Aki/Render/Common/T_FlareNoise_M": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "compendium: WW - MonsterDistortion / Mask Tex"
+   ]
+  },
+  "Client/Content/Aki/Render/Common/T_PerlinNoiseMid": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Noise"
+   ]
+  },
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/Textures/BasicNoise": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_SceneAnomalies / Anomaly Noise",
+    "shader: NG_SceneClouds / Cloud Noise",
+    "shader: NG_SceneFlowColorSky / Breath Noise"
+   ]
+  },
+  "Client/Content/Aki/Render/RuntimeBP/GI/NewCloud/Textures/T_Com_Sky_07A_Flow": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneFlowColorSky / Flow Map"
+   ]
+  },
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_CloudNoise_Curl": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneMilkyWay / Milky Way Curl"
+   ]
+  },
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_MilkyWay": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneMilkyWay / Milky Way Image"
+   ]
+  },
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_MilkyWayMask": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneMilkyWay / Milky Way Star Mask"
+   ]
+  },
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/T_Stars": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneMilkyWay / Milky Way Sparkle"
+   ]
+  },
+  "Client/Content/Aki/Render/RuntimeBP/PCG/KuroRayMarchingCloud/T_DetailNoise": {
+   "colorspace": null,
+   "alpha": null,
+   "users": [
+    "code: volume cloud atlas (M_VlomeCloud_VFX: <tex>_atlas.png)"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/SkyFlowMap_RGBA8/T_Ird3_Lig_06A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneFlowColorSky / Flow Map"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/SkyFlowMap_RGBA8/T_Ird3_Lig_09B_M_png": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneFlowColorSky / Flow Map 2"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_06B_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneFlowColorSky / Color Map"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_09D_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneFlowColorSky / Color Map 2"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_09E_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneFlowColorSky / Color Map"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_15C_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneFlowColorSky / Color Map"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_18A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LaHaiLuo/Common/SkyBox/Tex/T_Com3_Sky_21A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_03A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_07A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_07C_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_16A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_17A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_22A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_24B_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_SceneAnomalies / Anomaly Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_27A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_28B_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_SceneAnomalies / Anomaly Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_28C_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_SceneAnomalies / Anomaly Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_29A_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_SceneAnomalies / Anomaly Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/H_Sky/T_Dar_Sky_03A_M": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Moon_004": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_SceneAnomalies / Anomaly Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_02A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_04A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_05A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/FuBen/T_Sca_Sky_06A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_SceneAnomalies / Anomaly Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_05A_D": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_06A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_20B_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_21A_D": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_22A_D": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Com_Sky_23A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Dar_Sky_02A_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_SceneAnomalies / Anomaly Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Dar_Sky_03A_D": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/SkyBox/World/T_Rid_Sky_01A_M": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneClouds / Cloud Mask"
+   ]
+  },
+  "Engine/Content/EngineMaterials/Good64x64TilingNoiseHighFreq": {
+   "colorspace": null,
+   "alpha": null,
+   "users": [
+    "code: ForDragon depth dither noise T_KuroDither64 (M_AdvancedEffect_Depth_CM_ForDragon*)"
+   ]
+  }
+ },
+ "replacements": {
+  "2D_Texture_51244__ResourceId_51244": "Client/Content/Aki/Character/Role/CommonTexture/Monster/CommonNoise_Cloud",
+  "Default_N": "Client/Content/Aki/Render/Common/T_DefaultNormalMask_M",
+  "T_Env_02_CUBE_atlas": "Client/Content/Aki/Character/Role/CommonTexture/CharacterCubeMaps/T_Env_02_CUBE_Atlas.exr",
+  "premake09_atlas": "Client/Content/Aki/Character/Role/CommonTexture/CharacterCubeMaps/T_MC_premake09_D_Atlas.png"
+ },
+ "atlases": {
+  "Client/Content/Aki/Character/Role/CommonTexture/CharacterCubeMaps/T_Env_02_CUBE_Atlas.exr": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Monster / PBRCubeMap"
+   ]
+  },
+  "Client/Content/Aki/Character/Role/CommonTexture/CharacterCubeMaps/T_MC_premake09_D_Atlas.png": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Shader_Character_V2 / MatCapTex"
+   ]
+  },
+  "Client/Content/Aki/Render/RuntimeBP/GI/Skybox/Texture/Star_Glitter_FaceAtlas.png": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneStars / Star Map"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/SkyBox/Tex/T_Com2_Sky_13A_M_FaceAtlas.png": {
+   "colorspace": "Non-Color",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: NG_SceneStars / Star Map"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/Foliage/Lut/T_Com2_Tre_01A_Lut_Array_LutAtlas.png": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Bush_FoliageLUT / Image LUT A, Image LUT B",
+    "shader: WW_Bush_SpecularFoliageLUT / Image LUT A, Image LUT B"
+   ]
+  },
+  "Client/Content/Aki/Scene/Assets/Levels/LiNaXiTa/Common/Foliage/Lut/T_Com2_Tre_02A_Lut_Array_LutAtlas.png": {
+   "colorspace": "sRGB",
+   "alpha": "CHANNEL_PACKED",
+   "users": [
+    "shader: WW_Bush_FoliageLUT / Image LUT A, Image LUT B",
+    "shader: WW_Bush_SpecularFoliageLUT / Image LUT A, Image LUT B"
+   ]
+  }
+ },
+ "not_in_export": {}
+}

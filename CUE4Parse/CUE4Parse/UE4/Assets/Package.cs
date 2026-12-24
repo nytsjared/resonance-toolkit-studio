@@ -63,7 +63,8 @@ namespace CUE4Parse.UE4.Assets
             Func<FByteBulkDataHeader?, FArchive?>? uptnl = null,
             IFileProvider? provider = null,
             bool useLazySerialization = true,
-            string? archiveName = null)
+            string? archiveName = null,
+            Func<FArchive>? lateUexp = null)   // the second file, read when the first object is: names, imports and classes need the first one only
             : base(uasset.Name.SubstringBeforeLast('.'), provider, archiveName)
         {
             // We clone the version container because it can be modified with package specific versions when reading the summary
@@ -178,6 +179,22 @@ namespace CUE4Parse.UE4.Assets
 
             if (!CanDeserialize) return;
 
+            if (lateUexp != null && useLazySerialization && uasset.Game != GAME_AceCombat7)
+            {
+                var length = (int) uassetAr.Length;
+                var late = new Lazy<FAssetArchive>(() =>
+                {
+                    var ar = new FAssetArchive(lateUexp(), this, length);
+                    if (ubulk != null) ar.AddPayload(PayloadType.UBULK, Summary.BulkDataStartOffset, ubulk);
+                    if (uptnl != null) ar.AddPayload(PayloadType.UPTNL, Summary.BulkDataStartOffset, uptnl);
+                    return ar;
+                });
+                MakeExports(() => late.Value);
+                IsFullyLoaded = true;
+                return;
+            }
+            uexp ??= lateUexp?.Invoke();
+
             FAssetArchive uexpAr;
             if (uexp != null)
             {
@@ -203,6 +220,21 @@ namespace CUE4Parse.UE4.Assets
 
             if (useLazySerialization)
             {
+                MakeExports(() => uexpAr);
+            }
+            else
+            {
+                _exportLoaders = new ExportLoader[ExportMap.Length];
+                for (var i = 0; i < ExportMap.Length; i++)
+                {
+                    _exportLoaders[i] = new(this, i, uexpAr);
+                }
+            }
+
+            IsFullyLoaded = true;
+
+            void MakeExports(Func<FAssetArchive> data)
+            {
                 for (var i = 0; i < ExportsLazy.Length; i++)
                 {
                     var export = ExportMap[i];
@@ -218,7 +250,7 @@ namespace CUE4Parse.UE4.Assets
                         obj.Flags |= (EObjectFlags) export.ObjectFlags; // We give loaded objects the RF_WasLoaded flag in ConstructObject, so don't remove it again in here
 
                         // Serialize
-                        var Ar = (FAssetArchive) uexpAr.Clone();
+                        var Ar = (FAssetArchive) data().Clone();
                         Ar.SeekAbsolute(export.SerialOffset, SeekOrigin.Begin);
                         DeserializeObject(obj, Ar, export.SerialSize);
                         obj.Flags |= EObjectFlags.RF_LoadCompleted;
@@ -227,16 +259,6 @@ namespace CUE4Parse.UE4.Assets
                     });
                 }
             }
-            else
-            {
-                _exportLoaders = new ExportLoader[ExportMap.Length];
-                for (var i = 0; i < ExportMap.Length; i++)
-                {
-                    _exportLoaders[i] = new(this, i, uexpAr);
-                }
-            }
-
-            IsFullyLoaded = true;
         }
 
         private static void DecryptAndDecompress(FAssetArchive uassetAr, FPackageFileSummary Summary)

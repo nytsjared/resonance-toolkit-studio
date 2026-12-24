@@ -15,7 +15,7 @@ if (Console.IsErrorRedirected) Console.SetError(new StreamWriter(Console.OpenSta
 var roots = new List<string>();
 var cuePrefixes = new List<string>(); var cueFolders = new List<string>(); var weaponNames = new List<string>(); var groupFolders = new List<string>(); bool weaponMeshes = false;
 string cfgPath = null, outDir = null, mode = null, oodle = null;
-string animBones = null; bool updateMapData = false, mechDiy = false, farCards = false; string newFilesList = null, undoExport = null; var boneNames = new List<string>(); var dumpRaw = new List<string>(); var findRefs = new List<string>(); var findIn = new List<string>(); bool keepTransforms = false; bool verbose = false, withBody = false, niagaraTransforms = true, noAutoCues = false, followBullets = true, followAnims = true; string probe = null, roles = null, rolesCache = null, shaderAssets = null, saBlocks = null; bool withOptional = false; bool modelNames = false; bool vehicleDiy = false, withWraps = false; bool charAcc = false; string mapRoot = null; string mapLevels = null; bool noAssets = false; string mapIndex = null; string mapSweep = null; int mapTiles = int.MinValue; string placeName = null; string mapBox = null, mapCenter = null, mapGrids = null, mapDataLayers = null, chunkName = null; double mapRadius = 0, farRing = 0, maxCellSize = 100800; bool allDataLayers = false, startState = false, mapLocations = false, progressLines = false; string listLevels = null; string mapFoliage = null, mapLods = null, cellStats = null; int mapMaxTexture = 0; double landscapeRing = 0, regionTerrain = 0; bool regionTerrainOnly = false; bool mapEstimate = false, mapMarks = false, noAnimated = false, noPlaceholders = false, mapEntities = false; double maxMemoryGb = WuwaExtract.MemoryGuard.DefaultLimitGb; bool rebuildNotifies = false, withSequences = true; string notifiesTarget = null; int notifyThreads = 0; string thumbGroups = null; bool thumbAll = false, thumbIcons = false; int thumbLimit = 0; string thumbOnly = null; bool faceAnims = false; string exportPackages = null; string mapEffects = null; string mapMedia = null; string onlyTypes = null; string textureJson = null; bool dryRun = false; int tableAges = WuwaExtract.Niagara.AgeEval.TableAges; double passTime = 0.0; var findTexture = new List<string>(); bool materialUsage = false; string mapDataDir = null, onlyWorld = null; string bakedTextures = null; string textureFacts = null; bool staleExports = false, staleApply = false, keysFromFModel = false;
+string animBones = null; bool thumbExported = false, updateMapData = false, mechDiy = false, farCards = false; string newFilesList = null, undoExport = null; var boneNames = new List<string>(); var dumpRaw = new List<string>(); var findRefs = new List<string>(); var findIn = new List<string>(); bool keepTransforms = false; bool verbose = false, withBody = false, niagaraTransforms = true, noAutoCues = false, followBullets = true, followAnims = true; string probe = null, roles = null, rolesCache = null, shaderAssets = null, saBlocks = null; bool withOptional = false; bool modelNames = false; bool vehicleDiy = false, withWraps = false; bool charAcc = false; string mapRoot = null; string mapLevels = null; bool noAssets = false; string mapIndex = null; string mapSweep = null; int mapTiles = int.MinValue; string placeName = null; string mapBox = null, mapCenter = null, mapGrids = null, mapDataLayers = null, chunkName = null; double mapRadius = 0, farRing = 0, maxCellSize = 100800; bool allDataLayers = false, startState = false, mapLocations = false, progressLines = false; string listLevels = null; string mapFoliage = null, mapLods = null, cellStats = null; int mapMaxTexture = 0; double landscapeRing = 0, regionTerrain = 0; bool regionTerrainOnly = false; bool mapEstimate = false, mapMarks = false, noAnimated = false, noPlaceholders = false, mapEntities = false; double maxMemoryGb = WuwaExtract.MemoryGuard.DefaultLimitGb; bool rebuildNotifies = false, withSequences = true; string notifiesTarget = null; int notifyThreads = 0; string thumbGroups = null; bool thumbAll = false, thumbIcons = false; int thumbLimit = 0; string thumbOnly = null; bool faceAnims = false; string exportPackages = null; string mapEffects = null; string mapMedia = null; string onlyTypes = null; string textureJson = null; bool dryRun = false; int tableAges = WuwaExtract.Niagara.AgeEval.TableAges; double passTime = 0.0; var findTexture = new List<string>(); bool materialUsage = false; string mapDataDir = null, onlyWorld = null; string bakedTextures = null; string textureFacts = null; bool staleExports = false, staleApply = false, keysFromStudio = false;
 string lutVerify = null, lutVerifyLayers = null; bool lutSelftest = false;
 string meshSurvey = null, selfTest = null, uiSurvey = null, uiPreview = null, iconCheck = null;
 string sceneCatalog = null, scenePrevious = null, contactSheet = null, sceneExport = null; bool sceneCompanions = false; float sheetYaw = 90, sheetPitch = 8;
@@ -83,7 +83,7 @@ for (int i = 0; i < args.Length; i++)
         case "--texture-facts": textureFacts = args[++i]; break;
         case "--stale-exports": staleExports = true; break;   // exports from older game versions under --out: listed (dry run), moved with --apply
         case "--apply": staleApply = true; break;
-        case "--keys-from-fmodel": keysFromFModel = true; break;   // the game folder and keys from the Studio's settings, else FModel's (every archive opens)   // an export root: colour space facts into every texture variant sidecar (--in <subfolder>)   // a chunk file: the textures of its baked (HLOD) material instances, added to its textures list
+        case "--keys-from-studio": case "--keys-from-fmodel": keysFromStudio = true; break;   // the game folder and keys from the Studio's settings (the second is the option's earlier name)
         case "--only-world": onlyWorld = args[++i]; break;        // world: WW_MapCellStats_<world>.json   // WW_MapLocations.json: every map and small location
         case "--map-sweep": mapSweep = args[++i]; break;              // count animated / ticking actor classes over every cell of a world (writes to --out <file>)
         case "--box": mapBox = args[++i]; break;                      // --map <world>: minX,minY,maxX,maxY (cm)
@@ -121,6 +121,7 @@ for (int i = 0; i < args.Length; i++)
         case "--all": thumbAll = true; break;                 // --thumbnails: draw again even when unchanged
         case "--changed": thumbAll = false; break;            // --thumbnails: only missing or changed (the default)
         case "--with-icons": thumbIcons = true; break;        // --thumbnails: also entries that have a game icon
+        case "--exported": thumbExported = true; break;       // --thumbnails: only models that are in the export
         case "--limit": thumbLimit = int.Parse(args[++i]); break;
         case "--only": thumbOnly = args[++i]; break;   // --thumbnails: only keys containing this text (testing)   // --thumbnails: at most N entries per group (testing)   // WW_VehicleDIY.json + its icons only (also part of --model-names)
         case "--only-types": onlyTypes = args[++i]; break;   // with --export-packages: only these export types and what they reference, as <package>.<type>.json
@@ -219,26 +220,20 @@ bool autoCues = mode == "bp" && !explicitCues && !noAutoCues;
 // config: file (paks, mainKey, dynamic[{guid,key}], optional oodle) with env overrides
 // "--config -": the config as JSON on stdin (a host process passes it without writing a file)
 var cfg = cfgPath == "-" ? JObject.Parse(Console.In.ReadToEnd()) : cfgPath != null ? JObject.Parse(File.ReadAllText(cfgPath)) : new JObject();
-if (keysFromFModel)
-{   // the Studio's settings (%APPDATA%\ResonanceToolkitStudio\AppSettings.json, or the folder RESONANCE_STUDIO_DATA names), else FModel's:
-    // the game folder and that folder's keys, as the map panel passes them; read in memory, never printed or written
-    string roaming = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), own = Environment.GetEnvironmentVariable("RESONANCE_STUDIO_DATA");
-    string gd = null; JObject dirSettings = null;
-    foreach (var folder in new[] { string.IsNullOrEmpty(own) ? Path.Combine(roaming, "ResonanceToolkitStudio") : own, Path.Combine(roaming, "FModel") })
-    {
-        string file = Path.Combine(folder, "AppSettings.json");
-        if (!File.Exists(file)) continue;
-        var settings = JObject.Parse(File.ReadAllText(file));
-        gd = (string)settings["GameDirectory"];
-        dirSettings = settings["PerDirectory"]?[gd ?? ""] as JObject;
-        if (gd != null && !string.IsNullOrEmpty((string)dirSettings?["AesKeys"]?["mainKey"])) break;
-        dirSettings = null;
-    }
-    if (dirSettings == null) return Usage("--keys-from-fmodel: no game folder with keys in the Studio's settings; start the Studio once");
+if (keysFromStudio)
+{   // the Studio's settings (%APPDATA%\ResonanceToolkitStudio\Studio.json, or the folder RESONANCE_STUDIO_DATA names): the game folder and
+    // the last keys, as the map page passes them; read in memory, never printed or written
+    string own = Environment.GetEnvironmentVariable("RESONANCE_STUDIO_DATA");
+    string file = Path.Combine(string.IsNullOrEmpty(own) ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ResonanceToolkitStudio") : own, "Studio.json");
+    JObject settings = null;
+    try { if (File.Exists(file)) settings = JObject.Parse(File.ReadAllText(file)); }
+    catch (Exception e) when (e is IOException or UnauthorizedAccessException or Newtonsoft.Json.JsonException) { }
+    string gd = (string)settings?["GameFolder"];
+    if (string.IsNullOrEmpty(gd) || string.IsNullOrEmpty((string)settings["Keys"]?["Main"])) return Usage("--keys-from-studio: no game folder with keys in the Studio's settings; start the Studio once");
     string pk = Directory.Exists(Path.Combine(gd, "Content", "Paks")) ? Path.Combine(gd, "Content", "Paks") : gd;
     cfg["paks"] = pk;
-    cfg["mainKey"] = dirSettings["AesKeys"]?["mainKey"];
-    cfg["dynamic"] = new JArray((dirSettings["AesKeys"]?["dynamicKeys"] as JArray ?? new JArray()).OfType<JObject>().Select(k => new JObject { ["guid"] = k["guid"], ["key"] = k["key"] }));
+    cfg["mainKey"] = settings["Keys"]["Main"];
+    cfg["dynamic"] = new JArray((settings["Keys"]["Dynamic"] as JArray ?? new JArray()).OfType<JObject>().Select(k => new JObject { ["guid"] = k["Guid"], ["key"] = k["Key"] }));
 }
 // "paks": one directory, or an array / ';'-separated list (WuWa keeps HD textures in Client\Content\HD next to Client\Content\Paks)
 var pakDirs = (Environment.GetEnvironmentVariable("WUWA_PAKS")?.Split(';', StringSplitOptions.RemoveEmptyEntries)
@@ -249,7 +244,7 @@ if (paks != null && Directory.Exists(Path.Combine(paks, "..", "HD")) &&
     !pakDirs.Any(d => Path.GetFileName(Path.TrimEndingDirectorySeparator(d)).Equals("HD", StringComparison.OrdinalIgnoreCase)))
     pakDirs = pakDirs.Append(Path.GetFullPath(Path.Combine(paks, "..", "HD"))).ToArray();
 // and the option packs the launcher downloads into Client\Saved\Resources\<version>\<pack> (maps, languages: 46 GB in 3.8,
-// one folder per pack); FModel mounts them because it loads the whole Client folder
+// one folder per pack)
 if (paks != null && Directory.Exists(Path.Combine(paks, "..", "..", "Saved", "Resources")) &&
     !pakDirs.Any(d => d.Contains(Path.Combine("Saved", "Resources"), StringComparison.OrdinalIgnoreCase)))
     pakDirs = pakDirs.Append(Path.GetFullPath(Path.Combine(paks, "..", "..", "Saved", "Resources"))).ToArray();
@@ -259,9 +254,15 @@ if (string.IsNullOrEmpty(paks) || string.IsNullOrEmpty(mainKey)) return Usage("n
 
 if (verbose) Serilog.Log.Logger = new Serilog.LoggerConfiguration().MinimumLevel.Warning().WriteTo.Sink(new ConsoleSink()).CreateLogger();
 
-// Oodle: explicit path > next to the exe > cwd > (only with --download-oodle) download next to the exe
+// Oodle: explicit path > next to the exe > cwd > with the Studio's keys its Libraries folder > (only with --download-oodle) download next to the exe
 string exeDir = AppContext.BaseDirectory;
 var cand = new[] { oodle, Path.Combine(exeDir, OodleHelper.OODLE_NAME_CURRENT), Path.Combine(Directory.GetCurrentDirectory(), OodleHelper.OODLE_NAME_CURRENT) };
+if (keysFromStudio)
+{
+    string own = Environment.GetEnvironmentVariable("RESONANCE_STUDIO_DATA");
+    string libraries = Path.Combine(string.IsNullOrEmpty(own) ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ResonanceToolkitStudio") : own, "Libraries");
+    cand = cand.Append(Path.Combine(libraries, OodleHelper.OODLE_NAME_CURRENT)).Append(Path.Combine(libraries, OodleHelper.OODLE_NAME_OLD)).ToArray();
+}
 string found = cand.FirstOrDefault(c => !string.IsNullOrEmpty(c) && File.Exists(c));
 if (found != null) OodleHelper.Initialize(Path.GetFullPath(found));
 else if (downloadOodle) OodleHelper.Initialize(Path.Combine(exeDir, OodleHelper.OODLE_NAME_CURRENT));
@@ -659,7 +660,7 @@ if (thumbGroups != null)
     var unknown = groups.Where(g => !Thumbnails.Groups.Any(x => x.Key == g)).ToList();
     if (unknown.Count > 0) return Usage("unknown thumbnail group(s): " + string.Join(", ", unknown) + "; groups: " + string.Join(", ", Thumbnails.Groups.Select(x => x.Key)));
     int last = -1;
-    var tr = Thumbnails.Run(provider, outDir, new Thumbnails.Options(groups, !thumbAll, thumbIcons, thumbLimit, thumbOnly), Console.WriteLine,
+    var tr = Thumbnails.Run(provider, outDir, new Thumbnails.Options(groups, !thumbAll, thumbIcons, thumbLimit, thumbOnly, thumbExported), Console.WriteLine,
         (d, t, label) => { if (d / 25 != last) { last = d / 25; Console.WriteLine($"  {d} / {t}  {label}"); } });
     Console.WriteLine($"thumbnails: {tr.Groups.Sum(g => g.Rendered)} rendered, {tr.Groups.Sum(g => g.Unchanged)} unchanged, {tr.Groups.Sum(g => g.Failed)} failed, " +
                       $"{tr.Groups.Sum(g => g.Bytes) / 1024} KB in {tr.Seconds:F0} s -> {tr.Index}");
@@ -1009,7 +1010,7 @@ static int IndexOf(byte[] hay, byte[] needle)
 static int Usage(string msg)
 {
     Console.Error.WriteLine(msg);
-    Console.Error.WriteLine(@"usage: wuwa_extract (--config <cfg.json> | --keys-from-fmodel) [--oodle <dll> | --download-oodle] [--max-memory GB] [--verbose] <mode> ...
+    Console.Error.WriteLine(@"usage: wuwa_extract (--config <cfg.json> | --keys-from-studio) [--oodle <dll> | --download-oodle] [--max-memory GB] [--verbose] <mode> ...
 
 chain export     --out <dir> (--bp|--anim|--group|--montage) <package> [...] [--cues <id prefix>] [--cue-folder <folder>] [--group-folder <folder>]
                  [--weapon <folder>] [--weapon-meshes] [--with-body] [--no-auto-cues] [--no-bullets] [--no-follow-anims] [--max-depth N] [--max-packages N]

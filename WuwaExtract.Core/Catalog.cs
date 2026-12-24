@@ -165,18 +165,24 @@ public static class Catalog
         public void Dispose() { if (packages.Count > 0) RecordExports(exportRoot, packages, gameVersion); }
     }
 
-    static string RecordExports(string exportRoot, IReadOnlyList<string> modelPackages, string gameVersion)
+    /// <summary>Takes models out of WW_Exports.json (their files were removed).</summary>
+    public static void ForgetExports(string exportRoot, IReadOnlyList<string> modelPackages)
+    {
+        if (File.Exists(Local(exportRoot, ExportsFile))) RecordExports(exportRoot, modelPackages, null, true);
+    }
+
+    static string RecordExports(string exportRoot, IReadOnlyList<string> modelPackages, string gameVersion, bool forget = false)
     {
         string path = Local(exportRoot, ExportsFile);
         using var turn = new System.Threading.Mutex(false, @"Local\WuwaExtract.WW_Exports." + Convert.ToHexString(
             System.Security.Cryptography.SHA1.HashData(Encoding.UTF8.GetBytes(Path.GetFullPath(path).ToLowerInvariant()))));
         bool held = false;
         try { held = turn.WaitOne(TimeSpan.FromSeconds(30)); } catch (System.Threading.AbandonedMutexException) { held = true; }
-        try { return Record(path, modelPackages, gameVersion); }
+        try { return Record(path, modelPackages, gameVersion, forget); }
         finally { if (held) turn.ReleaseMutex(); }
     }
 
-    static string Record(string path, IReadOnlyList<string> modelPackages, string gameVersion)
+    static string Record(string path, IReadOnlyList<string> modelPackages, string gameVersion, bool forget)
     {
         JObject doc = null;
         try { if (File.Exists(path)) doc = JObject.Parse(File.ReadAllText(path, Encoding.UTF8)); }
@@ -188,7 +194,9 @@ public static class Catalog
         doc ??= new JObject { ["format"] = "wuwa.exports", ["version"] = 1, ["exports"] = new JObject() };
         if (doc["exports"] is not JObject exports) doc["exports"] = exports = new JObject();
         string now = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss", System.Globalization.CultureInfo.InvariantCulture);
-        foreach (var package in modelPackages) exports[package] = new JObject { ["game_version"] = gameVersion, ["exported"] = now };
+        if (forget)
+            foreach (var row in exports.Properties().Where(r => modelPackages.Contains(r.Name, StringComparer.OrdinalIgnoreCase)).ToList()) row.Remove();
+        else foreach (var package in modelPackages) exports[package] = new JObject { ["game_version"] = gameVersion, ["exported"] = now };
         Directory.CreateDirectory(Path.GetDirectoryName(path));
         AtomicFile.WriteAllText(path, doc.ToString(Formatting.Indented) + "\n", new UTF8Encoding(false));
         return path;

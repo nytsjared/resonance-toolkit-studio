@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ResonanceToolkitStudio</AssemblyName>
+    <RootNamespace>ResonanceStudio</RootNamespace>
+    <Product>Resonance Toolkit: Studio</Product>
+    <AssemblyTitle>Resonance Toolkit: Studio</AssemblyTitle>
+    <ApplicationIcon>Resources\Studio.ico</ApplicationIcon>
+    <Version>5.0.0</Version>
+    <InformationalVersion>5.0.0</InformationalVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PlatformTarget>x64</PlatformTarget>
+    <SelfContained>false</SelfContained>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NoWarn>NU1701</NoWarn>
+    <!-- the libraries are built from the folders beside this one; with LibDir set, finished DLLs are taken from that folder instead -->
+    <LibraryRoot Condition="'$(LibraryRoot)' == ''">..</LibraryRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FModel.AdonisUI" Version="1.18.0" />
+    <PackageReference Include="FModel.AdonisUI.ClassicTheme" Version="1.18.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Ookii.Dialogs.Wpf" Version="5.0.1" />
+    <PackageReference Include="OpenTK.Graphics" Version="4.9.4" />
+    <PackageReference Include="OpenTK.Mathematics" Version="4.9.4" />
+    <PackageReference Include="Serilog" Version="4.3.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageReference Include="SkiaSharp" Version="[2.88.9]" />
+    <PackageReference Include="VirtualizingWrapPanel" Version="2.5.1" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(LibDir)' == ''">
+    <ProjectReference Include="$(LibraryRoot)\CUE4Parse\CUE4Parse\CUE4Parse.csproj" />
+    <ProjectReference Include="$(LibraryRoot)\CUE4Parse\CUE4Parse-Conversion\CUE4Parse-Conversion.csproj" />
+    <ProjectReference Include="$(LibraryRoot)\WuwaExtract.Core\WuwaExtract.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(LibDir)' != ''">
+    <Reference Include="CUE4Parse"><HintPath>$(LibDir)\CUE4Parse.dll</HintPath></Reference>
+    <Reference Include="CUE4Parse-Conversion"><HintPath>$(LibDir)\CUE4Parse-Conversion.dll</HintPath></Reference>
+    <Reference Include="WuwaExtract.Core"><HintPath>$(LibDir)\WuwaExtract.Core.dll</HintPath></Reference>
+    <Reference Include="Oodle.NET"><HintPath>$(LibDir)\Oodle.NET.dll</HintPath></Reference>
+    <Reference Include="FixedMathSharp"><HintPath>$(LibDir)\FixedMathSharp.dll</HintPath></Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Resources\Studio.ico" />
+    <!-- the add-on's list of shared files, for a user who has not installed the add-on yet -->
+    <Content Include="Resources\shader_assets.json" Link="Data\shader_assets.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the garbage collector compacts the large-object heap when it fragments, so one-time builds hand their memory back -->
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+    <!-- exports read and write many files at once; with one collector heap their threads wait for each other -->
+    <RuntimeHostConfigurationOption Include="System.GC.Server" Value="true" />
+    <RuntimeHostConfigurationOption Include="System.GC.HeapCount" Value="4" />
+    <RuntimeHostConfigurationOption Include="System.GC.NoAffinitize" Value="true" />
+  </ItemGroup>
+
+  <!-- the exporter of the map page (wuwa_extract.exe), in the same folder: both programs share the libraries -->
+  <Target Name="Exporter" AfterTargets="Build" Condition="'$(LibDir)' == ''">
+    <!-- restored on its own first: this program's restore does not reach it -->
+    <MSBuild Projects="$(LibraryRoot)\WuwaExtract.Cli\WuwaExtract.Cli.csproj" Targets="Restore" Properties="Configuration=$(Configuration);RestorePass=1" />
+    <MSBuild Projects="$(LibraryRoot)\WuwaExtract.Cli\WuwaExtract.Cli.csproj" Targets="Build" Properties="Configuration=$(Configuration);OutDir=$([System.IO.Path]::GetFullPath('$(OutDir)'))" />
+  </Target>
+  <!-- animations export only with this library, and its build is skipped quietly when CMake is missing: stop instead of going on without it -->
+  <Target Name="RequireNatives" AfterTargets="Build" Condition="'$(LibDir)' == ''">
+    <Error Condition="!Exists('$(OutDir)CUE4Parse-Natives.dll')" Text="CUE4Parse-Natives.dll is missing, so animations would not export. Install CMake and the Visual Studio C++ tools and build again, or put the library into CUE4Parse/CUE4Parse-Natives/bin/$(Configuration)." />
+  </Target>
+</Project>

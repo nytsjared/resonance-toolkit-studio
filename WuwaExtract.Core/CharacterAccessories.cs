@@ -208,6 +208,7 @@ public static class CharacterAccessories
                 foreach (var b in abps) exAnim.Run(b, "<accessory>");
                 foreach (var a in anims) exAnim.Run(a, abps.FirstOrDefault() ?? "<accessory>");
             }
+            ExportRecord.AddShared(exportRoot, "accessories", exMesh.Exported.Concat(exAnim.Exported));
             foreach (var m in exMesh.Missing.Concat(exAnim.Missing)) log?.Invoke($"character accessories: missing {m.Reference} (from {m.From}): {m.Reason}");
             foreach (var e in exMesh.Errors.Concat(exAnim.Errors)) log?.Invoke($"character accessories: error {e.Package}: {e.Error}");
             log?.Invoke($"character accessories: {exMesh.Exported.Count + exAnim.Exported.Count} packages exported (meshes with materials and textures, ABPs, animations)");

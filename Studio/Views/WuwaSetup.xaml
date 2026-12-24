@@ -1,0 +1,125 @@
+<!-- Resonance Toolkit: Studio - the first steps, on the start page until they are done: the game, the exports folder, the shared files
+     the add-on needs, the first model, and what to do in Blender. -->
+<UserControl x:Class="ResonanceStudio.Views.WuwaSetup"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adonisUi="clr-namespace:AdonisUI;assembly=AdonisUI"
+             Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/WuwaStudioTheme.xaml" />
+                <ResourceDictionary Source="Resources/WuwaPickerStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="StepPlate" TargetType="Border">
+                <Setter Property="Background" Value="#EB161411" />
+                <Setter Property="BorderBrush" Value="#332E28" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Margin" Value="0 0 14 8" />
+                <Setter Property="Padding" Value="22 15 22 15" />
+            </Style>
+            <Style x:Key="StepNumber" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="{DynamicResource StudioNumbers}" />
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="Width" Value="38" />
+                <Setter Property="Foreground" Value="{DynamicResource StudioDim}" />
+                <Setter Property="VerticalAlignment" Value="Top" />
+            </Style>
+            <Style x:Key="StepTitle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="17" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+            </Style>
+            <Style x:Key="StepText" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="13" />
+                <Setter Property="Foreground" Value="#C9C3B8" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Margin" Value="0 3 0 0" />
+            </Style>
+            <Style x:Key="StepButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Padding" Value="16 0" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="MinWidth" Value="170" />
+                <Setter Property="Margin" Value="24 0 0 0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="StepMainButton" TargetType="Button" BasedOn="{StaticResource WuwaPrimaryButton}">
+                <Setter Property="Padding" Value="16 0" />
+                <Setter Property="Height" Value="32" />
+                <Setter Property="MinWidth" Value="170" />
+                <Setter Property="Margin" Value="24 0 0 0" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <StackPanel>
+        <DockPanel Margin="0 0 14 12">
+            <Button DockPanel.Dock="Right" x:Name="CloseButton" Style="{StaticResource PickerLinkButton}" Content="Skip" Click="OnClose" VerticalAlignment="Bottom"
+                    ToolTip="Show the start page. The first steps stay one click away at the bottom of it." />
+            <Button DockPanel.Dock="Right" x:Name="FinishButton" Style="{StaticResource StepMainButton}" Content="Finish" Click="OnClose" VerticalAlignment="Bottom" Visibility="Collapsed" />
+            <StackPanel>
+                <TextBlock x:Name="Head" Text="First steps" FontFamily="Segoe UI Light, Segoe UI" FontSize="26" />
+                <TextBlock x:Name="HeadNote" Style="{StaticResource StepText}" Text="Five short steps from the game to your first model in Blender. You only do this once." />
+            </StackPanel>
+        </DockPanel>
+
+        <Border x:Name="Plate1" Style="{StaticResource StepPlate}">
+            <DockPanel>
+                <TextBlock x:Name="Number1" Text="1" Style="{StaticResource StepNumber}" />
+                <Button x:Name="GameButton" DockPanel.Dock="Right" Style="{StaticResource StepButton}" Content="Another folder…" Click="OnGameFolder" />
+                <StackPanel>
+                    <TextBlock Text="The game" Style="{StaticResource StepTitle}" />
+                    <TextBlock x:Name="GameText" Style="{StaticResource StepText}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border x:Name="Plate2" Style="{StaticResource StepPlate}">
+            <DockPanel>
+                <TextBlock x:Name="Number2" Text="2" Style="{StaticResource StepNumber}" />
+                <Button DockPanel.Dock="Right" x:Name="FolderButton" Style="{StaticResource StepButton}" Content="Another folder…" Click="OnExportFolder" />
+                <StackPanel>
+                    <TextBlock Text="Where the files go" Style="{StaticResource StepTitle}" />
+                    <TextBlock x:Name="FolderText" Style="{StaticResource StepText}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border x:Name="Plate3" Style="{StaticResource StepPlate}">
+            <DockPanel>
+                <TextBlock x:Name="Number3" Text="3" Style="{StaticResource StepNumber}" />
+                <Button DockPanel.Dock="Right" x:Name="SharedButton" Style="{StaticResource StepMainButton}" Content="Export them now" Click="OnShared" />
+                <StackPanel>
+                    <TextBlock Text="The files every model needs" Style="{StaticResource StepTitle}" />
+                    <TextBlock x:Name="SharedText" Style="{StaticResource StepText}" />
+                    <ProgressBar x:Name="SharedBar" Height="3" Minimum="0" Maximum="1" BorderThickness="0" Margin="0 10 0 2" Visibility="Collapsed"
+                                 Background="#2C2823" Foreground="{DynamicResource StudioSignal}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border x:Name="Plate4" Style="{StaticResource StepPlate}">
+            <DockPanel>
+                <TextBlock x:Name="Number4" Text="4" Style="{StaticResource StepNumber}" />
+                <Button DockPanel.Dock="Right" x:Name="ModelButton" Style="{StaticResource StepButton}" Content="Open Characters" Click="OnModel" />
+                <StackPanel>
+                    <TextBlock Text="Your first model" Style="{StaticResource StepTitle}" />
+                    <TextBlock x:Name="ModelText" Style="{StaticResource StepText}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Border x:Name="Plate5" Style="{StaticResource StepPlate}">
+            <DockPanel>
+                <TextBlock x:Name="Number5" Text="5" Style="{StaticResource StepNumber}" />
+                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+                    <Button x:Name="AddonButton" Style="{StaticResource StepButton}" Content="Get the add-on" Click="OnAddon" Margin="24 0 0 8" ToolTip="Opens the add-on's download page in the browser" />
+                    <Button x:Name="CopyButton" Style="{StaticResource StepButton}" Content="Copy the folder" Click="OnCopy" ToolTip="Copies the export folder's path, to paste it in Blender" />
+                </StackPanel>
+                <StackPanel>
+                    <TextBlock Text="In Blender" Style="{StaticResource StepTitle}" />
+                    <TextBlock x:Name="BlenderText" Style="{StaticResource StepText}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

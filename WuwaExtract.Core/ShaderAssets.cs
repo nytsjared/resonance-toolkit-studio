@@ -519,6 +519,7 @@ public static class ShaderAssets
         };
         Directory.CreateDirectory(Path.GetDirectoryName(mpath));
         File.WriteAllText(mpath, manifest.ToString(Formatting.Indented), new UTF8Encoding(false));
+        ExportRecord.AddShared(exportRoot, "shader_assets", Array.Empty<ExportedItem>(), packages.Concat(scenePackages));
         return new Result(packages.Count, runExported, runMissing.Distinct(StringComparer.OrdinalIgnoreCase).ToList(), atlases, problems, mpath,
                           runErrors, runWarnings, scenePackages.Count, optionalDone, Blocks.All.Where(on.Contains).ToList());
     }

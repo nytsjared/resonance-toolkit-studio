@@ -53,12 +53,10 @@ public static class MapBakedTextures
                                   .GroupBy(e => e.Package, StringComparer.OrdinalIgnoreCase).Select(g => g.First()).ToList();
         int fresh = textures.Count(e => !e.Files.All(f => f.EndsWith("(already present)")));
         var added = new List<JObject>();
-        if (cap > 0)
+        if (cap > 0 || listed.Count > 0)
             foreach (var e in textures.Where(e => !listed.Contains(e.Package)))
             {
-                string v = e.Package + $"_max{cap}.png";
-                bool has = File.Exists(Path.Combine(exportRoot, v.Replace('/', Path.DirectorySeparatorChar)));
-                added.Add(new JObject { ["package"] = e.Package, ["file"] = has ? v : null, ["max_texture"] = cap });
+                added.Add(MapManifest.TextureFiles(exportRoot, e.Package, cap));
             }
         if (added.Count > 0) AddToList(manifest, added);
 

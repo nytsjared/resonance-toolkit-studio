@@ -45,6 +45,7 @@ public class ChainOptions
     public int TableAges = Niagara.AgeEval.TableAges;   // <NS>.niagara_tables.json sample count (0 = none)
     public bool OverwriteTransforms = true;     // rewrite an existing <NS>.niagara_transforms.json (default: yes, the reader improves; false = keep it)
     public bool WeaponMeshes;
+    public bool WeaponPoses = true;             // a weapon model: also its anim blueprint and the loops that hold it drawn / put away (WeaponPose)
     public bool AllLods;                        // meshes: every LOD, in <mesh>_lods.uemodel (UEFormat keeps all LODs in one file); default: LOD0 only, in <mesh>.uemodel
     public ImportCache Packages;                // keeps opened packages for the objects inside them (RunInner); null = each object opens its package
     public int BinaryBatch;                     // > 0: mesh and texture files are written in batches of this many, several at once (Flush() before reading Exported); 0 = one by one
@@ -288,6 +289,9 @@ public class ChainExtractor
         if (!animFailed && Notifies.IsAnimation(type)) Animations.Add((pkg, type, from)); // read-only: notifies.json is built from the JSON later
         opt.Progress?.Invoke(new ExtractProgress(pkg, type, Exported.Count, queue.Count, Step, Steps));
 
+        if (type == "SkeletalMesh" && opt.WeaponPoses && depth < maxDepth && pkg.Contains("/Character/Weapon/", StringComparison.OrdinalIgnoreCase)) WeaponPose(pkg, depth);
+        if (poseClips.Contains(pkg)) return;   // the clip itself holds the pose: the sequences it plays are not needed
+
         // follow
         foreach (var o in exports.OfType<JObject>())
         {
@@ -309,6 +313,35 @@ public class ChainExtractor
                 if (string.Equals(target, pkg, StringComparison.OrdinalIgnoreCase)) continue;
                 if (depth + 1 > maxDepth) { Skipped.Add(new RefIssue(target, pkg, $"depth cap {maxDepth}")); continue; }
                 queue.Enqueue((target, depth + 1, w.Value, pkg));
+            }
+        }
+    }
+
+    readonly HashSet<string> poseClips = new(StringComparer.OrdinalIgnoreCase);
+    readonly HashSet<string> poseBlueprints = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>How the game holds a weapon: the anim blueprint the model table names for it and the ones that links, as JSON, and from
+    /// those the clips named ...Open_Loop (drawn) and ...Close_Loop (put away). The add-on poses an attached weapon with them; without
+    /// them it keeps the pose it was modelled in.</summary>
+    void WeaponPose(string mesh, int depth)
+    {
+        var todo = new Queue<(string abp, string from)>(global::WuwaExtract.Weapons.TableAnimBlueprints(prov, mesh).Select(b => (b, mesh)));
+        while (todo.Count > 0)
+        {
+            var (abp, from) = todo.Dequeue();
+            if (!poseBlueprints.Add(abp)) continue;
+            JArray exports;
+            try { exports = ExportsOf(abp, from); }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception e) { Errors.Add(new ErrorItem(abp, from, e.GetType().Name + ": " + e.Message)); continue; }
+            foreach (var raw in (exports ?? new JArray()).Descendants().OfType<JValue>().Where(v => v.Type == JTokenType.String).Select(v => (string)v).Distinct())
+            {
+                if (!raw.StartsWith("Client/Content/", StringComparison.OrdinalIgnoreCase) && !raw.StartsWith("/Game/", StringComparison.OrdinalIgnoreCase)) continue;
+                if (Rules.Normalize(raw, out _) is not { } p) continue;
+                string leaf = p.Substring(p.LastIndexOf('/') + 1);
+                if (leaf.StartsWith("ABP_", StringComparison.OrdinalIgnoreCase)) todo.Enqueue((p, abp));
+                else if ((leaf.EndsWith("Open_Loop", StringComparison.OrdinalIgnoreCase) || leaf.EndsWith("Close_Loop", StringComparison.OrdinalIgnoreCase)) && !seen.ContainsKey(p) && poseClips.Add(p))
+                    queue.Enqueue((p, depth + 1, Want.Anim, abp));
             }
         }
     }
@@ -483,6 +516,9 @@ public class ChainExtractor
     public readonly List<FollowMap> Follows = new();
     readonly HashSet<string> followRoots = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Packages read for what they name (anim blueprints of props), not walked: true when this run wrote their JSON.</summary>
+    public readonly Dictionary<string, bool> ReadOnly = new(StringComparer.OrdinalIgnoreCase);
+
     /// <summary>A package's export array: the JSON on disk when it is a package export, else loaded from the paks and
     /// written there. Null (and listed in Missing) when it is not in the paks.</summary>
     JArray ExportsOf(string pkg, string from)
@@ -491,11 +527,12 @@ public class ChainExtractor
         if (File.Exists(jpath))
         {
             var text = File.ReadAllText(jpath, Encoding.UTF8);
-            if (text.TrimStart().TrimStart((char)0xFEFF).StartsWith("[")) return JArray.Parse(text);
+            if (text.TrimStart().TrimStart((char)0xFEFF).StartsWith("[")) { ReadOnly.TryAdd(pkg, false); return JArray.Parse(text); }
         }
         if (!prov.TryGetGameFile(pkg, out var gf)) { Missing.Add(new RefIssue(pkg, from, "not found in paks")); return null; }
         var exports = JArray.Parse(JsonConvert.SerializeObject(prov.LoadPackage(gf).GetExports(), Formatting.Indented));
         AtomicFile.WriteAllText(jpath, exports.ToString(Formatting.Indented));
+        ReadOnly[pkg] = true;
         return exports;
     }
 

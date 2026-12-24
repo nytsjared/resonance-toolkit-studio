@@ -240,7 +240,7 @@ public static class Roles
         // ---- tables
         status?.Invoke("Reading the role, template, monster and weapon tables ...");
         var roles = RoleRows(prov, "");
-        var templates = new List<(int model, string bp, string tid, long id, string da)>();
+        var templates = new List<(int model, string bp, string tid, long id, string da, string mesh)>();
         foreach (var t in EntityTemplates.Read(prov))
         {
             long tplId = t.Id;
@@ -258,8 +258,8 @@ public static class Roles
                 // NPC looks: ModelType.NpcModel {Type "Da", Da: the PD_NpcSetupData package}
                 var daPath = (string)o.SelectToken("ModelComponent.ModelType.NpcModel.Da");
                 string da = daPath != null && daPath.StartsWith("/Game/", StringComparison.Ordinal) ? Rules.Normalize(daPath, out _) : null;
-                if (tid != null && (model != null || bp != null)) templates.Add((model ?? 0, bp, tid, tplId, da));
-                else if (da != null) templates.Add((model ?? 0, bp, tid, tplId, da));
+                var npcMesh = (string)o.SelectToken("ModelComponent.ModelType.NpcModel.Mesh");
+                if (tid != null && (model != null || bp != null) || da != null) templates.Add((model ?? 0, bp, tid, tplId, da, npcMesh));
             }
             catch (JsonException) { }   // not a template JSON
         }
@@ -499,13 +499,28 @@ public static class Roles
         }
 
         // ---- NPC looks: one entry per PD_NpcSetupData DataAsset. Name = the most common TidName of the templates using it, else
-        // of the placed entities using it, else none (the file name, Unnamed); blueprint = the templates' NPC blueprint; icon = that
+        // of the placed entities using it, else the same for those that name it by model id (the id's preload row holds the look),
+        // else none (the file name, Unnamed); blueprint = the templates' NPC blueprint; icon = that
         // blueprint's entry's icon; folder = the blueprint's, else the folder above the first mesh's Model folder
         status?.Invoke("Reading the NPC looks ...");
         var bpEntry = list.GroupBy(e => e.Blueprint, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
         var lookTemplates = templates.Where(t => t.da != null).GroupBy(t => t.da, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.ToList(), StringComparer.OrdinalIgnoreCase);
         var lookPlaced = placed.Where(p => p.Da != null && p.TidName != null).GroupBy(p => p.Da, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(g => g.Key, g => g.Select(p => Text(p.TidName)).Where(n => n != null).ToList(), StringComparer.OrdinalIgnoreCase);
+        var idNames = new Dictionary<string, (List<string> template, List<string> placed)>(StringComparer.OrdinalIgnoreCase);
+        {
+            var lookOfId = new Dictionary<int, string>();
+            foreach (var (id, b) in pre)
+                if (LookPath.Match(System.Text.Encoding.ASCII.GetString(b)) is { Success: true } lm && Rules.Normalize(lm.Value, out _) is { } lp) lookOfId[id] = lp;
+            void ByIdName(int model, string da, string tid, bool isPlaced)
+            {
+                if (da != null || tid == null || !lookOfId.TryGetValue(model, out var lp) || Text(tid) is not { } n || IsLabel(n) || IsSentence(n) || TestName.IsMatch(n) || IsPrompt(n)) return;
+                var l = idNames.TryGetValue(lp, out var have) ? have : idNames[lp] = (new List<string>(), new List<string>());
+                (isPlaced ? l.placed : l.template).Add(n);
+            }
+            foreach (var t in templates) ByIdName(t.model, t.da, t.tid, false);
+            foreach (var p in placed) ByIdName(p.Model, p.Da, p.TidName, true);
+        }
         static string MostCommon(IEnumerable<string> names) => names.Where(n => n != null && !PlacedEntities.IsPlaceholder(n)).GroupBy(n => n, StringComparer.Ordinal)
             .OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal).Select(g => g.Key).FirstOrDefault();
         int lookCount = 0;
@@ -516,6 +531,13 @@ public static class Roles
             lookTemplates.TryGetValue(setup, out var tpls);
             string name = tpls != null ? MostCommon(tpls.Select(t => t.tid != null ? Text(t.tid) : null)) : null;
             name ??= lookPlaced.TryGetValue(setup, out var pn) ? MostCommon(pn) : null;
+            string byId = null;
+            if (name == null && idNames.TryGetValue(setup, out var idn))
+            {
+                name = MostCommon(idn.template);
+                byId = name != null ? "template (model id)" : "placed entity (model id)";
+                name ??= MostCommon(idn.placed);
+            }
             string bp = tpls?.Select(t => t.bp).FirstOrDefault(b => b != null);
             long? id = tpls != null && tpls.Count > 0 ? tpls.Min(t => t.id) : null;
             var owner = bp != null && bpEntry.TryGetValue(bp, out var be) ? be : null;
@@ -525,7 +547,7 @@ public static class Roles
             var (kind, category) = KindOf(folder);
             string leaf = setup.Substring(setup.LastIndexOf('/') + 1);
             list.Add(new RoleEntry(EntryType.NpcLook, id == 0 ? null : id, name ?? leaf, null, kind, category, bp, folder, owner?.Icon, look.MeshPackages, setup, null, name == null,
-                                   Source: name == null ? null : tpls != null && MostCommon(tpls.Select(t => t.tid != null ? Text(t.tid) : null)) != null ? "template" : "placed entity"));
+                                   Source: name == null ? null : byId ?? (tpls != null && MostCommon(tpls.Select(t => t.tid != null ? Text(t.tid) : null)) != null ? "template" : "placed entity")));
             if (++lookCount % 500 == 0) status?.Invoke($"Reading the NPC looks ... {lookCount}");
         }
 
@@ -636,15 +658,18 @@ public static class Roles
             // the boss "Fleurdelys", which is not the sword's name).
             var wielders = list.Where(e => e.Type == EntryType.Blueprint && !e.Unnamed && (e.Kind.Equals("Role", StringComparison.OrdinalIgnoreCase) || e.Kind.Equals("Monster", StringComparison.OrdinalIgnoreCase)))
                 .Select(e => e.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            // (a model below Character/NPC or Character/Monster is no item: the model of a named NPC has that NPC's name)
+            static bool IsItem(RoleEntry e) => e.Type == EntryType.Weapon || e.Type == EntryType.Prop && (e.Folder.Contains("/NPCProp/", StringComparison.OrdinalIgnoreCase)
+                || !e.Folder.Contains("/Character/NPC/", StringComparison.OrdinalIgnoreCase) && !e.Folder.Contains("/Character/Monster/", StringComparison.OrdinalIgnoreCase));
             var todo = list.Where(e => e.Unnamed && e.Type is EntryType.Prop or EntryType.Weapon or EntryType.Blueprint && e.Meshes.Count > 0).ToList();
-            var found = ModelNamesFromTables(prov, language, todo.SelectMany(e => e.Meshes), pre, templates.Select(t => (t.model, t.tid, t.bp)), placed, names);
+            var found = ModelNamesFromTables(prov, language, todo.SelectMany(e => e.Meshes), pre, templates.Select(t => (t.model, t.tid, t.bp, t.mesh)), placed, names);
             for (int i = 0; i < list.Count; i++)
             {
                 var e = list[i];
                 if (!e.Unnamed || e.Type is not (EntryType.Prop or EntryType.Weapon or EntryType.Blueprint)) continue;
                 // the entry's own model first (the mesh named like its folder), then any of its meshes
                 var hit = e.Meshes.OrderBy(m => m.EndsWith("/" + e.FolderName, StringComparison.OrdinalIgnoreCase) ? 0 : 1)
-                    .Select(m => found.GetValueOrDefault(m)).FirstOrDefault(f => f != null && !(e.Type != EntryType.Blueprint && wielders.Contains(f.Name)));
+                    .Select(m => found.GetValueOrDefault(m)).FirstOrDefault(f => f != null && !(IsItem(e) && wielders.Contains(f.Name)));
                 if (hit != null) list[i] = e with { Name = hit.Name, Unnamed = false, Source = hit.Source };
                 else if (e.Type == EntryType.Blueprint && byMorph.TryGetValue(e.Folder, out var form))   // no name of its own: the character's
                     list[i] = e with { Name = form.name, Icon = e.Icon ?? form.icon, Unnamed = false, Source = "rolemorph" };
@@ -798,15 +823,32 @@ public static class Roles
     public static bool IsSentence(string name) =>
         name != null && (name.Split((char[])null, StringSplitOptions.RemoveEmptyEntries).Length > 6 || name.TrimEnd().EndsWith('.') || name.TrimEnd().EndsWith('!') || name.TrimEnd().EndsWith('?') || name.TrimEnd().EndsWith('。'));
 
+    /// <summary>A text of the game's own test entities ("Test", "Test Text", "test/").</summary>
+    static readonly Regex TestName = new(@"^test(?:$|[\s/])", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+
+    /// <summary>What an entity asks to do ("Proceed to next level", "Receive buff"): several words that end in a small one.</summary>
+    static bool IsPrompt(string name) => name.TrimEnd().Split(' ') is { Length: > 1 } w && w[^1].Length > 0 && char.IsLower(w[^1][0]);
+
+    /// <summary>The NPC look a model id's preload row names.</summary>
+    static readonly Regex LookPath = new(@"/Game/Aki/Character/NPC/[\x21-\x7e]+?/DA_[A-Za-z0-9_]+(?=\.)", RegexOptions.CultureInvariant);
+
     /// <summary>A name the game gives a model and the table it came from.</summary>
     public record FoundName(string Name, string Source);
 
     /// <summary>Tables whose rows name a model by its package path together with the model's own name key (a glider / wing
     /// skin, a drink garnish).</summary>
-    static readonly (string db, string sql, string source)[] PathNameTables =
+    static readonly (string db, string sql, string source, Regex key)[] PathNameTables =
     {
-        ("Client/Content/Aki/ConfigDB/db_Skin.db", "SELECT BinData FROM flyskinconfig", "flyskinconfig"),
-        ("Client/Content/Aki/ConfigDB/db_Drinks.db", "SELECT BinData FROM drinksornament", "drinksornament"),
+        ("Client/Content/Aki/ConfigDB/db_Skin.db", "SELECT BinData FROM flyskinconfig", "flyskinconfig", null),
+        ("Client/Content/Aki/ConfigDB/db_Drinks.db", "SELECT BinData FROM drinksornament", "drinksornament", null),
+        ("Client/Content/Aki/ConfigDB/db_DangoBrawl.db", "SELECT BinData FROM dangobrawlopponent", "dangobrawlopponent",
+         new Regex(@"DangoBrawl(?:NPC|Role)_[A-Za-z0-9]+(?![A-Za-z0-9_])", RegexOptions.CultureInvariant)),
+    };
+    /// <summary>Tables that name a model by its id (first column) and hold the name's key.</summary>
+    static readonly (string db, string sql, string source, Regex key)[] IdNameTables =
+    {
+        ("Client/Content/Aki/ConfigDB/db_Dango.db", "SELECT ModelId, BinData FROM dango", "dango",
+         new Regex(@"Dango_Name_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*(?![A-Za-z0-9_])", RegexOptions.CultureInvariant)),
     };
     static readonly Regex GamePath = new(@"/Game/Aki/[\x21-\x7e]+?\.[A-Za-z0-9_]+", RegexOptions.CultureInvariant);
     static readonly Regex NameKey = new(@"[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)*_Name(?:_\d+)?(?![A-Za-z0-9_])", RegexOptions.CultureInvariant);
@@ -818,7 +860,7 @@ public static class Roles
     /// (placeholders, developer labels left out). Missing meshes are absent. pre / templates / placed / names may be passed
     /// when the caller has them (Catalog), else they are read.</summary>
     public static Dictionary<string, FoundName> ModelNamesFromTables(IFileProvider prov, string language, IEnumerable<string> meshes,
-        Dictionary<int, byte[]> pre = null, IEnumerable<(int model, string tid, string bp)> templates = null, List<PlacedEntities.Placed> placed = null,
+        Dictionary<int, byte[]> pre = null, IEnumerable<(int model, string tid, string bp, string mesh)> templates = null, List<PlacedEntities.Placed> placed = null,
         Dictionary<string, string> names = null)
     {
         static string OwnerFolder(string pkg)
@@ -846,14 +888,14 @@ public static class Roles
             return null;
         }
         var rowHits = new List<(string mesh, List<string> keys, string source)>();
-        foreach (var (db, sql, source) in PathNameTables)
+        foreach (var (db, sql, source, key) in PathNameTables)
         {
             if (!prov.TryGetGameFile(db, out _)) continue;
             Rows(prov, db, sql, rd =>
             {
                 if (rd.IsDBNull(0)) return;
                 var s = System.Text.Encoding.UTF8.GetString((byte[])rd.GetValue(0));
-                var keys = NameKey.Matches(s).Select(m => m.Value).Distinct().ToList();
+                var keys = (key ?? NameKey).Matches(s).Select(m => m.Value).Distinct().ToList();
                 if (keys.Count == 0) return;
                 foreach (Match m in GamePath.Matches(s))
                 {
@@ -871,9 +913,20 @@ public static class Roles
                 if (Rules.Normalize(m.Value, out _) is { } p && want.Contains(p))
                     (idsOf.TryGetValue(p, out var l) ? l : idsOf[p] = new HashSet<int>()).Add(id);
         var ids = idsOf.Values.SelectMany(x => x).ToHashSet();
+        var idHits = new Dictionary<int, (string key, string source)>();
+        foreach (var (db, sql, source, key) in IdNameTables)
+        {
+            if (ids.Count == 0 || !prov.TryGetGameFile(db, out _)) continue;
+            Rows(prov, db, sql, rd =>
+            {
+                if (rd.IsDBNull(0) || rd.IsDBNull(1) || !ids.Contains(Convert.ToInt32(rd.GetValue(0)))) return;
+                var k = key.Match(System.Text.Encoding.UTF8.GetString((byte[])rd.GetValue(1)));
+                if (k.Success) idHits.TryAdd(Convert.ToInt32(rd.GetValue(0)), (k.Value, source));
+            });
+        }
         if (templates == null)
         {
-            var tl = new List<(int, string, string)>();
+            var tl = new List<(int, string, string, string)>();
             foreach (var t in EntityTemplates.Read(prov))
             {
                 var s = t.Text;
@@ -883,7 +936,7 @@ public static class Roles
                 {
                     var o = JObject.Parse(s.Substring(i, j - i + 1));
                     if ((string)o.SelectToken("BaseInfoComponent.TidName") is { } tid)
-                        tl.Add(((int?)o.SelectToken("ModelComponent.ModelType.ModelId") ?? 0, tid, Norm((string)o.SelectToken("ModelComponent.ModelType.BlueprintPath"))));
+                        tl.Add(((int?)o.SelectToken("ModelComponent.ModelType.ModelId") ?? 0, tid, Norm((string)o.SelectToken("ModelComponent.ModelType.BlueprintPath")), (string)o.SelectToken("ModelComponent.ModelType.NpcModel.Mesh")));
                 }
                 catch (JsonException) { }
             }
@@ -896,11 +949,13 @@ public static class Roles
         var tByFolder = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
         var pByFolder = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
         void AddTo(Dictionary<string, List<string>> d, string k, string tid) => (d.TryGetValue(k, out var l) ? l : d[k] = new List<string>()).Add(tid);
-        foreach (var (model, tid, bp) in templates)
+        foreach (var (model, tid, bp, shown) in templates)
         {
             if (tid == null) continue;
             if (ids.Contains(model)) (tidsOf.TryGetValue(model, out var l) ? l : tidsOf[model] = new List<string>()).Add(tid);
-            if (OwnerFolder(Norm(bp)) is { } f && wantFolders.Contains(f)) AddTo(tByFolder, f, tid);
+            // the mesh it shows, which can sit on another model's blueprint; else the blueprint
+            if (Norm(shown) is { } sm && want.Contains(sm) && OwnerFolder(sm) is { } sf) AddTo(tByFolder, sf, tid);
+            else if (OwnerFolder(Norm(bp)) is { } f && wantFolders.Contains(f)) AddTo(tByFolder, f, tid);
         }
         var ptidsOf = new Dictionary<int, List<string>>();
         foreach (var p in placed)
@@ -910,12 +965,15 @@ public static class Roles
             if (OwnerFolder(Norm(p.BlueprintPath)) is { } f && wantFolders.Contains(f)) AddTo(pByFolder, f, p.TidName);
             else if (Norm(p.MeshPath) is { } mp && want.Contains(mp) && OwnerFolder(mp) is { } mf) AddTo(pByFolder, mf, p.TidName);
         }
-        var keysNeeded = rowHits.SelectMany(h => h.keys).Concat(tidsOf.Values.SelectMany(x => x)).Concat(ptidsOf.Values.SelectMany(x => x))
+        var keysNeeded = rowHits.SelectMany(h => h.keys).Concat(idHits.Values.Select(h => h.key)).Concat(tidsOf.Values.SelectMany(x => x)).Concat(ptidsOf.Values.SelectMany(x => x))
             .Concat(tByFolder.Values.SelectMany(x => x)).Concat(pByFolder.Values.SelectMany(x => x)).Distinct().ToList();
         var text = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var k in keysNeeded) if (names != null && names.TryGetValue(k, out var v)) text[k] = v;
         foreach (var (k, v) in Names(prov, language, keysNeeded.Where(k => !text.ContainsKey(k)))) text[k] = v;
         string T(string k) => text.GetValueOrDefault(k) is { Length: > 0 } t && !IsLabel(t) && !IsSentence(t) && !PlacedEntities.IsPlaceholder(t) ? t : null;
+        foreach (var (mesh, mids) in idsOf)
+            foreach (var i in mids.OrderBy(i => i))
+                if (!result.ContainsKey(mesh) && idHits.TryGetValue(i, out var h) && T(h.key) is { } n) result[mesh] = new FoundName(n, h.source);
         foreach (var (mesh, keys, source) in rowHits)
             if (!result.ContainsKey(mesh) && keys.Select(T).FirstOrDefault(t => t != null) is { } n) result[mesh] = new FoundName(n, source);
         foreach (var (mesh, mids) in idsOf)

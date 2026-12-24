@@ -1,3 +1,4 @@
+// WuWa: changed in 2026 for this version. See CHANGES.md.
 using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
@@ -616,7 +617,7 @@ namespace CUE4Parse.FileProvider
 
             return file switch
             {
-                FPakEntry or VersionedGameFile => new Package(uasset, uexp?.CreateReader(), lazyUbulk, lazyUptnl, this, UseLazyPackageSerialization, archiveName),
+                FPakEntry or VersionedGameFile => new Package(uasset, null, lazyUbulk, lazyUptnl, this, UseLazyPackageSerialization, archiveName, uexp == null ? null : () => uexp.CreateReader()),
                 FIoStoreEntry ioStoreEntry when this is IVfsFileProvider vfsFileProvider => new IoPackage(uasset, ioStoreEntry.IoStoreReader.ContainerHeader, lazyUbulk, lazyUptnl, vfsFileProvider, FindOptionalSegment(ioStoreEntry), archiveName),
                 _ => throw new NotImplementedException($"type {file.GetType()} is not supported")
             };

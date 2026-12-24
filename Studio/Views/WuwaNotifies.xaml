@@ -1,0 +1,40 @@
+<!-- ==== WuWa: Rebuild Notifies (our own window). Opened from the WuWa menu. ==== -->
+<adonisControls:AdonisWindow x:Class="ResonanceStudio.Views.WuwaNotifies"
+                             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                             xmlns:adonisControls="clr-namespace:AdonisUI.Controls;assembly=AdonisUI"
+                             WindowStartupLocation="CenterOwner" ResizeMode="CanResize" ShowInTaskbar="True"
+                             IconVisibility="Collapsed" Width="560" Height="440" MinWidth="460" MinHeight="360"
+                             Title="WuWa Rebuild Notifies">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" TextWrapping="Wrap" Opacity="0.75" Margin="0 0 0 8"
+                   Text="Rebuilds WW_Notifies.json (the add-on's effect, controller and prop-clip timings) in every animation folder of the Exports folder, reading each clip from the game files. Needed once for an export made before this version, and after a game patch. New exports update their folders' files by themselves." />
+        <StackPanel Grid.Row="1">
+            <CheckBox x:Name="SequencesBox" IsChecked="True" Margin="0 2" Checked="OnOptionChanged" Unchecked="OnOptionChanged"
+                      Content="Also cinematic sequences (Sequence/SequenceAnim)"
+                      ToolTip="Cutscene clips (about 10,600: 46 s and 13 MB more); the add-on's combat and idle clips do not need them" />
+        </StackPanel>
+        <TextBlock Grid.Row="2" x:Name="TotalText" Margin="0 8 0 0" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <StackPanel Grid.Row="3" Margin="0 8 0 0">
+            <ProgressBar x:Name="Bar" Height="10" Minimum="0" Maximum="1" />
+            <TextBlock x:Name="ProgressText" Margin="0 3 0 0" Opacity="0.75" FontSize="12" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <TextBox Grid.Row="4" x:Name="ReportBox" Margin="0 8 0 0" IsReadOnly="True" TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="12" />
+        <DockPanel Grid.Row="5" Margin="0 8 0 0" LastChildFill="False">
+            <Button DockPanel.Dock="Right" x:Name="StartButton" Content="Start" Padding="16 3" FontWeight="SemiBold" Click="OnStart" />
+            <Button DockPanel.Dock="Left" x:Name="DeleteOldButton" Content="Delete old notifies.json" Padding="10 3" Visibility="Collapsed" Click="OnDeleteOld"
+                    ToolTip="The single file at the Exports root that older versions wrote; the add-on reads it only when a folder has no WW_Notifies.json" />
+            <Button DockPanel.Dock="Right" x:Name="CancelButton" Content="Cancel" Padding="12 3" Margin="0 0 8 0" IsEnabled="False" Click="OnCancel"
+                    ToolTip="Stops reading clips; the entries built so far are written" />
+        </DockPanel>
+    </Grid>
+</adonisControls:AdonisWindow>

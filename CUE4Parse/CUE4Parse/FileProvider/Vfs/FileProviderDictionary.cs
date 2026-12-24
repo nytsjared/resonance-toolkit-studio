@@ -1,3 +1,4 @@
+// WuWa: changed in 2026 for this version. See CHANGES.md.
 using System.Collections;
 using System.Collections.Concurrent;
 using System.Diagnostics.CodeAnalysis;
@@ -11,6 +12,22 @@ namespace CUE4Parse.FileProvider.Vfs
     public class FileProviderDictionary : IReadOnlyDictionary<string, GameFile>
     {
         private readonly ConcurrentBag<KeyValuePair<long, IReadOnlyDictionary<string, GameFile>>> _indicesBag = [];
+
+        // the archives by read order, highest first; made again after an archive was added
+        private readonly object _orderLock = new();
+        private KeyValuePair<long, IReadOnlyDictionary<string, GameFile>>[]? _ordered;
+
+        private KeyValuePair<long, IReadOnlyDictionary<string, GameFile>>[] Ordered()
+        {
+            var ordered = Volatile.Read(ref _ordered);
+            if (ordered is not null) return ordered;
+            lock (_orderLock)
+            {
+                ordered = _ordered;
+                if (ordered is null) Volatile.Write(ref _ordered, ordered = _indicesBag.OrderByDescending(kvp => kvp.Key).ToArray());
+                return ordered;
+            }
+        }
 
         private ConcurrentDictionary<FPackageId, GameFile>? _byId;
         private ConcurrentDictionary<FPackageId, GameFile>? _optionalById;
@@ -150,7 +167,11 @@ namespace CUE4Parse.FileProvider.Vfs
                     packageIndex[packageId] = file;
             }
 
-            _indicesBag.Add(new KeyValuePair<long, IReadOnlyDictionary<string, GameFile>>(readOrder, newFiles));
+            lock (_orderLock)
+            {
+                _indicesBag.Add(new KeyValuePair<long, IReadOnlyDictionary<string, GameFile>>(readOrder, newFiles));
+                Volatile.Write(ref _ordered, null);
+            }
             Interlocked.Add(ref _count, CountVisible(newFiles));
 
             if (optionalSegmentPackageFiles is { Count: > 0 })
@@ -173,7 +194,11 @@ namespace CUE4Parse.FileProvider.Vfs
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public void Clear()
         {
-            _indicesBag.Clear();
+            lock (_orderLock)
+            {
+                _indicesBag.Clear();
+                Volatile.Write(ref _ordered, null);
+            }
             Volatile.Read(ref _byId)?.Clear();
             Volatile.Read(ref _optionalById)?.Clear();
             Interlocked.Exchange(ref _count, 0);
@@ -182,13 +207,15 @@ namespace CUE4Parse.FileProvider.Vfs
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool ContainsKey(string key)
         {
-            return _indicesBag.Any(files => files.Value.ContainsKey(key));
+            foreach (var files in Ordered())
+                if (files.Value.ContainsKey(key)) return true;
+            return false;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public bool TryGetValue(string key, [MaybeNullWhen(false)] out GameFile value)
         {
-            foreach (var files in _indicesBag.OrderByDescending(kvp => kvp.Key))
+            foreach (var files in Ordered())
             {
                 if (files.Value.TryGetValue(key, out value))
                     return true;
@@ -202,7 +229,7 @@ namespace CUE4Parse.FileProvider.Vfs
         public bool TryGetValues(string key, out List<GameFile> values)
         {
             values = [];
-            foreach (var files in _indicesBag.OrderByDescending(kvp => kvp.Key))
+            foreach (var files in Ordered())
             {
                 if (files.Value.TryGetValue(key, out var value))
                 {
@@ -217,7 +244,7 @@ namespace CUE4Parse.FileProvider.Vfs
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         public IEnumerator<KeyValuePair<string, GameFile>> GetEnumerator()
         {
-            return (from index in _indicesBag.OrderByDescending(kvp => kvp.Key) from entry in index.Value where !entry.Value.IsHidden select entry).GetEnumerator();
+            return (from index in Ordered() from entry in index.Value where !entry.Value.IsHidden select entry).GetEnumerator();
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
@@ -236,7 +263,7 @@ namespace CUE4Parse.FileProvider.Vfs
 
             public IEnumerator<string> GetEnumerator()
             {
-                return (from index in _orig._indicesBag.OrderByDescending(kvp => kvp.Key) from entry in index.Value where !entry.Value.IsHidden select entry.Key).GetEnumerator();
+                return (from index in _orig.Ordered() from entry in index.Value where !entry.Value.IsHidden select entry.Key).GetEnumerator();
             }
 
             IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
@@ -253,7 +280,7 @@ namespace CUE4Parse.FileProvider.Vfs
 
             public IEnumerator<GameFile> GetEnumerator()
             {
-                return (from index in _orig._indicesBag.OrderByDescending(kvp => kvp.Key) from value in index.Value.Values where !value.IsHidden select value).GetEnumerator();
+                return (from index in _orig.Ordered() from value in index.Value.Values where !value.IsHidden select value).GetEnumerator();
             }
 
             IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();

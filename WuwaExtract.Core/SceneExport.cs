@@ -157,6 +157,7 @@ public static class SceneExport
         var listed = ex.Exported.GroupBy(x => x.Package, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First().Files, StringComparer.OrdinalIgnoreCase);
         var written = rows.Where(r => r.Info.Error == null && !failed.Contains(r.E.Package) && Written(listed.GetValueOrDefault(r.E.Package), exportRoot)).ToList();
         string index = WriteIndex(exportRoot, written, gameVersion ?? ShaderAssets.GameVersionOf(prov));
+        ExportRecord.AddShared(exportRoot, "world_assets", ex.Exported);
         foreach (var w in ex.Warnings) log?.Invoke($"warning: {w.Package}: {w.Error}");
         foreach (var er in ex.Errors) log?.Invoke($"error: {er.Package}: {er.Error}");
         foreach (var m in ex.Missing.Take(20)) log?.Invoke($"missing: {m.Reference} (from {m.From}): {m.Reason}");

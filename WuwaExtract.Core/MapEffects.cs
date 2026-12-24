@@ -6,7 +6,8 @@ using Newtonsoft.Json.Linq;
 namespace WuwaExtract;
 
 /// <summary>The scene effects of an exported map or interior, read from its manifest (effects[]), written as a sidecar
-/// &lt;manifest stem&gt;_Effects.json beside it. The manifest is not changed and no level is loaded: each effect's DataAsset goes
+/// &lt;manifest stem&gt;_Effects.json beside it. Every map and interior export writes it; it can also be added to an older export
+/// (--map-effects). The manifest is not changed and no level is loaded: each effect's DataAsset goes
 /// through the effect walk (DataAsset, NiagaraSystem, emitters, renderer meshes, materials, textures, niagara_transforms),
 /// then one row per effect actor lists where it is, what it draws and with which parameters.</summary>
 public static class MapEffects
@@ -33,10 +34,31 @@ public static class MapEffects
 
     public static Result Run(IFileProvider prov, string exportRoot, string manifestPath, Action<string> log, CancellationToken cancel = default)
     {
+        return Run(prov, exportRoot, manifestPath, ReadEffects(manifestPath), log, cancel);
+    }
+
+    /// <summary>The manifest's effects[] alone: the file of a large area is hundreds of megabytes.</summary>
+    static JArray ReadEffects(string manifestPath)
+    {
+        using var sr = new StreamReader(manifestPath, Encoding.UTF8);
+        using var jr = new JsonTextReader(sr);
+        jr.Read();
+        while (jr.Read() && jr.TokenType == JsonToken.PropertyName)
+        {
+            bool found = (string)jr.Value == "effects";
+            jr.Read();
+            if (found) return JToken.ReadFrom(jr) as JArray ?? new JArray();
+            jr.Skip();
+        }
+        return new JArray();
+    }
+
+    /// <summary>The same with the manifest's effects[] at hand (a map export that has just written it). packages: the packages that
+    /// export has open.</summary>
+    internal static Result Run(IFileProvider prov, string exportRoot, string manifestPath, JArray effects, Action<string> log, CancellationToken cancel, ImportCache packages = null)
+    {
         var res = new Result();
         exportRoot = Path.GetFullPath(exportRoot);
-        var manifest = JObject.Parse(File.ReadAllText(manifestPath, Encoding.UTF8));
-        var effects = manifest["effects"] as JArray ?? new JArray();
 
         // 1. what each row starts from: a DataAsset (effect actors) or a system (plain Niagara components)
         var roots = new List<(JObject row, string da, string ns)>();
@@ -52,11 +74,17 @@ public static class MapEffects
         }
 
         // 2. the walk, every distinct start once
+        using var own = packages == null ? new ImportCache() : null;
         var ex = new ChainExtractor(prov, new ChainOptions { OutDir = exportRoot, MaxPackages = int.MaxValue, WriteNiagaraTransforms = true, Cancel = cancel,
+                                                             BinaryBatch = 4 * ChainExtractor.BatchThreads, Packages = packages ?? own,
                                                              FollowBullets = false, FollowAnimBlueprints = false, FollowMontageSegments = false });
         var starts = roots.Select(r => r.da ?? r.ns).Where(x => x != null).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         int i = 0;
-        foreach (var s in starts) { log?.Invoke($"[{++i}/{starts.Count}] {s}"); ex.Run(s, "<map effects>"); }
+        foreach (var s in starts)
+        {
+            MapWorld.Progress?.Invoke("effects", i, starts.Count);
+            log?.Invoke($"[{++i}/{starts.Count}] {s}"); ex.Run(s, "<map effects>");
+        }
         ex.Flush();
         ex.WriteUserOverrides();
         foreach (var m in ex.Missing) res.Missing.Add($"{m.Reference} (from {m.From}): {m.Reason}");
@@ -141,6 +169,7 @@ public static class MapEffects
         };
         res.SidecarPath = SidecarPathFor(manifestPath);
         AtomicFile.WriteAllText(res.SidecarPath, doc.ToString(Formatting.Indented));
+        log?.Invoke($"map: scene effects: {res.Effects}, {res.WithMeshRenderer} with meshes, {res.Unresolved} not found, {res.Missing.Count} files missing, {res.Errors.Count} errors -> {res.SidecarPath}");
         return res;
     }
 

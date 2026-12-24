@@ -2,9 +2,11 @@
 
 # Resonance Toolkit: Studio
 
-**My modified version of [FModel](https://github.com/4sval/FModel), building on the Wuthering Waves fork by EMIL.** It exports Wuthering Waves characters, weapons, bikes, mechs, scene meshes and map areas from your own copy of the game, ready for the [Resonance Toolkit](https://github.com/nytsjared/resonance-toolkit) add-on for Blender.
+It exports Wuthering Waves characters, weapons, bikes, mechs, scene meshes and map areas from your own copy of the game, ready for the [Resonance Toolkit](https://github.com/nytsjared/resonance-toolkit) add-on for Blender.
 
-It is a fan project. It is not made by or affiliated with the FModel team or Kuro Games.
+From version 5 on, the Studio is a program of its own. It no longer contains FModel, doesn't need it, and doesn't touch an FModel you have installed.
+
+It is a fan project. It is not made by or affiliated with Kuro Games or the FModel team.
 
 ## What it does
 
@@ -13,48 +15,55 @@ It is a fan project. It is not made by or affiliated with the FModel team or Kur
 - **Map export (Beta):** a chosen area of the open world, or an interior.
 - **Essentials:** the shared textures, tables, names, icons and pictures the add-on needs, and checks after a game update.
 
-FModel's own window is still there as the explorer. How to use everything: [GUIDE.md](GUIDE.md). What this version changes: [CHANGES.md](CHANGES.md).
+How to use everything: [GUIDE.md](GUIDE.md). What is new: [CHANGES.md](CHANGES.md).
 
 ## Install
 
 You need Windows 10 or 11 (64-bit), the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) and an installed copy of Wuthering Waves.
 
-1. Download the zip from [Releases](https://github.com/nytsjared/resonance-toolkit-studio/releases) and unzip it into its own folder, not over a stock FModel.
-2. Start `FModel.exe`. It looks for the game in Steam, the Kuro launcher and Epic; otherwise choose the game folder.
-3. On the Characters page, **Export into** shows where the files go; the folder button beside it changes it. In the add-on, choose the same folder.
+1. Download the zip from [Releases](https://github.com/nytsjared/resonance-toolkit-studio/releases) and unzip it into its own new folder.
+2. Start `ResonanceToolkitStudio.exe`. It finds the game from Steam, the Kuro launcher or Epic by itself; otherwise choose the game folder.
+3. Follow **First steps** on the start page. They take you from the game to your first model in Blender.
 
-There is no automatic update. New versions appear on the Releases page (Help ▸ Resonance Toolkit: Studio releases). Its settings are its own: a stock FModel on the same PC keeps its settings, and nothing in them can stop the Studio from opening the game.
+**Coming from version 4.4.4?** Don't unzip it over the old folder. The new Studio takes over your game folder, exports folder, lists and favourites on its first start. See [Coming from version 4.4.4](GUIDE.md#coming-from-version-444).
+
+**Updates:** the Studio looks for a new version once a day and shows it at the top. It downloads and installs one only when you press the button.
 
 ## Problems and questions
 
-Please report them to me [here](https://github.com/nytsjared/resonance-toolkit-studio/issues), not to the FModel team: they can't help with this version.
+Please report them [here](https://github.com/nytsjared/resonance-toolkit-studio/issues). **Report a Studio bug** on the start page opens the same page.
 
 ## Build it yourself
 
 You need the .NET 10 SDK, and CMake with the Visual Studio C++ tools for the small library that reads compressed animations.
 
 ```
-dotnet build FModel -c Release -o FModel/bin
+dotnet build Studio -c Release -o build
 ```
 
-The build stops with a message when that library is missing. More for developers: [WUWA_INTEGRATION.md](WUWA_INTEGRATION.md).
+The build stops with a message when that library is missing.
+
+| Folder | What it is |
+|---|---|
+| `Studio` | the program: its window, pages, settings and updates |
+| `WuwaExtract.Core` | reads the game's tables, characters, maps and effects, and writes the exports |
+| `WuwaExtract.Cli` | `wuwa_extract.exe`, the same exports from the command line; the Map export page runs it |
+| `CUE4Parse` | opens the game archives (a changed copy, see [CHANGES.md](CHANGES.md)) |
 
 ## Use of AI
 
-Most of the programming that this version adds to FModel was done by Claude, an AI model by Anthropic, under my direction. I made the decisions and tested the app. This is about the additions listed in [CHANGES.md](CHANGES.md), not about FModel, CUE4Parse or Snooper themselves.
+Most of the programming was done by Claude, an AI model by Anthropic, under my direction. I made the decisions and tested the app. This is about the Studio itself, not about CUE4Parse and the other libraries.
 
 ## Credits
 
-- [FModel](https://github.com/4sval/FModel) by 4sval and its contributors, the app this is built on. If it is useful to you, consider [supporting them](https://fmodel.app/donate).
-- [CUE4Parse](https://github.com/FabianFG/CUE4Parse), which reads the game archives, and [Snooper](https://github.com/FModel/Snooper), the 3D viewer.
+- [CUE4Parse](https://github.com/FabianFG/CUE4Parse), which reads the game archives.
+- [FModel](https://github.com/4sval/FModel) by 4sval and its contributors. The Studio began as a part of it, and a few pieces of its code are still in use. If FModel is useful to you, consider [supporting them](https://fmodel.app/donate).
 - EMIL, for the earlier Wuthering Waves fork of FModel.
 - Further libraries and their licences: [NOTICE](NOTICE).
 
-Based on FModel commit `e952f6c3` (31 October 2026), CUE4Parse `85495b5e` and Snooper `9d44219c`. Modified in 2026; changed files are marked with "WuWa" comments.
-
 ## Licence
 
-[GPL-3](LICENSE), the same as FModel, for the original and the new code. The source of each release is in this repository.
+[GPL-3](LICENSE). The source of each release is in this repository.
 
 No game files are included. Pictures shown in the app are read from your own installation while it runs. The Oodle library is not included either.
 

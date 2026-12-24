@@ -442,7 +442,7 @@ public static class MapManifest
         // assets
         if (!noAssets)
         {
-            var ex = new ChainExtractor(prov, new ChainOptions { OutDir = exportRoot, MaxPackages = int.MaxValue, WriteNiagaraTransforms = false, Cancel = cancel, FollowBullets = false,
+            var ex = new ChainExtractor(prov, new ChainOptions { OutDir = exportRoot, MaxPackages = int.MaxValue, WriteNiagaraTransforms = false, Cancel = cancel, FollowBullets = false, WeaponPoses = false,
                                                                  AllLods = c.AllLods, MaxTexture = c.MaxTexture, Dds = c.MaxTexture > 0,
                                                                  BinaryBatch = 4 * ChainExtractor.BatchThreads, Packages = opened });
             int assetsTotal = c.Meshes.Count + c.Materials.Count, assetsDone = 0;
@@ -504,8 +504,7 @@ public static class MapManifest
                 if (m["error"] == null && m["file"] == null && (string)m["file_all_lods"] == null && !stem.TrimStart('/').StartsWith("Engine/Editor", StringComparison.OrdinalIgnoreCase))
                     r.Errors.Add($"mesh {stem}: no file written");
             }
-            if (c.MaxTexture > 0)
-            {   // the files this run used per texture: the _max<N> variant, or the full file when the texture is not larger than the cap
+            {   // the files this run used per texture: with a size limit the _max<N> variant, or the full file when the texture is not larger
                 c.Textures = new JArray();
                 foreach (var e in ex.Exported.Where(e => e.Type.StartsWith("Texture", StringComparison.Ordinal)).GroupBy(e => e.Package, StringComparer.OrdinalIgnoreCase).Select(g => g.First()))
                 {
@@ -611,6 +610,14 @@ public static class MapManifest
         try { MapMedia.Run(prov, exportRoot, path, doc, log, cancel); }   // video screens + what animates, beside it
         catch (Exception e) when (e is not OperationCanceledException) { r.Errors.Add("media: " + e.GetType().Name + ": " + e.Message); log?.Invoke("map: ERROR media: " + e.Message); }
         MapTiming.Add("media sidecars", tf);
+        if (!noAssets)
+        {   // the scene effects (light beams, waterfalls, dust): what each one draws, and its files
+            tf = MapTiming.Now();
+            doc = null; c.Spill?.Clear();   // written: a large area's lists are not needed any more
+            try { MapEffects.Run(prov, exportRoot, path, c.Effects, log, cancel, opened); }
+            catch (Exception e) when (e is not OperationCanceledException) { r.Errors.Add("effects: " + e.GetType().Name + ": " + e.Message); log?.Invoke("map: ERROR effects: " + e.Message); }
+            MapTiming.Add("effects sidecar", tf);
+        }
 
         r.Path = path; r.Bytes = new FileInfo(path).Length; r.Seconds = sw.Elapsed.TotalSeconds; r.Counts = counts;
         r.Levels = c.Levels.Count; r.Actors = c.Actors.Count; r.Components = c.Components.Count; r.Instances = c.Instances.Count;
@@ -805,14 +812,16 @@ public static class MapManifest
         return StripIndex(Rules.Normalize(inner, out _) ?? inner);
     }
 
-    /// <summary>The files a texture was written to: the capped PNG, else the full PNG, else the float .exr (float textures and
-    /// cubes, with their mips in the .exr.json); a texture array lists one file per layer in layer_files.</summary>
-    static JObject TextureFiles(string exportRoot, string package, int maxTexture)
+    /// <summary>The files a texture was written to: the capped PNG (maxTexture 0: no limit, so none), else the full PNG, else the
+    /// float .exr (float textures and cubes, with their mips in the .exr.json); a texture array lists one file per layer in
+    /// layer_files.</summary>
+    internal static JObject TextureFiles(string exportRoot, string package, int maxTexture)
     {
         bool Has(string rel) => File.Exists(Path.Combine(exportRoot, rel.Replace('/', Path.DirectorySeparatorChar)));
-        string Pick(string stem) => new[] { stem + $"_max{maxTexture}.png", stem + ".png", stem + ".exr" }.FirstOrDefault(Has);
+        string Pick(string stem) => new[] { maxTexture > 0 ? stem + $"_max{maxTexture}.png" : null, stem + ".png", stem + ".exr" }.FirstOrDefault(f => f != null && Has(f));
         string file = Pick(package);
-        var o = new JObject { ["package"] = package, ["file"] = file, ["max_texture"] = maxTexture };
+        var o = new JObject { ["package"] = package, ["file"] = file };
+        if (maxTexture > 0) o["max_texture"] = maxTexture;
         if (file == null && Pick(package + "_LAYER0") != null)
         {
             var layers = new JArray();

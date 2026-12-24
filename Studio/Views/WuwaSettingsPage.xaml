@@ -1,0 +1,156 @@
+<!-- Resonance Toolkit: Studio - the settings: game folder, exports folder, language, keys, preview pictures. Every change is saved at once. -->
+<UserControl x:Class="ResonanceStudio.Views.WuwaSettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:adonisUi="clr-namespace:AdonisUI;assembly=AdonisUI"
+             Foreground="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/WuwaPickerStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="SetHeader" TargetType="TextBlock" BasedOn="{StaticResource PickerSectionHeader}">
+                <Setter Property="Margin" Value="0 0 0 8" />
+            </Style>
+            <Style x:Key="SetLabel" TargetType="TextBlock">
+                <Setter Property="Width" Value="150" />
+                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="Opacity" Value="0.7" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <Style x:Key="SetValue" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12.5" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+                <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+            </Style>
+            <Style x:Key="SetNote" TargetType="TextBlock" BasedOn="{StaticResource PickerSecondary}">
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Margin" Value="150 4 0 0" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+            </Style>
+            <Style x:Key="SetRow" TargetType="DockPanel">
+                <Setter Property="Margin" Value="0 0 0 6" />
+                <Setter Property="MinHeight" Value="28" />
+            </Style>
+            <Style x:Key="SetBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                <Setter Property="Width" Value="260" />
+                <Setter Property="Height" Value="28" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Foreground" Value="{DynamicResource {x:Static adonisUi:Brushes.ForegroundBrush}}" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="48 24 48 32" MaxWidth="980" HorizontalAlignment="Left" MinWidth="720">
+            <TextBlock Text="Settings" FontSize="22" FontWeight="SemiBold" />
+
+            <Border Style="{StaticResource PickerRule}" Margin="0 16 0 12" />
+            <TextBlock Text="Folders" Style="{StaticResource SetHeader}" />
+            <DockPanel Style="{StaticResource SetRow}">
+                <TextBlock Text="Game folder" Style="{StaticResource SetLabel}" />
+                <Button DockPanel.Dock="Right" Style="{StaticResource PickerLinkButton}" Content="Change…" Click="OnGameFolder" Margin="8 0 0 0" ToolTip="The folder Wuthering Waves is installed in" />
+                <TextBlock x:Name="GameText" Style="{StaticResource SetValue}" />
+            </DockPanel>
+            <TextBlock x:Name="GameNote" Style="{StaticResource SetNote}" Margin="150 0 0 8" />
+            <ItemsControl x:Name="FoundList" Margin="150 0 0 8" Visibility="Collapsed">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Style="{StaticResource PickerLinkButton}" Content="{Binding Label}" Tag="{Binding Folder}" Click="OnFoundFolder" HorizontalAlignment="Left" Margin="-4 0 0 0" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <DockPanel Style="{StaticResource SetRow}">
+                <TextBlock Text="Exports folder" Style="{StaticResource SetLabel}" />
+                <Button DockPanel.Dock="Right" Style="{StaticResource PickerLinkButton}" Content="Change…" Click="OnExportFolder" Margin="8 0 0 0" ToolTip="Every mode exports into this folder; the add-on reads it" />
+                <TextBlock x:Name="ExportText" Style="{StaticResource SetValue}" />
+            </DockPanel>
+
+            <Border Style="{StaticResource PickerRule}" Margin="0 14 0 12" />
+            <TextBlock Text="Names" Style="{StaticResource SetHeader}" />
+            <DockPanel Style="{StaticResource SetRow}">
+                <TextBlock Text="Language" Style="{StaticResource SetLabel}" />
+                <ComboBox x:Name="LanguageBox" Style="{StaticResource SetBox}" SelectionChanged="OnLanguage" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource SetNote}" Text="The language of the names in the lists. Exported name lists for the add-on are always English." />
+            <StackPanel x:Name="RestartPanel" Orientation="Horizontal" Margin="150 8 0 0" Visibility="Collapsed">
+                <TextBlock Text="The lists change when the Studio starts again." FontSize="12.5" VerticalAlignment="Center" />
+                <Button Content="Restart now" Padding="14 4" Margin="12 0 0 0" Click="OnRestart" />
+            </StackPanel>
+
+            <Border Style="{StaticResource PickerRule}" Margin="0 20 0 12" />
+            <TextBlock Text="Preview pictures" Style="{StaticResource SetHeader}" />
+            <DockPanel Style="{StaticResource SetRow}">
+                <TextBlock Text="Quality" Style="{StaticResource SetLabel}" />
+                <ComboBox x:Name="QualityBox" Style="{StaticResource SetBox}" SelectionChanged="OnPreview">
+                    <ComboBoxItem Content="Low, the fastest" />
+                    <ComboBoxItem Content="Medium" />
+                    <ComboBoxItem Content="High" />
+                </ComboBox>
+            </DockPanel>
+            <DockPanel Style="{StaticResource SetRow}">
+                <TextBlock Text="Seen from" Style="{StaticResource SetLabel}" />
+                <ComboBox x:Name="AngleBox" Style="{StaticResource SetBox}" SelectionChanged="OnPreview">
+                    <ComboBoxItem Content="The front" />
+                    <ComboBoxItem Content="Half to the side" />
+                    <ComboBoxItem Content="The side" />
+                    <ComboBoxItem Content="The back" />
+                </ComboBox>
+            </DockPanel>
+            <CheckBox x:Name="FlatBox" Content="Colours only, without light and shade" Margin="150 4 0 0" FontSize="12.5" Checked="OnPreview" Unchecked="OnPreview" />
+            <TextBlock Style="{StaticResource SetNote}" Text="Used for pictures drawn from now on; those already on screen change when the Studio starts again." />
+
+            <Border Style="{StaticResource PickerRule}" Margin="0 20 0 12" />
+            <TextBlock Text="Keys" Style="{StaticResource SetHeader}" />
+            <TextBlock Style="{StaticResource SetNote}" Margin="0 0 0 10" Text="The game files are locked. The Studio gets their keys from a public address and keeps the last ones, so it also starts without a connection." />
+            <DockPanel Style="{StaticResource SetRow}">
+                <TextBlock Text="Ask for new keys" Style="{StaticResource SetLabel}" />
+                <ComboBox x:Name="CheckBoxKeys" Style="{StaticResource SetBox}" SelectionChanged="OnKeyCheck">
+                    <ComboBoxItem Content="Once a day" />
+                    <ComboBoxItem Content="At every start" />
+                    <ComboBoxItem Content="Only when I press the button" />
+                </ComboBox>
+            </DockPanel>
+            <DockPanel Style="{StaticResource SetRow}">
+                <TextBlock Text="Last ones" Style="{StaticResource SetLabel}" />
+                <Button x:Name="AskButton" DockPanel.Dock="Right" Style="{StaticResource PickerLinkButton}" Content="Ask now" Click="OnAskKeys" Margin="8 0 0 0" />
+                <TextBlock x:Name="KeysText" Style="{StaticResource SetValue}" />
+            </DockPanel>
+            <Expander Style="{StaticResource PickerInspectorSection}" Header="Another address" Margin="0 6 0 0">
+                <StackPanel>
+                    <DockPanel Style="{StaticResource SetRow}">
+                        <TextBlock Text="Address" Style="{StaticResource SetLabel}" Width="142" />
+                        <TextBox x:Name="AddressBox" Height="26" VerticalContentAlignment="Center" LostFocus="OnAddress" />
+                    </DockPanel>
+                    <DockPanel Style="{StaticResource SetRow}">
+                        <TextBlock Text="Where the keys are in it" Style="{StaticResource SetLabel}" Width="142" ToolTip="A JSONPath that gives the main key first and the list of dynamic keys second" />
+                        <TextBox x:Name="PathBox" Height="26" VerticalContentAlignment="Center" LostFocus="OnAddress" FontFamily="Consolas" />
+                    </DockPanel>
+                    <Button Style="{StaticResource PickerLinkButton}" Content="Use the usual address" HorizontalAlignment="Left" Margin="138 2 0 0" Click="OnUsualAddress" />
+                </StackPanel>
+            </Expander>
+
+            <Border Style="{StaticResource PickerRule}" Margin="0 20 0 12" />
+            <TextBlock Text="New versions" Style="{StaticResource SetHeader}" />
+            <DockPanel Style="{StaticResource SetRow}">
+                <TextBlock Text="Look for them" Style="{StaticResource SetLabel}" />
+                <ComboBox x:Name="UpdateBox" Style="{StaticResource SetBox}" SelectionChanged="OnUpdateCheck">
+                    <ComboBoxItem Content="Once a day" />
+                    <ComboBoxItem Content="Only when I press the button" />
+                </ComboBox>
+            </DockPanel>
+            <DockPanel Style="{StaticResource SetRow}">
+                <TextBlock Text="This version" Style="{StaticResource SetLabel}" />
+                <Button x:Name="LookButton" DockPanel.Dock="Right" Style="{StaticResource PickerLinkButton}" Content="Look now" Click="OnLookForUpdate" Margin="8 0 0 0" />
+                <TextBlock x:Name="UpdateText" Style="{StaticResource SetValue}" />
+            </DockPanel>
+            <TextBlock Style="{StaticResource SetNote}" Text="The Studio asks its page on GitHub. It downloads a new version only when you say so." />
+
+            <Border Style="{StaticResource PickerRule}" Margin="0 20 0 12" />
+            <DockPanel LastChildFill="False">
+                <TextBlock x:Name="AboutText" Style="{StaticResource PickerSecondary}" VerticalAlignment="Center" />
+                <Button DockPanel.Dock="Right" Style="{StaticResource PickerLinkButton}" Content="Open the settings folder" Click="OnDataFolder" />
+            </DockPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

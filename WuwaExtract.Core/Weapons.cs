@@ -119,25 +119,40 @@ public static class Weapons
         return rows;
     }
     static readonly object BodyLock = new();
-    static (IFileProvider prov, Dictionary<string, string> bodies) bodyTable;
+    static (IFileProvider prov, Dictionary<string, string> bodies, Dictionary<string, List<string>> weapons) modelTable;
     /// <summary>The body model the game's model table gives a character blueprint (the game sets it when the character appears; the
     /// blueprint of the female Electro Rover names none itself), or null.</summary>
-    public static string TableBody(IFileProvider prov, string blueprint)
+    public static string TableBody(IFileProvider prov, string blueprint) => ModelTable(prov).bodies.GetValueOrDefault(blueprint);
+
+    /// <summary>The anim blueprints the game's model table gives a weapon model (the anim_blueprint of WW_Weapons.json is one of them: a
+    /// model can have several rows).</summary>
+    public static IReadOnlyList<string> TableAnimBlueprints(IFileProvider prov, string mesh) => ModelTable(prov).weapons.GetValueOrDefault(mesh) ?? new List<string>();
+
+    static (Dictionary<string, string> bodies, Dictionary<string, List<string>> weapons) ModelTable(IFileProvider prov)
     {
         lock (BodyLock)
         {
-            if (!ReferenceEquals(bodyTable.prov, prov))
+            if (!ReferenceEquals(modelTable.prov, prov))
             {
                 var bodies = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                var weapons = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
                 try
                 {
                     foreach (var row in ModelConfig(prov).Values)
-                        if (Asset(row, "蓝图") is { } bp && Asset(row, "网格体") is { } mesh) bodies.TryAdd(bp, mesh);
+                    {
+                        if (Asset(row, "网格体") is not { } mesh) continue;
+                        if (Asset(row, "蓝图") is { } bp) bodies.TryAdd(bp, mesh);
+                        if (mesh.Contains("/Character/Weapon/", StringComparison.OrdinalIgnoreCase) && Asset(row, "动画蓝图") is { } abp)
+                        {
+                            if (!weapons.TryGetValue(mesh, out var own)) weapons[mesh] = own = new List<string>();
+                            if (!own.Contains(abp, StringComparer.OrdinalIgnoreCase)) own.Add(abp);
+                        }
+                    }
                 }
                 catch (Exception) { /* no table: only the blueprints' own bodies */ }
-                bodyTable = (prov, bodies);
+                modelTable = (prov, bodies, weapons);
             }
-            return bodyTable.bodies.GetValueOrDefault(blueprint);
+            return (modelTable.bodies, modelTable.weapons);
         }
     }
     static string Asset(Dictionary<string, JToken> row, string field)
