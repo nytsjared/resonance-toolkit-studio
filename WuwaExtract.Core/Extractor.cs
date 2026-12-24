@@ -46,6 +46,7 @@ public class ChainOptions
     public bool OverwriteTransforms = true;     // rewrite an existing <NS>.niagara_transforms.json (default: yes, the reader improves; false = keep it)
     public bool WeaponMeshes;
     public bool WeaponPoses = true;             // a weapon model: also its anim blueprint and the loops that hold it drawn / put away (WeaponPose)
+    public bool ChainPhysics = true;            // a model that is no playable character: also the blueprints with its hair and cloth physics (ChainPhysics.cs)
     public bool AllLods;                        // meshes: every LOD, in <mesh>_lods.uemodel (UEFormat keeps all LODs in one file); default: LOD0 only, in <mesh>.uemodel
     public ImportCache Packages;                // keeps opened packages for the objects inside them (RunInner); null = each object opens its package
     public int BinaryBatch;                     // > 0: mesh and texture files are written in batches of this many, several at once (Flush() before reading Exported); 0 = one by one
@@ -130,6 +131,11 @@ public class ChainExtractor
             try { Visit(pkg, depth, want, from); }
             catch (OperationCanceledException) { throw; }
             catch (Exception e) { Errors.Add(new ErrorItem(pkg, from, e.GetType().Name + ": " + e.Message)); seen[pkg] = ""; }
+        }
+        if (modelPhysics.Count > 0)
+        {
+            Try(rootPkg + " (physics list)", () => ChainPhysics.Record(opt.OutDir, modelPhysics));
+            modelPhysics.Clear();
         }
         return this;
     }
@@ -290,6 +296,7 @@ public class ChainExtractor
         opt.Progress?.Invoke(new ExtractProgress(pkg, type, Exported.Count, queue.Count, Step, Steps));
 
         if (type == "SkeletalMesh" && opt.WeaponPoses && depth < maxDepth && pkg.Contains("/Character/Weapon/", StringComparison.OrdinalIgnoreCase)) WeaponPose(pkg, depth);
+        if (type == "SkeletalMesh" && opt.ChainPhysics && depth < maxDepth && ChainPhysics.IsFor(pkg)) ModelPhysics(pkg, (string)primary["Properties"]?["Skeleton"]?["ObjectPath"], depth);
         if (poseClips.Contains(pkg)) return;   // the clip itself holds the pose: the sequences it plays are not needed
 
         // follow
@@ -591,16 +598,33 @@ public class ChainExtractor
             catch (OperationCanceledException) { throw; }
             catch (Exception e) { Errors.Add(new ErrorItem(abp, mesh, e.GetType().Name + ": " + e.Message)); continue; }
             if (exports == null) continue;
-            var curves = exports.OfType<JObject>().Select(o => o["Properties"]).OfType<JObject>().SelectMany(p => p.Properties())
-                .Where(p => p.Name.StartsWith("AnimGraphNode_KawaiiPhysics", StringComparison.Ordinal) && p.Value is JObject)
-                .SelectMany(p => ((JObject)p.Value).Descendants().OfType<JObject>())
-                .Where(r => ((string)(r["ObjectName"] as JValue) ?? "").StartsWith("CurveFloat'", StringComparison.Ordinal))
-                .Select(r => Rules.Normalize((string)r["ObjectPath"] ?? "", out _)).Where(c => c != null)
-                .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            var curves = ChainPhysics.Curves(exports);
             foreach (var c in curves) Run(c, abp);
             opt.Log?.Invoke($"chain physics {abp}: {curves.Count} curves");
         }
         return this;
+    }
+
+    readonly Dictionary<string, List<string>> modelPhysics = new(StringComparer.OrdinalIgnoreCase);
+    readonly HashSet<string> physicsBlueprints = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>The same for any other model (monster, NPC, weapon, prop), found by its skeleton; which blueprints it uses goes to
+    /// WW_Physics.json.</summary>
+    void ModelPhysics(string mesh, string skeleton, int depth)
+    {
+        var abps = ChainPhysics.Blueprints(prov, mesh, skeleton == null ? null : Rules.Normalize(skeleton, out _), opt.Cancel);
+        modelPhysics[mesh] = abps;
+        foreach (var abp in abps.Where(physicsBlueprints.Add))
+        {
+            JArray exports;
+            try { exports = ExportsOf(abp, mesh); }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception e) { Errors.Add(new ErrorItem(abp, mesh, e.GetType().Name + ": " + e.Message)); continue; }
+            if (exports == null) continue;
+            var curves = ChainPhysics.Curves(exports);
+            foreach (var c in curves) queue.Enqueue((c, depth + 1, Want.Effect, abp));
+            opt.Log?.Invoke($"chain physics {abp}: {curves.Count} curves");
+        }
     }
 
     /// <summary>Character/monster BP: export it, read the mesh components it attaches by default, then walk each mesh

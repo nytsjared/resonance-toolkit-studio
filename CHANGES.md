@@ -14,6 +14,7 @@ The Studio is a program of its own now. Until version 4.4.4 it was a window insi
 - **Delete exported:** removes a model from the exports folder, with the files only it needs. They go to the Recycle Bin.
 - **Updates:** the Studio finds new versions on its GitHub page and installs them when you say so.
 - **Settings and Log pages** of its own.
+- **Hair and cloth physics for more models:** monsters, NPCs, weapons, props and a few world assets now export with their physics settings too, when the game has any. Before, only playable characters did. Export a model again to add them.
 - **Thumbnails:** a new option draws only the models you have exported, which takes seconds instead of the better part of an hour. The numbers on the page now stay up to date after an export.
 
 **Faster**
@@ -36,7 +37,7 @@ The Studio is a program of its own now. Until version 4.4.4 it was a window insi
 - Pictures of animals, robots and other small or unusual models show the whole head. Before, some were a close-up of a cheek or a chest. This goes for the tiles and for the add-on's pictures.
 - About 370 more NPCs and monsters have their names from the game, the festival cubes among them. Many passers-by have no name in the game; they keep their file name.
 
-**Same as in 4.4.4-wuwa.5:** what is exported, apart from the map and weapon additions above, and the layout of the files. Exports of both versions can share one folder.
+**Same as in 4.4.4-wuwa.5:** what is exported, apart from the map, weapon and physics additions above, and the layout of the files. Exports of both versions can share one folder.
 
 ## What is in the source
 

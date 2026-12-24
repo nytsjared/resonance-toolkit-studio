@@ -77,7 +77,8 @@ public static class MapEffects
         using var own = packages == null ? new ImportCache() : null;
         var ex = new ChainExtractor(prov, new ChainOptions { OutDir = exportRoot, MaxPackages = int.MaxValue, WriteNiagaraTransforms = true, Cancel = cancel,
                                                              BinaryBatch = 4 * ChainExtractor.BatchThreads, Packages = packages ?? own,
-                                                             FollowBullets = false, FollowAnimBlueprints = false, FollowMontageSegments = false });
+                                                             FollowBullets = false, FollowAnimBlueprints = false, FollowMontageSegments = false,
+                                                             WeaponPoses = false, ChainPhysics = false });
         var starts = roots.Select(r => r.da ?? r.ns).Where(x => x != null).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         int i = 0;
         foreach (var s in starts)

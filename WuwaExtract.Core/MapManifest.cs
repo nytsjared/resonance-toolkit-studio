@@ -442,7 +442,7 @@ public static class MapManifest
         // assets
         if (!noAssets)
         {
-            var ex = new ChainExtractor(prov, new ChainOptions { OutDir = exportRoot, MaxPackages = int.MaxValue, WriteNiagaraTransforms = false, Cancel = cancel, FollowBullets = false, WeaponPoses = false,
+            var ex = new ChainExtractor(prov, new ChainOptions { OutDir = exportRoot, MaxPackages = int.MaxValue, WriteNiagaraTransforms = false, Cancel = cancel, FollowBullets = false, WeaponPoses = false, ChainPhysics = false,
                                                                  AllLods = c.AllLods, MaxTexture = c.MaxTexture, Dds = c.MaxTexture > 0,
                                                                  BinaryBatch = 4 * ChainExtractor.BatchThreads, Packages = opened });
             int assetsTotal = c.Meshes.Count + c.Materials.Count, assetsDone = 0;

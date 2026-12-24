@@ -119,7 +119,7 @@ public static class ExportRemoval
     // tables that list every model of the game, or what was exported: naming a package there does not mean needing its files
     static readonly HashSet<string> Lists = new(StringComparer.OrdinalIgnoreCase)
     {
-        "WW_Catalog.json", "WW_Blueprints.json", "WW_Exports.json", "WW_ModelNames.json", "WW_MonsterNames.json", "WW_Weapons.json",
+        "WW_Catalog.json", "WW_Blueprints.json", "WW_Exports.json", "WW_ModelNames.json", "WW_MonsterNames.json", "WW_Weapons.json", "WW_Physics.json",
         "WW_Thumbnails.json", "WW_PackageExport_report.json", "WW_PackageExport_slim_report.json",
     };
 
@@ -289,6 +289,7 @@ public static class ExportRemoval
         }
         Drop(Disk(root, Outputs.BlueprintIndex), "blueprints", plan.Packages);
         Catalog.ForgetExports(root, plan.Targets.Select(t => t.Key).ToList());
+        ChainPhysics.Forget(root, plan.Packages);
         var records = plan.Records.Select(r => r.Path).Where(File.Exists).ToList();
         if (records.Count > 0) remove(records);
         return new Result(true, 0);

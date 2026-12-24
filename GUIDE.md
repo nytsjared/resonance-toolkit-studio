@@ -90,7 +90,7 @@ Browse by group on the left: **Characters**, **Monsters**, **NPCs**, **Weapons &
 
 | Option | At first | What it adds |
 |---|---|---|
-| **Body model, materials and textures** | on | the character itself. For playable characters also the hair and cloth physics settings |
+| **Body model, materials and textures** | on | the character itself. Also the hair and cloth physics settings, when the game has any |
 | **Attachments, weapon and buff effects** | on | props, the weapon and the effects of buffs |
 | **All animations** | **off** | every game animation with its effects and expressions. Tick it if you want to animate. It takes several minutes |
 | **Dialogue animations** | off | the character's story scenes. Hundreds of clips |
