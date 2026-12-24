@@ -467,9 +467,9 @@ public partial class WuwaStudio
         HomeCharactersNote.Text = "Ctrl+1" + (Last("Characters") is { } c ? " · " + c : "");
         HomeWorldNote.Text = "Ctrl+2" + (Last("World assets") is { } w ? " · " + w : "");
         HomeMapNote.Text = "Ctrl+3" + (Last("Map export") is { } m ? " · " + m : "");
-        string checks = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FModel", "WuwaSelfTest");
+        string checks = Path.Combine(WuwaData.Local, "WuwaSelfTest");
         var newest = Directory.Exists(checks) ? Directory.EnumerateFiles(checks, "selftest_*.json").OrderByDescending(File.GetLastWriteTime).FirstOrDefault() : null;
-        HomeEssentialsNote.Text = "Ctrl+4" + (newest != null ? " · last update check " + File.GetLastWriteTime(newest).ToString("d MMM yyyy, HH:mm", System.Globalization.CultureInfo.InvariantCulture) : " · no update check yet");
+        HomeEssentialsNote.Text = "Ctrl+4" + (WuwaEssentialsState.Nothing(root) ? " · not exported yet, start here" : newest != null ? " · last update check " + File.GetLastWriteTime(newest).ToString("d MMM yyyy, HH:mm", System.Globalization.CultureInfo.InvariantCulture) : " · no update check yet");
         HomeRoot.Text = root;
         OpenOnStartBox.IsChecked = OpenOnStart;
     }

@@ -41,6 +41,7 @@ public partial class App
 #endif
         base.OnStartup(e);
 
+        WuwaData.Prepare(UserSettings.FilePath);   // WuWa fork: the Studio's own folders, before the settings are read
         try
         {
             UserSettings.Default = JsonConvert.DeserializeObject<UserSettings>(
@@ -107,7 +108,6 @@ public partial class App
             UserSettings.Default.ModelDirectory = Path.Combine(UserSettings.Default.OutputDirectory, "Exports");
         }
 
-        Directory.CreateDirectory(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FModel"));
         Directory.CreateDirectory(Path.Combine(UserSettings.Default.OutputDirectory, "Backups"));
         if (createMe) Directory.CreateDirectory(Path.Combine(UserSettings.Default.OutputDirectory, "Exports"));
         Directory.CreateDirectory(Path.Combine(UserSettings.Default.OutputDirectory, "Logs"));
@@ -153,6 +153,7 @@ public partial class App
 
         CacheManager.MigrateLegacyFiles();
         Log.Information("Version {Version} ({CommitId})", Constants.APP_VERSION, Constants.APP_COMMIT_ID);
+        if (WuwaData.Note != null) Log.Information("Studio: {Note}", WuwaData.Note);
         Log.Information("{OS}", GetOperatingSystemProductName());
         Log.Information("{RuntimeVer}", RuntimeInformation.FrameworkDescription);
         Log.Information("Culture {SysLang}", CultureInfo.CurrentCulture);

@@ -18,10 +18,9 @@ namespace FModel.ViewModels;
 public static class WuwaCatalogCache
 {
     /// <summary>Bump whenever Roles.Catalog's rules change (names, icons, entries), so caches written by older rules are rebuilt.</summary>
-    private const int CodeVersion = 12;   // 12: no character heads as accessory icons; 11: accessory names; 10: a character only mentioned in dialogue; 9: a character's other form and characters only the dialogue names; 8: 2ndhalf texts, a blueprint in several archives listed once, mechs; 7: weapon parts named after their own weapon, culture-independent order; 2: NPC looks and prop owners; 3: blueprint meshes, Shipin owners, body_low; 4: names from model ids / blueprints, labels dropped; 5: a playable character keeps its own name on its monster model; 6: NPC and monster models with no blueprint
+    private const int CodeVersion = 13;   // 13: a body only the game's model table names; 12: no character heads as accessory icons; 11: accessory names; 10: a character only mentioned in dialogue; 9: a character's other form and characters only the dialogue names; 8: 2ndhalf texts, a blueprint in several archives listed once, mechs; 7: weapon parts named after their own weapon, culture-independent order; 2: NPC looks and prop owners; 3: blueprint meshes, Shipin owners, body_low; 4: names from model ids / blueprints, labels dropped; 5: a playable character keeps its own name on its monster model; 6: NPC and monster models with no blueprint
 
-    private static string CacheDirectory => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FModel", "WuwaCatalog");
+    private static string CacheDirectory => Path.Combine(WuwaData.Local, "WuwaCatalog");
     /// <summary>One icon folder per game build (an update can redraw an icon under the same package name); the folders of
     /// older builds are removed the first time an icon of this build is written.</summary>
     private static string IconDirectory => _iconDirectory ??= Path.Combine(CacheDirectory, "icons", Key("icons"));

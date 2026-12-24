@@ -31,11 +31,23 @@ public static class Blueprint
             foreach (var pair in pairs.OfType<JObject>())
             {
                 string key = (string)pair["Key"];
-                string seq = pair["Value"]?["ObjectPath"] is JValue v ? Rules.Normalize((string)v, out _) : null;
+                string seq = (pair["Value"] as JObject)?["ObjectPath"] is JValue v ?   // a row can be empty (Key None, Value null)
+                    Rules.Normalize((string)v, out _) : null;
                 if (!string.IsNullOrEmpty(key) && seq != null) map[key] = seq;
             }
         }
         return map;
+    }
+
+    /// <summary>The one AnimSequence an anim blueprint plays by itself (an idle clip in its graph, such as a flame's `Stand1`), or
+    /// null when it names none or several: a set of clips is chosen by the game's logic, not by the blueprint.</summary>
+    public static string ReadOwnClip(JArray exports)
+    {
+        var clips = exports.Descendants().OfType<JObject>()
+            .Where(o => ((o["ObjectName"] as JValue)?.Value as string)?.StartsWith("AnimSequence'", StringComparison.Ordinal) == true)
+            .Select(o => (o["ObjectPath"] as JValue)?.Value as string).Where(p => !string.IsNullOrEmpty(p))
+            .Select(p => Rules.Normalize(p, out _)).Where(p => p != null).Distinct(StringComparer.OrdinalIgnoreCase).Take(2).ToList();
+        return clips.Count == 1 ? clips[0] : null;
     }
 
     static readonly string[] MeshClasses = { "SkeletalMeshComponent", "StaticMeshComponent" };

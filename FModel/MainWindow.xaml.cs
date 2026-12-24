@@ -273,14 +273,19 @@ public partial class MainWindow
         // WuWa fork: no check against FModel's update server, whatever the saved settings say: its update would replace this app
 
         bool newKeys = false;   // WuWa fork: whether this start received the keys; a day counts as done only when it did
+        Task<bool> earlyKeys = null;   // WuWa fork: the keys are asked for while the archives are opened, which needs none
         switch (UserSettings.Default.AesReload)
         {
+            case EAesReload.Always or EAesReload.OncePerDay when WuwaKeys.IsGame:
+                if (UserSettings.Default.AesReload == EAesReload.Always || UserSettings.Default.CurrentDir.LastAesReload != DateTime.Today)
+                    earlyKeys = WuwaKeys.FetchEarly();
+                break;
             case EAesReload.Always:
                 newKeys = await _applicationView.CUE4Parse.RefreshAes();
                 break;
             case EAesReload.OncePerDay when UserSettings.Default.CurrentDir.LastAesReload != DateTime.Today:
                 newKeys = await _applicationView.CUE4Parse.RefreshAes();
-                if (newKeys || !WuwaKeys.IsGame) UserSettings.Default.CurrentDir.LastAesReload = DateTime.Today;
+                UserSettings.Default.CurrentDir.LastAesReload = DateTime.Today;
                 break;
         }
 
@@ -290,13 +295,14 @@ public partial class MainWindow
         );
 
         await _applicationView.CUE4Parse.Initialize();
+        if (earlyKeys != null && await earlyKeys)
+        {
+            newKeys = true;
+            UserSettings.Default.CurrentDir.LastAesReload = DateTime.Today;
+        }
         await _applicationView.AesManager.InitAes();
         await _applicationView.UpdateProvider(true);
         if (WuwaKeys.IsGame && !newKeys) await WuwaKeys.OpenLocked(_applicationView, false);
-#if !DEBUG
-        await _applicationView.CUE4Parse.InitInformation();
-#endif
-
         await Task.WhenAll(
             _applicationView.CUE4Parse.VerifyConsoleVariables(),
             _applicationView.CUE4Parse.VerifyOnDemandArchives(),
@@ -316,6 +322,9 @@ public partial class MainWindow
 
         // WuWa fork: the Studio's modes open once the game's tables can be read; otherwise its start page says what is wrong
         await Application.Current.Dispatcher.InvokeAsync(() => WuwaStudio.OnGameLoaded());
+#if !DEBUG
+        await _applicationView.CUE4Parse.InitInformation();   // WuWa fork: FModel's news come last, nothing waits for them
+#endif
 
 #if DEBUG
         // await _threadWorkerView.Begin(cancellationToken =>

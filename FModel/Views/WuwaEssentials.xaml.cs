@@ -25,7 +25,7 @@ namespace FModel.Views;
 public partial class WuwaEssentials
 {
     private static string ExportRoot => UserSettings.Default.PropertiesDirectory;
-    private static string ReportsDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FModel", "WuwaSelfTest");
+    private static string ReportsDir => Path.Combine(WuwaData.Local, "WuwaSelfTest");
 
     private static readonly Dictionary<string, string> ShaderHelp = new()
     {
@@ -77,6 +77,7 @@ public partial class WuwaEssentials
         }
         ChangedBox.IsChecked = t.changed;
         IconsBox.IsChecked = t.icons;
+        IsVisibleChanged += (_, _) => { if (IsVisible && _stateRoot != null && _stateRoot != ExportRoot) { LoadThumbCounts(); _ = RefreshStatesAsync(true); } };   // another export folder was picked meanwhile
         Loaded += (_, _) =>
         {
             if (Sections.SelectedIndex < 0) Sections.SelectedIndex = 0;
@@ -90,6 +91,10 @@ public partial class WuwaEssentials
     private HashSet<string> _savedBlocks;
     private int _shaderTotal;
     private Dictionary<string, int> _shaderCounts = new();
+    private Dictionary<string, WuwaEssentialsState.Part> _states = new();   // what the export folder already holds, by part
+    private WuwaEssentialsState.Part _names;
+    private string _stateRoot;
+    private readonly Dictionary<string, string> _shaderLabels = new();
 
     /// <summary>Opens a section ("shader", "thumbs" or "update").</summary>
     public void ShowSection(string tag)
@@ -154,7 +159,8 @@ public partial class WuwaEssentials
             {
                 int parts = _shaderBoxes.Count(b => b.Value.IsChecked == true);
                 int tick = parts + (NamesBox.IsChecked == true ? 1 : 0);
-                ShaderSub.Text = _list == null ? "pick the add-on's list" : $"{tick} of {_shaderBoxes.Count + 1} ticked";
+                int needed = _shaderBoxes.Keys.Count(b => b != ShaderAssets.Blocks.Optional && _states.TryGetValue(b, out var st) && st.Needed) + (_names?.Needed == true ? 1 : 0);
+                ShaderSub.Text = _list == null ? "pick the add-on's list" : needed > 0 ? $"{needed} part{(needed == 1 ? "" : "s")} to export" : _states.Count > 0 ? "all parts are there" : $"{tick} of {_shaderBoxes.Count + 1} ticked";
                 SummaryText.Text = _list == null ? "Pick the add-on's list first" : parts == 0 && NamesBox.IsChecked != true ? "Nothing ticked" : $"{parts} part{(parts == 1 ? "" : "s")} ticked" + (NamesBox.IsChecked == true ? ", with the model names" : "");
                 int pk = _shaderBoxes.Where(b => b.Value.IsChecked == true).Sum(b => _shaderCounts.GetValueOrDefault(b.Key));
                 SummaryNote.Text = pk > 0 ? $"{pk:N0} packages; unchanged files are written again" : NamesBox.IsChecked == true ? "Only the name lists, from the game's tables" : "";
@@ -219,10 +225,13 @@ public partial class WuwaEssentials
         ListText.Text = list; ListText.ToolTip = list;
         ShaderChoices.Children.Add(new TextBlock { Text = "Counting the packages ...", Style = (Style)FindResource("PickerSecondary"), Margin = new Thickness(0, 6, 0, 0) });
         Dictionary<string, int> counts; List<(string folder, string note)> optional;
+        string root = ExportRoot, version = WuwaChainExport.GameVersionOfInstall();
         try
         {
             var provider = ApplicationService.ApplicationView.CUE4Parse.Provider;
-            (counts, optional) = await Task.Run(() => (ShaderAssets.BlockCounts(provider, list), ShaderAssets.OptionalFoldersOf(list)));
+            (counts, optional, _states, _names) = await Task.Run(() => (ShaderAssets.BlockCounts(provider, list), ShaderAssets.OptionalFoldersOf(list),
+                                                                          WuwaEssentialsState.Read(provider, list, root, version), WuwaEssentialsState.Names(root, version)));
+            _stateRoot = root;
         }
         catch (Exception x)
         {
@@ -240,9 +249,9 @@ public partial class WuwaEssentials
             var box = new CheckBox
             {
                 Style = (Style)FindResource("EssCheck"), Margin = new Thickness(0, 10, 0, 0), Tag = b,
-                IsChecked = b != ShaderAssets.Blocks.Optional && _savedBlocks.Contains(b),
-                Content = $"{ShaderAssets.Blocks.Labels[b]} · {counts.GetValueOrDefault(b):N0} {(b == ShaderAssets.Blocks.Icons ? "pictures" : "packages")}" + (b == ShaderAssets.Blocks.Lighting ? " plus the weathers" : ""),
+                IsChecked = b != ShaderAssets.Blocks.Optional && (_savedBlocks.Contains(b) || _states[b].Needed),   // what is not there is always proposed
             };
+            _shaderLabels[b] = $"{ShaderAssets.Blocks.Labels[b]} · {counts.GetValueOrDefault(b):N0} {(b == ShaderAssets.Blocks.Icons ? "pictures" : "packages")}" + (b == ShaderAssets.Blocks.Lighting ? " plus the weathers" : "");
             box.Checked += (_, _) => Summarize(); box.Unchecked += (_, _) => Summarize();
             _shaderBoxes[b] = box;
             ShaderChoices.Children.Add(box);
@@ -250,7 +259,39 @@ public partial class WuwaEssentials
         }
         _shaderTotal = counts.Values.Sum();
         _shaderCounts = counts;
-        NamesBox.Checked += (_, _) => Summarize(); NamesBox.Unchecked += (_, _) => Summarize();
+        if (!_namesHooked) { _namesHooked = true; NamesBox.Checked += (_, _) => Summarize(); NamesBox.Unchecked += (_, _) => Summarize(); }
+        if (_names.Needed) NamesBox.IsChecked = true;
+        ShowStates();
+        Summarize();
+    }
+
+    private bool _namesHooked;
+
+    /// <summary>Each part's label with what the export folder holds of it.</summary>
+    private void ShowStates()
+    {
+        foreach (var (b, box) in _shaderBoxes) box.Content = _shaderLabels[b] + (_states.TryGetValue(b, out var s) ? " · " + s.Text : "");
+        NamesBox.Content = "Model names · model, monster and weapon lists" + (_names != null ? " · " + _names.Text : "");
+    }
+
+    /// <summary>Looks into the export folder again: after a run, and when another folder was picked (then what is not there is ticked).</summary>
+    private async Task RefreshStatesAsync(bool tick)
+    {
+        string list = _list, root = ExportRoot, version = WuwaChainExport.GameVersionOfInstall();
+        if (list == null) return;
+        try
+        {
+            var provider = ApplicationService.ApplicationView.CUE4Parse.Provider;
+            (_states, _names) = await Task.Run(() => (WuwaEssentialsState.Read(provider, list, root, version), WuwaEssentialsState.Names(root, version)));
+            _stateRoot = root;
+        }
+        catch (Exception x) { WuwaChainExport.LogLine("essentials: the export folder could not be read: " + x.Message); return; }
+        if (tick)
+        {
+            foreach (var (b, box) in _shaderBoxes) if (b != ShaderAssets.Blocks.Optional && _states[b].Needed) box.IsChecked = true;
+            if (_names.Needed) NamesBox.IsChecked = true;
+        }
+        ShowStates();
         Summarize();
     }
 
@@ -313,6 +354,7 @@ public partial class WuwaEssentials
             }
             return (string.Join("; ", parts), root, (string)null);
         });
+        await RefreshStatesAsync(false);
     }
 
     // ---------------------------------------------------------------- thumbnails
@@ -575,8 +617,8 @@ public partial class WuwaEssentials
     private static string Duration(double s) => s < 90 ? $"{s:F0} s" : s < 5400 ? $"{s / 60:F0} min" : $"{s / 3600:F1} h";
     private static string Size(double kb) => kb < 1024 ? $"{kb:F0} KB" : $"{kb / 1024:F0} MB";
 
-    private static string OldShaderFile => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FModel", "WuwaShaderAssets.json");
-    private static string OldThumbFile => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FModel", "WuwaThumbnails.json");
+    private static string OldShaderFile => Path.Combine(WuwaData.Local, "WuwaShaderAssets.json");
+    private static string OldThumbFile => Path.Combine(WuwaData.Local, "WuwaThumbnails.json");
 
     private static (HashSet<string> blocks, bool names) ReadShaderSettings()
     {

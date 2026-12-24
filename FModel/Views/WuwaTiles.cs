@@ -101,7 +101,7 @@ public static class WuwaTiles
     }
 
     /// <summary>With the environment variable WUWA_FRAMESTATS set: while the list scrolls, writes the average and worst frame
-    /// time of each scroll burst to %LOCALAPPDATA%\FModel\wuwa_frames.txt. Otherwise nothing.</summary>
+    /// time of each scroll burst to %LOCALAPPDATA%\ResonanceToolkitStudio\wuwa_frames.txt. Otherwise nothing.</summary>
     public static void WatchFrames(ListBox list, string window)
     {
         if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WUWA_FRAMESTATS"))) return;
@@ -118,7 +118,7 @@ public static class WuwaTiles
             {
                 var sorted = frames.OrderBy(f => f).ToList();
                 string line = $"{DateTime.Now:HH:mm:ss} {window}: {frames.Count} frames, average {frames.Average():F1} ms, 95% {sorted[(int)(sorted.Count * 0.95)]:F1} ms, worst {sorted[^1]:F1} ms, over 33 ms {frames.Count(f => f > 33)}";
-                try { File.AppendAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FModel", "wuwa_frames.txt"), line + Environment.NewLine); } catch { }
+                try { File.AppendAllText(Path.Combine(FModel.ViewModels.WuwaData.Local, "wuwa_frames.txt"), line + Environment.NewLine); } catch { }
                 frames.Clear();
             }
             else if (!scrolling) frames.Clear();

@@ -48,6 +48,7 @@ public class ChainOptions
     public bool AllLods;                        // meshes: every LOD, in <mesh>_lods.uemodel (UEFormat keeps all LODs in one file); default: LOD0 only, in <mesh>.uemodel
     public ImportCache Packages;                // keeps opened packages for the objects inside them (RunInner); null = each object opens its package
     public int BinaryBatch;                     // > 0: mesh and texture files are written in batches of this many, several at once (Flush() before reading Exported); 0 = one by one
+    public int ReadAhead;                       // > 0: this many of the next packages are read (and their clips written to staging) at once while the walk goes on; the walk takes them in its own order, so the result is the same
     public bool Dds;                            // map exports: beside a capped DXT1 / DXT5 texture's _max<N>.png also <texture>.dds (the stored blocks and mips, DX9 header, full size)
     public int MaxTexture;                      // textures: 0 = as stored; N = downscaled so the larger side is at most N, written as <texture>_max<N>.png                   // RunCues: also derive and walk the weapon + scabbard meshes of the WeaponCase cues (RunWeaponMeshes)
 }
@@ -95,6 +96,19 @@ public class ChainExtractor
     string JsonPath(string pkg) => Path.Combine(outDir, pkg.Replace('/', Path.DirectorySeparatorChar) + ".json");
     string Sib(string pkg, string ext) => Path.Combine(outDir, pkg.Replace('/', Path.DirectorySeparatorChar) + "." + ext);
 
+    /// <summary>Runs one step of an export. When it fails, the failure is listed in Errors under `what` and the export goes on with the
+    /// next step, so one unusual file never costs the whole character.</summary>
+    public void Try(string what, Action step)
+    {
+        try { step(); }
+        catch (OperationCanceledException) { throw; }
+        catch (Exception e)
+        {
+            Errors.Add(new ErrorItem(what, "<step>", e.GetType().Name + ": " + e.Message));
+            opt.Log?.Invoke($"error: {what}: {e}");
+        }
+    }
+
     public ChainExtractor Run(string root, string rootFrom = "<root>")
     {
         var rootPkg = Rules.Normalize(root, out var why) ?? root.Trim('/');
@@ -111,6 +125,7 @@ public class ChainExtractor
             }
             opt.Cancel.ThrowIfCancellationRequested();
             if (count >= maxPackages) { Skipped.Add(new RefIssue(pkg, from, $"package cap {maxPackages} reached")); seen[pkg] = ""; continue; }
+            StartAhead(pkg);
             try { Visit(pkg, depth, want, from); }
             catch (OperationCanceledException) { throw; }
             catch (Exception e) { Errors.Add(new ErrorItem(pkg, from, e.GetType().Name + ": " + e.Message)); seen[pkg] = ""; }
@@ -118,9 +133,108 @@ public class ChainExtractor
         return this;
     }
 
+    /// <summary>A package read from the paks: its exports as JSON, and for a clip its .ueanim in staging. Why: why there is none.</summary>
+    sealed class Loaded
+    {
+        public string Why;
+        public IPackage Package;
+        public string Text;        // the JSON as serialised; null when it was changed after
+        public JArray Exports;
+        public string ClipDir;     // staging folder of the clip's file, and what the exporter returned
+        public IReadOnlyList<ExportResult> Clip;
+    }
+
+    Loaded Load(string pkg)
+    {
+        var r = new Loaded();
+        if (!prov.TryGetGameFile(pkg, out var gf)) { r.Why = "not found in paks"; return r; }
+        try { r.Package = prov.LoadPackage(gf); }
+        catch (Exception e) { r.Why = "found but failed to load: " + e.GetType().Name + ": " + e.Message; return r; }
+        var objs = r.Package.GetExports();
+        bool trimmed = LeaveOutMicroMaps(objs);
+        r.Text = Serialize(objs);
+        r.Exports = JArray.Parse(r.Text);
+        if (trimmed)
+        {
+            foreach (var o in r.Exports.OfType<JObject>().Where(o => (string)o["Type"] == "OpacityMicroMapData" && o["Properties"] is JObject))
+                o["Properties"]["ArrayData"] = MicroMapNote;
+            r.Text = null;
+        }
+        return r;
+    }
+
+    /// <summary>The exports as JSON, a clip's without its curve keys: they are up to 43 MB of text per clip, the .ueanim holds them, and
+    /// nothing reads them from the JSON.</summary>
+    static string Serialize(IEnumerable<CUE4Parse.UE4.Assets.Exports.UObject> objs)
+    {
+        var clips = objs.OfType<CUE4Parse.UE4.Assets.Exports.Animation.UAnimSequence>().Where(s => s.CompressedCurveData != null)
+            .Select(s => (clip: s, curves: s.CompressedCurveData)).ToList();
+        foreach (var (clip, _) in clips) clip.CompressedCurveData = null;
+        try { return JsonConvert.SerializeObject(objs, Formatting.Indented); }
+        finally { foreach (var (clip, curves) in clips) clip.CompressedCurveData = curves; }
+    }
+
+    readonly Dictionary<string, Task<Loaded>> ahead = new(StringComparer.OrdinalIgnoreCase);
+    readonly Queue<string> upcoming = new();                  // roots the caller runs later, in order
+    TaskFactory aheadTasks;
+
+    /// <summary>The roots the caller is going to run, in order: read ahead once the walk's own list runs short.</summary>
+    public void Upcoming(IEnumerable<string> roots)
+    {
+        if (opt.ReadAhead > 0) foreach (var r in roots) upcoming.Enqueue(Rules.Normalize(r, out _) ?? r.Trim('/'));
+    }
+
+    /// <summary>Starts reading the packages the walk needs next, `current` first (ChainOptions.ReadAhead at once).</summary>
+    void StartAhead(string current)
+    {
+        if (opt.ReadAhead <= 0) return;
+        if (ahead.Count == 0 && queue.Count == 0 && upcoming.Count == 0) return;     // one package: read by the walk itself
+        aheadTasks ??= new TaskFactory(new ConcurrentExclusiveSchedulerPair(TaskScheduler.Default, opt.ReadAhead).ConcurrentScheduler);
+        staging ??= AtomicFile.StagingRoot(outDir);
+        int most = opt.ReadAhead + 2;                          // read and not yet taken: each holds a package and its JSON
+        void Start(string pkg)
+        {
+            if (ahead.ContainsKey(pkg) || seen.ContainsKey(pkg) || File.Exists(JsonPath(pkg))) return;
+            ahead[pkg] = aheadTasks.StartNew(() => { opt.Cancel.ThrowIfCancellationRequested(); var r = Load(pkg); StageClip(pkg, r); return r; });
+        }
+        if (!seen.ContainsKey(current)) Start(current);
+        int looked = 0;
+        foreach (var (pkg, _, _, _) in queue)
+        {
+            if (ahead.Count >= most || ++looked > 4 * most) break;
+            Start(pkg);
+        }
+        while (ahead.Count < most && upcoming.Count > 0) Start(upcoming.Dequeue());
+    }
+
+    /// <summary>A clip's .ueanim written to a staging folder of its own; BinaryExport puts it in place.</summary>
+    void StageClip(string pkg, Loaded r)
+    {
+        if (r.Package == null || File.Exists(Sib(pkg, "ueanim"))) return;
+        string leaf = pkg.Substring(pkg.LastIndexOf('/') + 1);
+        if (Primary(r.Exports, leaf) is not { } primary || !Notifies.IsAnimation((string)primary["Type"] ?? "")) return;
+        string dir = r.ClipDir = NewStaging();
+        var clip = new ExportSession { MaxDegreeOfParallelism = 1 };
+        clip.Add(r.Package.GetExportOrNull(leaf, StringComparison.OrdinalIgnoreCase) ?? r.Package.GetExports().First());
+        try { r.Clip = clip.RunAsync(dir, Options(false), null, opt.Cancel).GetAwaiter().GetResult(); }
+        catch { DropStaging(dir); throw; }
+    }
+
+    static JObject Primary(JArray exports, string leaf) =>
+        exports.OfType<JObject>().FirstOrDefault(o => string.Equals((string)o["Name"], leaf, StringComparison.OrdinalIgnoreCase)) ?? exports.OfType<JObject>().FirstOrDefault();
+
+    /// <summary>Waits for what is still being read ahead and drops it (an export that ends early).</summary>
+    void DropAhead()
+    {
+        foreach (var t in ahead.Values)
+            try { if (t.GetAwaiter().GetResult() is { ClipDir: { } dir } && Directory.Exists(dir)) Directory.Delete(dir, true); } catch (Exception) { }
+        ahead.Clear(); upcoming.Clear();
+    }
+
     void Visit(string pkg, int depth, Want want, string from)
     {
         string jpath = JsonPath(pkg);
+        Loaded loaded = null;
         JArray exports = null; IPackage package = null;
         bool fresh = false;
         string freshText = null;   // the package JSON as serialised (written as is unless the walk changes it)
@@ -130,28 +244,17 @@ public class ChainExtractor
         if (File.Exists(jpath) && new FileInfo(jpath).Length <= RereadAboveBytes)
         {   // FModel's mesh exporter leaves a {Textures, Parameters} summary object under a material's path: not a package export.
             // Treat it as absent and write the real package JSON over it (otherwise the material chain stops there).
-            var text = File.ReadAllText(jpath, Encoding.UTF8);
-            if (text.TrimStart().TrimStart((char)0xFEFF).StartsWith("[")) exports = JArray.Parse(text);
+            if (IsPackageJson(jpath)) exports = NotifiesStore.PakLoader.ReadExport(jpath);
         }
         if (exports == null)
         {
-            if (!prov.TryGetGameFile(pkg, out var gf)) { Missing.Add(new RefIssue(pkg, from, "not found in paks")); seen[pkg] = ""; return; }
-            try { package = prov.LoadPackage(gf); }
-            catch (Exception e) { Missing.Add(new RefIssue(pkg, from, "found but failed to load: " + e.GetType().Name + ": " + e.Message)); seen[pkg] = ""; return; }
-            var objs = package.GetExports();
-            bool trimmed = LeaveOutMicroMaps(objs);
-            freshText = JsonConvert.SerializeObject(objs, Formatting.Indented);
-            exports = JArray.Parse(freshText);
-            if (trimmed)
-            {
-                foreach (var o in exports.OfType<JObject>().Where(o => (string)o["Type"] == "OpacityMicroMapData" && o["Properties"] is JObject))
-                    o["Properties"]["ArrayData"] = MicroMapNote;
-                freshText = null;
-            }
+            loaded = ahead.Remove(pkg, out var reading) ? reading.GetAwaiter().GetResult() : Load(pkg);
+            if (loaded.Why != null) { Missing.Add(new RefIssue(pkg, from, loaded.Why)); seen[pkg] = ""; return; }
+            (package, exports, freshText) = (loaded.Package, loaded.Exports, loaded.Text);
             fresh = true;
         }
         string leaf = pkg.Substring(pkg.LastIndexOf('/') + 1);
-        var primary = exports.OfType<JObject>().FirstOrDefault(o => string.Equals((string)o["Name"], leaf, StringComparison.OrdinalIgnoreCase)) ?? exports.OfType<JObject>().FirstOrDefault();   // ignoring case: T_X_FX_D holds Texture2D T_X_Fx_D
+        var primary = Primary(exports, leaf);   // ignoring case: T_X_FX_D holds Texture2D T_X_Fx_D
         string type = (string)primary?["Type"] ?? "";
         if (!Rules.TypeMatches(want, type))
         {
@@ -174,7 +277,7 @@ public class ChainExtractor
 
         int errBefore = Errors.Count; bool animFailed = false;
         long tb = MapTiming.Now();
-        BinaryExport(pkg, type, leaf, package, files);
+        BinaryExport(pkg, type, leaf, package, files, loaded);
         MapTiming.Add($"chain binary {tk}", tb);
         if (type == "NiagaraSystem" && opt.WriteNiagaraTransforms) TransformsExport(pkg, exports, jpath, files);
         if (type == "AnimSequence" && Errors.Count > errBefore && fresh)
@@ -208,6 +311,15 @@ public class ChainExtractor
                 queue.Enqueue((target, depth + 1, w.Value, pkg));
             }
         }
+    }
+
+    /// <summary>Whether a JSON on disk is a package's list of exports (it starts with a bracket).</summary>
+    static bool IsPackageJson(string path)
+    {
+        using var r = new StreamReader(path, Encoding.UTF8);
+        int c;
+        while ((c = r.Read()) >= 0) if (!char.IsWhiteSpace((char)c) && c != 0xFEFF) return c == '[';
+        return false;
     }
 
     const long RereadAboveBytes = 32L << 20;
@@ -278,7 +390,7 @@ public class ChainExtractor
             if (!bulletAnims.Add(anim) || !File.Exists(JsonPath(anim))) continue;
             var ids = Bullets.Ids(JArray.Parse(File.ReadAllText(JsonPath(anim), Encoding.UTF8)));
             if (ids.Count == 0) continue;
-            string character = Bullets.CharacterFolder(anim);
+            string character = Bullets.CharacterFolder(anim, Bullets.Tables(prov).ContainsKey);
             foreach (var (notify, id) in ids) Bullet(anim, notify, id, null, character, 0);
         }
         return this;
@@ -289,9 +401,9 @@ public class ChainExtractor
         if (character == null || !bulletsDone.Add(character + "|" + id)) return;
         string from = $"bullet {id} ({anim.Substring(anim.LastIndexOf('/') + 1)} {notify})";
         var rows = BulletRows(character, from);
-        if (!rows.TryGetValue(id, out var hit))
+        if (!rows.TryGetValue(id, out var hit) && !RowElsewhere(id, from, out hit))
         {
-            string note = rows.Count == 0 ? $"no {Bullets.Table}* table in {character}/Data" : $"no row in {character}/Data/{Bullets.Table}*";
+            string note = rows.Count == 0 ? $"no {Bullets.Table}* table for {character}" : $"no row in any {Bullets.Table}* of the game's characters";
             BulletList.Add(new BulletItem(anim, notify, id, parent, null, new(), note));
             Missing.Add(new RefIssue($"{character}/Data/{Bullets.Table}* row {id}", anim, note));
             return;
@@ -309,11 +421,7 @@ public class ChainExtractor
         if (bulletTables.TryGetValue(character, out var rows)) return rows;
         rows = new Dictionary<string, (JObject, string)>();
         bulletTables[character] = rows;
-        string prefix = character + "/Data/";
-        var tables = prov.Files.Keys.Where(k => k.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && k.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase)
-                                                && k.Substring(k.LastIndexOf('/') + 1).StartsWith(Bullets.Table, StringComparison.OrdinalIgnoreCase))
-                                    .Select(k => k.Substring(0, k.Length - ".uasset".Length)).OrderBy(k => k, StringComparer.OrdinalIgnoreCase).ToList();
-        foreach (var table in tables)
+        foreach (var table in Bullets.Tables(prov).TryGetValue(character, out var tables) ? tables : new List<string>())
         {
             var found = TableExports(table, from)?.OfType<JObject>().FirstOrDefault(o => (string)o["Type"] == "DataTable")?["Rows"] as JObject;
             if (found == null) continue;
@@ -321,6 +429,20 @@ public class ChainExtractor
                 if (p.Value is JObject row && !rows.ContainsKey(p.Name)) rows[p.Name] = (row, table);
         }
         return rows;
+    }
+
+    /// <summary>A row of another character's tables (Bullets.TableWith).</summary>
+    bool RowElsewhere(string id, string from, out (JObject Row, string Table) hit)
+    {
+        hit = default;
+        if (Bullets.TableWith(prov, id) is not { } table) return false;
+        if (!bulletTables.TryGetValue(table, out var rows))
+        {
+            bulletTables[table] = rows = new Dictionary<string, (JObject, string)>();
+            if (TableExports(table, from)?.OfType<JObject>().FirstOrDefault(o => (string)o["Type"] == "DataTable")?["Rows"] is JObject found)
+                foreach (var p in found.Properties()) if (p.Value is JObject row) rows[p.Name] = (row, table);
+        }
+        return rows.TryGetValue(id, out hit);
     }
 
     /// <summary>A table's package JSON: from disk, else loaded from the paks and written (listed in Exported, not walked).</summary>
@@ -379,7 +501,8 @@ public class ChainExtractor
 
     /// <summary>For each attachment with an anim blueprint: its `ExtraRibbonAnims` follow map (Follows), and every prop
     /// sequence of the map walked as an animation (its notifies land in notifies.json with role "follow"; from = the ABP).
-    /// The ABP's JSON is written to the export so the add-on can read the map too.</summary>
+    /// The ABP's JSON is written to the export so the add-on can read the map too. Without such a map, the one clip the
+    /// blueprint plays by itself.</summary>
     public ChainExtractor RunFollowMaps(IEnumerable<Attachment> attachments)
     {
         foreach (var a in attachments.Where(a => a.AnimClass != null))
@@ -389,8 +512,15 @@ public class ChainExtractor
             catch (OperationCanceledException) { throw; }
             catch (Exception e) { Errors.Add(new ErrorItem(a.AnimClass, a.Mesh, e.GetType().Name + ": " + e.Message)); continue; }
             if (exports == null) continue;
-            var map = Blueprint.ReadFollowMap(exports);
-            if (map.Count == 0) continue;
+            var map = new SortedDictionary<string, string>();
+            Try(a.AnimClass, () => map = Blueprint.ReadFollowMap(exports));
+            if (map.Count == 0)
+            {
+                string own = null;
+                Try(a.AnimClass, () => own = Blueprint.ReadOwnClip(exports));
+                if (own != null) Run(own, a.AnimClass);
+                continue;
+            }
             Follows.Add(new FollowMap(a.Component, a.AnimClass, map));
             foreach (var seq in map.Values.Distinct(StringComparer.OrdinalIgnoreCase))
             {
@@ -456,15 +586,19 @@ public class ChainExtractor
         if (CharacterMesh != null && opt.IncludeBody)
         {
             Run(CharacterMesh.Mesh);
-            // a playable character whose blueprint names a piece of its model (Denia's _Body): the complete model too, which is what
-            // the add-on lists and imports
-            if (CharacterMesh.Mesh.Contains("/Character/Role/", StringComparison.OrdinalIgnoreCase) &&
-                Roles.ModelParts(prov, CharacterMesh.Mesh).Full is { } whole && !whole.Equals(CharacterMesh.Mesh, StringComparison.OrdinalIgnoreCase)) Run(whole);
-            RunPhysics(CharacterMesh.Mesh);
+            // a playable character whose model ships whole and in pieces (_Body, _Up1 to _Up3, _Hair1 ...): the complete model, which is
+            // what the add-on lists and imports, and every piece, also those the blueprint does not name
+            if (CharacterMesh.Mesh.Contains("/Character/Role/", StringComparison.OrdinalIgnoreCase))
+            {
+                var (whole, pieces) = Roles.ModelParts(prov, CharacterMesh.Mesh);
+                foreach (var m in pieces.Select(x => x.Package).Prepend(whole))
+                    if (m != null && !m.Equals(CharacterMesh.Mesh, StringComparison.OrdinalIgnoreCase)) Run(m);
+            }
+            Try(CharacterMesh.Mesh + " (physics)", () => RunPhysics(CharacterMesh.Mesh));
         }
         foreach (var mesh in found.Select(a => a.Mesh).Distinct(StringComparer.OrdinalIgnoreCase))
             Run(mesh);
-        if (opt.FollowAnimBlueprints) RunFollowMaps(found);
+        if (opt.FollowAnimBlueprints) Try(bpPkg + " (prop animations)", () => RunFollowMaps(found));
         if (opt.AutoCues)
         {   // state effects (Daniya's black hole ...): the role ids come from the game's tables, no input needed
             var ids = Cues.RoleIdsForBlueprint(prov, bpPkg);
@@ -476,7 +610,7 @@ public class ChainExtractor
             }
             RoleIds.AddRange(ids.Where(id => !RoleIds.Contains(id)));
             opt.Log?.Invoke(ids.Count > 0 ? $"{idKind} for {bpPkg}: {string.Join(", ", ids)}" : $"no role id or AI id for {bpPkg}: no cues (pass --cues / --cue-folder by hand)");
-            if (ids.Count > 0) RunCues(ids.Select(i => i.ToString()), Array.Empty<string>());
+            if (ids.Count > 0) Try(bpPkg + " (buff effects)", () => RunCues(ids.Select(i => i.ToString()), Array.Empty<string>()));
             if (idKind == "AI ids")
             {   // monster / boss: its skill effects sit in Effect/EffectGroup/<model name> (not reachable from cues)
                 string leaf = bpPkg.Substring(bpPkg.LastIndexOf('/') + 1);
@@ -997,11 +1131,37 @@ public class ChainExtractor
     List<(bool ok, string err, List<string> paths, string objectPath)> Staged(ExportOptions options, Func<string, string, string> place = null, bool parallel = false, ExportSession on = null)
     {
         staging ??= AtomicFile.StagingRoot(outDir);
+        string dir = NewStaging();
+        IReadOnlyList<ExportResult> results = null;
+        try { results = (on ?? session).RunAsync(dir, options, null, opt.Cancel).GetAwaiter().GetResult(); }
+        finally { if (results == null) DropStaging(dir); }
+        return PlaceAll(results, dir, place, parallel);
+    }
+
+    static readonly object StagingLock = new();
+
+    /// <summary>A staging folder of its own for one export. It is there before anything is written, so the shared folder above it is
+    /// not empty and another thread that finishes cannot remove it.</summary>
+    string NewStaging()
+    {
         string dir = Path.Combine(staging, Guid.NewGuid().ToString("N"));
+        lock (StagingLock) Directory.CreateDirectory(dir);
+        return dir;
+    }
+
+    void DropStaging(string dir)
+    {
+        try { if (Directory.Exists(dir)) Directory.Delete(dir, true); } catch (IOException) { }
+        lock (StagingLock)
+            try { Directory.Delete(staging, false); } catch (IOException) { } catch (UnauthorizedAccessException) { }   // only when empty
+    }
+
+    /// <summary>Moves what an export run left in its staging folder into place.</summary>
+    List<(bool ok, string err, List<string> paths, string objectPath)> PlaceAll(IReadOnlyList<ExportResult> results, string dir, Func<string, string, string> place = null, bool parallel = false)
+    {
         var list = new List<(bool, string, List<string>, string)>();
         try
         {
-            var results = (on ?? session).RunAsync(dir, options, null, opt.Cancel).GetAwaiter().GetResult();
             (bool, string, List<string>, string) Place(ExportResult r)
             {
                 var paths = new List<string>();
@@ -1024,11 +1184,7 @@ public class ChainExtractor
                 list.AddRange(done);
             }
         }
-        finally
-        {
-            try { if (Directory.Exists(dir)) Directory.Delete(dir, true); } catch (IOException) { }
-            try { Directory.Delete(staging, false); } catch (IOException) { } catch (UnauthorizedAccessException) { }   // only when empty
-        }
+        finally { DropStaging(dir); }
         return list;
     }
 
@@ -1153,7 +1309,7 @@ public class ChainExtractor
         return list.All(File.Exists) ? list : null;
     }
 
-    void BinaryExport(string pkg, string type, string leaf, IPackage package, List<string> files)
+    void BinaryExport(string pkg, string type, string leaf, IPackage package, List<string> files, Loaded loaded = null)
     {
         string ext = type switch
         {
@@ -1175,6 +1331,8 @@ public class ChainExtractor
         // a .ueanim with no track was written without its bone codec (an FModel build that did not load virtual paths:
         // /ACLPlugin/ settings unresolved): written again instead of kept
         bool emptyAnim = ext == "ueanim" && IsEmptyUeAnim(target);
+        // a clip whose own name differs from its package's is written into a folder named like the package: put where the clip is looked for
+        string ClipFile(string staged, string final) => string.Equals(Path.GetDirectoryName(final), Path.ChangeExtension(target, null), StringComparison.OrdinalIgnoreCase) ? target : final;
         if (type == "Texture2DArray" && !mipsMissing && LayersDone(pkg, cap) is { } layers)
         {
             foreach (var l in layers) files.Add(Rel(l) + " (already present)");
@@ -1194,11 +1352,23 @@ public class ChainExtractor
                 && seq.RawAnimationData is not { Length: > 0 } && seq.CompressedRawDataSize > 0)
                 Errors.Add(new ErrorItem(pkg, null, $"animation not decoded: bone compression codec '{seq.BoneCodecDDCHandle}' not resolved " +
                     "(its settings asset did not load; in FModel the plugin virtual paths, /ACLPlugin/, must be loaded); the .ueanim has no tracks"));
+            if (ext == "ueanim" && WithoutMotion(obj) is { } empty)
+            {   // the game's file holds no motion at all: nothing to write, and nothing went wrong
+                Skipped.Add(new RefIssue(pkg, null, empty));
+                if (loaded?.ClipDir != null) DropStaging(loaded.ClipDir);
+                return;
+            }
             if (opt.BinaryBatch > 0 && ext is "uemodel" or "png")
             {   // written later with others of its kind (Flush)
                 var list = ext == "uemodel" ? pendingMeshes : pendingTextures;
                 list.Add(new Pending(pkg, ext, leaf, target, files, obj));
                 if (list.Count >= opt.BinaryBatch) FlushList(list, ext == "uemodel");
+                return;
+            }
+            if (loaded?.Clip != null)
+            {   // a clip written to staging while the walk was busy with the packages before it
+                foreach (var r in PlaceAll(loaded.Clip, loaded.ClipDir, ClipFile)) if (!r.ok) Errors.Add(new ErrorItem(pkg, null, "export failed: " + r.err));
+                Landed(pkg, ext, leaf, target, files);
                 return;
             }
             session.Add(obj);
@@ -1207,7 +1377,7 @@ public class ChainExtractor
                 final.EndsWith(".png", StringComparison.OrdinalIgnoreCase) && !final.Contains("_MIP", StringComparison.Ordinal) ? CapTexture(staged, final, pkg, cap, obj) ?? final : final
                 : lods ? (staged, final) => final.EndsWith(".uemodel", StringComparison.OrdinalIgnoreCase)   // every LOD in one UEFormat file: its own name
                     ? Path.Combine(Path.GetDirectoryName(final)!, Path.GetFileNameWithoutExtension(final) + "_lods.uemodel") : final
-                : null);
+                : ext == "ueanim" ? ClipFile : null);
             foreach (var r in res)
             {
                 if (!r.ok) { Errors.Add(new ErrorItem(pkg, null, "export failed: " + r.err)); }
@@ -1215,6 +1385,29 @@ public class ChainExtractor
             Landed(pkg, ext, leaf, target, files);
         }
         catch (Exception e) { Errors.Add(new ErrorItem(pkg, null, $"{ext} export: {e.GetType().Name}: {e.Message}")); }
+    }
+
+    /// <summary>Why a clip has nothing to write: a montage or composite that plays no clip or only still ones, or a sequence stored without tracks
+    /// and without curves; null when there is something to write.</summary>
+    static string WithoutMotion(CUE4Parse.UE4.Assets.Exports.UObject clip)
+    {
+        switch (clip)
+        {
+            case CUE4Parse.UE4.Assets.Exports.Animation.UAnimSequence s:
+                return s.CompressedDataStructure == null && s.RawAnimationData is not { Length: > 0 } && s.CompressedRawDataSize == 0
+                    && s.CompressedCurveData is not { FloatCurves.Length: > 0 } && !s.GetOrDefault<bool>("bForceRootLock")
+                    ? "the clip holds no motion in the game" : null;
+            case CUE4Parse.UE4.Assets.Exports.Animation.UAnimMontage m:
+                return AllStill(m.SlotAnimTracks.SelectMany(t => t.AnimTrack?.AnimSegments ?? []).ToList());
+            case CUE4Parse.UE4.Assets.Exports.Animation.UAnimComposite k:
+                return AllStill(k.AnimationTrack?.AnimSegments ?? []);
+            default: return null;
+        }
+
+        static string AllStill(IReadOnlyCollection<CUE4Parse.UE4.Assets.Exports.Animation.FAnimSegment> segments) =>
+            segments.Count == 0 ? "it plays no clip in the game"
+            : segments.All(g => g.AnimReference != null && g.AnimReference.TryLoad(out CUE4Parse.UE4.Assets.Exports.Animation.UAnimSequence q)
+                && WithoutMotion(q) != null) ? "the clips it plays hold no motion in the game" : null;
     }
 
     /// <summary>The files an export left for a package (listed in files); a missing file is a warning (texture) or an error.</summary>
@@ -1244,6 +1437,7 @@ public class ChainExtractor
     /// reading Exported.</summary>
     public void Flush()
     {
+        DropAhead();
         int files = pendingMeshes.Count + pendingTextures.Count;
         if (files > 0) Report("Writing models and textures", files, 0);
         FlushList(pendingMeshes, true);

@@ -26,6 +26,7 @@ One window for exporting Wuthering Waves assets ready for the Resonance Toolkit 
 - **3D panel**: a model viewer in the inspector (OpenGL) with free turn, move and zoom, a large view, cut-out foliage and two-colour eyes.
 - **Opens with FModel** (it can be turned off on the start page). The explorer's package tree is built only when it is first needed, which makes start-up lighter.
 - **Game detection** for Steam, the Kuro launcher and Epic. Keys are fetched automatically.
+- **Its own settings folder**, apart from a stock FModel on the same PC.
 
 ## New: WuwaExtract.Core and wuwa_extract.exe
 
@@ -44,7 +45,7 @@ The export code behind the Studio, also usable from the command line.
 
 - **Game tables**: the tables whose layout changed in 4.0 are read again (characters, areas, instance levels, entity templates and quests, which are single files now), and texts split over two parts are joined.
 - **Patches**: when several patch folders are installed, files are taken in the game's own order, so an older patch no longer hides a newer file.
-- **Characters built from pieces** (Calcharo, Carlotta, Denia, Lupa, Rebecca, Zani): the export includes the complete model beside the pieces.
+- **Characters built from pieces** (such as Carlotta, Denia, Lupa and Zani): the export includes the complete model and every piece.
 - **Hair and cloth physics**: a playable character's export includes the physics settings that the add-on's Physics panel needs.
 - **Characters**: the new characters with their names, icons and props. Characters without an entry in the role table get their name from the dialogue texts where possible.
 - **The mech**: listed under Utilities and shown with its real armour, materials and paint. Exporting it with its body writes `WW_MechDIY.json` (parts, colours and presets), its icons and every part.

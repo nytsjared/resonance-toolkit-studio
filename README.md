@@ -23,7 +23,7 @@ You need Windows 10 or 11 (64-bit), the [.NET 10 Desktop Runtime](https://dotnet
 2. Start `FModel.exe`. It looks for the game in Steam, the Kuro launcher and Epic; otherwise choose the game folder.
 3. On the Characters page, **Export into** shows where the files go; the folder button beside it changes it. In the add-on, choose the same folder.
 
-There is no automatic update. New versions appear on the Releases page (Help ▸ Resonance Toolkit: Studio releases). It shares its settings folder with a stock FModel on the same PC.
+There is no automatic update. New versions appear on the Releases page (Help ▸ Resonance Toolkit: Studio releases). Its settings are its own: a stock FModel on the same PC keeps its settings, and nothing in them can stop the Studio from opening the game.
 
 ## Problems and questions
 

@@ -148,6 +148,7 @@ public class ApplicationViewModel : ViewModel
         var gameDirectory = UserSettings.Default.GameDirectory;
         // WuWa (our fork): a saved Wuthering Waves directory the game moved away from is followed to its new place
         if (!bAlreadyLaunched && WuwaGameDetection.Relocate(gameDirectory) is { } relocated) gameDirectory = relocated;
+        if (!bAlreadyLaunched) gameDirectory = WuwaGameDetection.Known(gameDirectory);
         if (!bAlreadyLaunched && GameSelectorViewModel.IsGameDirectoryAvailable(gameDirectory) && UserSettings.Default.PerDirectory.TryGetValue(gameDirectory, out var currentDir))
             return currentDir;
 

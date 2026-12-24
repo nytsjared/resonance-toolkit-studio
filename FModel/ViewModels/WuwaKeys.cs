@@ -36,6 +36,18 @@ public static class WuwaKeys
         return null;
     }
 
+    /// <summary>The keys at the start, asked for while the archives are opened; true when they came.</summary>
+    public static Task<bool> FetchEarly()
+    {
+        var directory = UserSettings.Default.CurrentDir;
+        return Task.Run(() =>
+        {
+            if (Fetch(FModel.Services.ApplicationService.ApiEndpointView.DynamicApi, CancellationToken.None, directory.Endpoints[(int) EEndpointType.Aes]) is not { } keys) return false;
+            directory.AesKeys = keys;
+            return true;
+        });
+    }
+
     static bool Readable(CUE4ParseViewModel game) => game.Provider.Files.ContainsKey(Table);
 
     /// <summary>Asks for the keys again and opens the archives they fit. Without "always" only when keys are missing, and never

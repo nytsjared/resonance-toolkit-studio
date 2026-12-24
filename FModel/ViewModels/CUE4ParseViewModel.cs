@@ -387,10 +387,13 @@ public class CUE4ParseViewModel : ViewModel
 
     public async Task InitInformation()
     {
-        await _threadWorkerView.Begin(cancellationToken =>
+        // WuWa fork: beside the worker, so that an export can start meanwhile
+        await Task.Run(() =>
         {
-            var info = _apiEndpointView.FModelApi.GetNews(cancellationToken, Provider.ProjectName);
-            if (info == null) return;
+            ApiEndpoints.Models.News info;
+            try { info = _apiEndpointView.FModelApi.GetNews(CancellationToken.None, Provider.ProjectName); }
+            catch (Exception e) { Log.Warning("No news from FModel: {Error}", e.GetType().Name); return; }
+            if (info?.Messages == null) return;
 
             FLogger.Append(ELog.None, () =>
             {

@@ -1,5 +1,5 @@
 // ---- WuWa: one settings file for our windows (our own code, not upstream FModel; see WUWA_INTEGRATION.md). ----
-// %LOCALAPPDATA%\FModel\WuwaSettings.json holds one object per window ("map_export", "shader_assets", "thumbnails").
+// %LOCALAPPDATA%\ResonanceToolkitStudio\WuwaSettings.json holds one object per window ("map_export", "shader_assets", "thumbnails").
 // A section that is not there yet is read once from that window's old file, which is then left alone.
 using System;
 using System.IO;
@@ -11,7 +11,7 @@ namespace FModel.ViewModels;
 public static class WuwaSettings
 {
     static readonly object Gate = new();
-    static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FModel");
+    static string Dir => WuwaData.Local;
     public static string FilePath => Path.Combine(Dir, "WuwaSettings.json");
 
     static JObject Load()

@@ -118,6 +118,28 @@ public static class Weapons
                 rows[p.Name] = o.Properties().GroupBy(f => f.Name.Split('_')[0]).ToDictionary(g => g.Key, g => g.First().Value);
         return rows;
     }
+    static readonly object BodyLock = new();
+    static (IFileProvider prov, Dictionary<string, string> bodies) bodyTable;
+    /// <summary>The body model the game's model table gives a character blueprint (the game sets it when the character appears; the
+    /// blueprint of the female Electro Rover names none itself), or null.</summary>
+    public static string TableBody(IFileProvider prov, string blueprint)
+    {
+        lock (BodyLock)
+        {
+            if (!ReferenceEquals(bodyTable.prov, prov))
+            {
+                var bodies = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                try
+                {
+                    foreach (var row in ModelConfig(prov).Values)
+                        if (Asset(row, "蓝图") is { } bp && Asset(row, "网格体") is { } mesh) bodies.TryAdd(bp, mesh);
+                }
+                catch (Exception) { /* no table: only the blueprints' own bodies */ }
+                bodyTable = (prov, bodies);
+            }
+            return bodyTable.bodies.GetValueOrDefault(blueprint);
+        }
+    }
     static string Asset(Dictionary<string, JToken> row, string field)
     {
         if (row == null || !row.TryGetValue(field, out var v)) return null;

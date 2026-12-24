@@ -21,5 +21,7 @@
   <ItemGroup>
     <!-- the garbage collector gives freed memory back sooner (map exports: about 2 GB less peak and fewer forced collections) -->
     <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+    <!-- One collector heap on purpose: with four, a map export that just fits its memory limit is stopped (3.7 GB became more than
+         3.8 GB). The Studio's character exports run in FModel.exe, which has four. -->
   </ItemGroup>
 </Project>

@@ -1,3 +1,4 @@
+using CUE4Parse.FileProvider;
 using Newtonsoft.Json.Linq;
 
 namespace WuwaExtract;
@@ -68,12 +69,60 @@ public static class Bullets
     /// <summary>The value of the first key starting with prefix (the keys carry generated suffixes).</summary>
     static JToken Field(JObject o, string prefix) => o?.Properties().FirstOrDefault(p => p.Name.StartsWith(prefix))?.Value;
 
-    /// <summary>The character folder of an animation package (`.../Younuo/CommonAnim/AM_Burst01` -> `.../Younuo`), or null.</summary>
-    public static string CharacterFolder(string animPackage)
+    /// <summary>The character folder of an animation package (`.../Younuo/CommonAnim/AM_Burst01` -> `.../Younuo`), or null: the nearest
+    /// folder above the animation's that has bullet tables, since clips also lie deeper (`.../CommonAnim/AimAttack/AimShot_Attack`);
+    /// without any, the animation folder's parent.</summary>
+    public static string CharacterFolder(string animPackage, Func<string, bool> hasTables)
     {
         var parts = animPackage.Split('/');
+        for (int n = parts.Length - 2; n > 4; n--)
+            if (string.Join('/', parts.Take(n)) is var folder && hasTables(folder)) return folder;
         return parts.Length < 3 ? null : string.Join('/', parts.Take(parts.Length - 2));
     }
+
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IFileProvider, Lazy<Dictionary<string, List<string>>>> TableIndex = new();
+
+    /// <summary>{character folder: its bullet tables' packages} of the whole game, read once per provider: those in its `Data` folder
+    /// first, then those of the game modes' folders beside it (`RougeData`, `Data_RoleTower`), each by path.</summary>
+    public static Dictionary<string, List<string>> Tables(IFileProvider prov) => TableIndex.GetValue(prov, p => new Lazy<Dictionary<string, List<string>>>(() =>
+    {
+        var found = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+        foreach (var k in p.Files.Keys)
+        {
+            if (!k.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase)) continue;
+            int slash = k.LastIndexOf('/');
+            if (string.Compare(k, slash + 1, Table, 0, Table.Length, StringComparison.OrdinalIgnoreCase) != 0) continue;
+            for (int at = k.IndexOf('/'); at >= 0 && at < slash; at = k.IndexOf('/', at + 1))
+            {
+                int next = k.IndexOf('/', at + 1);
+                if (next < 0 || k.IndexOf("Data", at + 1, next - at - 1, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                if (!found.TryGetValue(k.Substring(0, at), out var list)) found[k.Substring(0, at)] = list = new List<string>();
+                list.Add(k.Substring(0, k.Length - ".uasset".Length));
+            }
+        }
+        foreach (var (folder, list) in found.ToList())
+            found[folder] = list.OrderBy(t => t.AsSpan(folder.Length).StartsWith("/Data/", StringComparison.OrdinalIgnoreCase) ? 0 : 1).ThenBy(t => t, StringComparer.OrdinalIgnoreCase).ToList();
+        return found;
+    })).Value;
+
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<IFileProvider, Lazy<Dictionary<string, string>>> RowIndex = new();
+
+    /// <summary>The playable characters' bullet table that holds a row, or null: a character with a second form uses rows of that form's
+    /// tables (Cartethyia's clips, Fleurdelys' rows). Every such table is read the first time a row is looked for (about 2 s).</summary>
+    public static string TableWith(IFileProvider prov, string id) => RowIndex.GetValue(prov, p => new Lazy<Dictionary<string, string>>(() =>
+    {
+        var tables = Tables(p).Where(t => t.Key.StartsWith("Client/Content/Aki/Character/Role/", StringComparison.OrdinalIgnoreCase)).SelectMany(t => t.Value)
+            .Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(t => t, StringComparer.OrdinalIgnoreCase).ToList();
+        var rows = new List<string>[tables.Count];
+        Parallel.For(0, tables.Count, new ParallelOptions { MaxDegreeOfParallelism = 4 }, i =>
+        {
+            try { rows[i] = p.LoadPackage(tables[i]).GetExports().OfType<CUE4Parse.UE4.Assets.Exports.Engine.UDataTable>().SelectMany(d => d.RowMap.Keys.Select(k => k.Text)).ToList(); }
+            catch (Exception) { rows[i] = new List<string>(); }
+        });
+        var found = new Dictionary<string, string>();
+        for (int i = 0; i < tables.Count; i++) foreach (var row in rows[i]) found.TryAdd(row, tables[i]);
+        return found;
+    })).Value.GetValueOrDefault(id);
 
     /// <summary>The effect group packages a row brings: 子弹特效DA, then every 命中特效DA ("None" dropped).</summary>
     public static List<string> Groups(JObject row)

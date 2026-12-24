@@ -91,7 +91,7 @@ public static class ChainExport
         using var imports = new ImportCache();   // shared masters, textures and skeletons are opened once
         var ex = new ChainExtractor(provider, new ChainOptions
         {
-            OutDir = exportRoot, BinaryBatch = 4 * ChainExtractor.BatchThreads, IncludeBody = req.Body, AutoCues = req.Effects && !look, WeaponMeshes = req.Effects && !look, Log = log, Cancel = cancel, Progress = progress,
+            OutDir = exportRoot, ReadAhead = ChainExtractor.BatchThreads, BinaryBatch = 4 * ChainExtractor.BatchThreads, IncludeBody = req.Body, AutoCues = req.Effects && !look, WeaponMeshes = req.Effects && !look, Log = log, Cancel = cancel, Progress = progress,
         });
         var files = new List<string>();
         // progress steps: one per root walked below, so the bar counts the roots still to come (each walk empties its queue)
@@ -104,11 +104,11 @@ public static class ChainExport
         if (bp != null && !look && (req.Body || req.Effects))
         {
             ex.Step++;
-            ex.RunBlueprint(bp);
-            files.Add(Path.GetFileName(Outputs.WriteAttachments(ex, exportRoot, bp)));
+            ex.Try(bp, () => ex.RunBlueprint(bp));
+            ex.Try(bp + " (attachments)", () => files.Add(Path.GetFileName(Outputs.WriteAttachments(ex, exportRoot, bp))));
         }
         if (req.Body && !look)
-            foreach (var m in req.Meshes ?? Array.Empty<string>()) { ex.Step++; ex.Run(m); ex.RunPhysics(m); }
+            foreach (var m in req.Meshes ?? Array.Empty<string>()) { ex.Step++; ex.Run(m); ex.Try(m + " (physics)", () => ex.RunPhysics(m)); }
         if (req.Body && look)
         {   // the look: its setup JSON at its own path, every mesh (with the materials the mesh binds) and the setup's own materials
             ex.Step++;
@@ -117,14 +117,15 @@ public static class ChainExport
             foreach (var m in req.Meshes ?? lk?.MeshPackages ?? new List<string>()) { ex.Step++; ex.Run(m, req.Setup); }
             foreach (var mat in lk?.MaterialPackages ?? new List<string>()) { ex.Step++; ex.Run(mat, req.Setup); }
         }
-        if (weapons.Length > 0) { ex.Step++; ex.RunCues(Array.Empty<string>(), Array.Empty<string>(), weapons); }
-        foreach (var a in req.Animations ?? Array.Empty<string>()) { ex.Step++; ex.RunAnimation(a); }
+        if (weapons.Length > 0) { ex.Step++; ex.Try(req.Weapon + " (weapon effects)", () => ex.RunCues(Array.Empty<string>(), Array.Empty<string>(), weapons)); }
+        ex.Upcoming(req.Animations ?? Array.Empty<string>());
+        foreach (var a in req.Animations ?? Array.Empty<string>()) { ex.Step++; ex.Try(a, () => ex.RunAnimation(a)); }
         // a skin: its effect swaps (DT_ReplaceEffect) with the new effects and what they use
-        if (req.Effects && !look && bp == null && req.Weapon == null && SkinEffects.Run(ex, exportRoot, SkinEffects.FolderOf(req.Meshes), log) is { } swaps)
-            files.Add(Path.GetFileName(swaps));
+        if (req.Effects && !look && bp == null && req.Weapon == null)
+            ex.Try(root + " (skin effects)", () => { if (SkinEffects.Run(ex, exportRoot, SkinEffects.FolderOf(req.Meshes), log) is { } swaps) files.Add(Path.GetFileName(swaps)); });
         if (req.Effects && !look && (bp != null || weapons.Length > 0))
-            files.Add(Path.GetFileName(Outputs.WriteCues(ex, exportRoot, bp, ex.RoleIds.Select(i => i.ToString()).ToList(), Array.Empty<string>(),
-                bp != null ? "blueprint lookup (role id)" : "weapon folder in the cue group paths", weapons)));
+            ex.Try(root + " (effect list)", () => files.Add(Path.GetFileName(Outputs.WriteCues(ex, exportRoot, bp, ex.RoleIds.Select(i => i.ToString()).ToList(), Array.Empty<string>(),
+                bp != null ? "blueprint lookup (role id)" : "weapon folder in the cue group paths", weapons))));
         if (req.Icon != null && (req.Body || req.Effects)) { ex.Step++; ex.Run(req.Icon, "<icon>"); }   // the entry's icon beside its model
         if (req.Body || req.Effects) files.Add(Path.GetFileName(Catalog.RecordExport(exportRoot, root, gameVersion)));
         return Finish(ex, exportRoot, "picker", new[] { root }, files, new List<string> { root }, log, gameVersion);
@@ -135,9 +136,9 @@ public static class ChainExport
         ex.Flush();   // the mesh and texture files still waiting
         foreach (var b in ex.BulletList)
             log?.Invoke($"bullet {b.Bullet}{(b.Parent != null ? " (child of " + b.Parent + ")" : "")}: " + (b.Table == null ? b.Note : b.Groups.Count == 0 ? "no effect" : string.Join(", ", b.Groups.Select(g => g.Substring(g.LastIndexOf('/') + 1)))));
-        int nUser = ex.WriteUserOverrides();   // <NS>.<DA>.niagara_transforms.json: systems with their DataAsset's User.* values
+        int nUser = 0; ex.Try("effect values set by data assets", () => nUser = ex.WriteUserOverrides());   // <NS>.<DA>.niagara_transforms.json: systems with their DataAsset's User.* values
         if (nUser > 0) log?.Invoke($"user overrides: {nUser} DataAssets -> <NS>.<DA>{Niagara.NiagaraTransforms.Suffix}");
-        int nLayer = Layering.WriteAll(ex.Exported, exportRoot, ex.Errors, left => ex.Report("Writing the effects' draw order", left, 0.8));
+        int nLayer = 0; ex.Try("draw order of the effects", () => nLayer = Layering.WriteAll(ex.Exported, exportRoot, ex.Errors, left => ex.Report("Writing the effects' draw order", left, 0.8)));
         if (nLayer > 0) log?.Invoke($"layering: {nLayer} systems -> <NS>{Layering.Suffix}");
         var notifies = Outputs.MergeNotifies(ex, exportRoot, gameVersion ?? ShaderAssets.GameVersionOf(ex.Provider));
         if (notifies.Count > 0) files.Add($"{notifies.Count} {NotifiesStore.FolderFile}");

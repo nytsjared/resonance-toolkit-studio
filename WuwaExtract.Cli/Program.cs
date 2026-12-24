@@ -83,7 +83,7 @@ for (int i = 0; i < args.Length; i++)
         case "--texture-facts": textureFacts = args[++i]; break;
         case "--stale-exports": staleExports = true; break;   // exports from older game versions under --out: listed (dry run), moved with --apply
         case "--apply": staleApply = true; break;
-        case "--keys-from-fmodel": keysFromFModel = true; break;   // the game folder and keys from FModel's own settings (every archive opens)   // an export root: colour space facts into every texture variant sidecar (--in <subfolder>)   // a chunk file: the textures of its baked (HLOD) material instances, added to its textures list
+        case "--keys-from-fmodel": keysFromFModel = true; break;   // the game folder and keys from the Studio's settings, else FModel's (every archive opens)   // an export root: colour space facts into every texture variant sidecar (--in <subfolder>)   // a chunk file: the textures of its baked (HLOD) material instances, added to its textures list
         case "--only-world": onlyWorld = args[++i]; break;        // world: WW_MapCellStats_<world>.json   // WW_MapLocations.json: every map and small location
         case "--map-sweep": mapSweep = args[++i]; break;              // count animated / ticking actor classes over every cell of a world (writes to --out <file>)
         case "--box": mapBox = args[++i]; break;                      // --map <world>: minX,minY,maxX,maxY (cm)
@@ -220,12 +220,21 @@ bool autoCues = mode == "bp" && !explicitCues && !noAutoCues;
 // "--config -": the config as JSON on stdin (a host process passes it without writing a file)
 var cfg = cfgPath == "-" ? JObject.Parse(Console.In.ReadToEnd()) : cfgPath != null ? JObject.Parse(File.ReadAllText(cfgPath)) : new JObject();
 if (keysFromFModel)
-{   // FModel's settings (%APPDATA%\FModel\AppSettings.json): its game folder and that folder's keys, as the map panel passes them;
-    // read in memory, never printed or written
-    var fm = JObject.Parse(File.ReadAllText(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FModel", "AppSettings.json")));
-    string gd = (string)fm["GameDirectory"];
-    var dirSettings = fm["PerDirectory"]?[gd ?? ""] as JObject;
-    if (gd == null || dirSettings == null) return Usage("--keys-from-fmodel: FModel's settings have no game folder with keys");
+{   // the Studio's settings (%APPDATA%\ResonanceToolkitStudio\AppSettings.json, or the folder RESONANCE_STUDIO_DATA names), else FModel's:
+    // the game folder and that folder's keys, as the map panel passes them; read in memory, never printed or written
+    string roaming = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), own = Environment.GetEnvironmentVariable("RESONANCE_STUDIO_DATA");
+    string gd = null; JObject dirSettings = null;
+    foreach (var folder in new[] { string.IsNullOrEmpty(own) ? Path.Combine(roaming, "ResonanceToolkitStudio") : own, Path.Combine(roaming, "FModel") })
+    {
+        string file = Path.Combine(folder, "AppSettings.json");
+        if (!File.Exists(file)) continue;
+        var settings = JObject.Parse(File.ReadAllText(file));
+        gd = (string)settings["GameDirectory"];
+        dirSettings = settings["PerDirectory"]?[gd ?? ""] as JObject;
+        if (gd != null && !string.IsNullOrEmpty((string)dirSettings?["AesKeys"]?["mainKey"])) break;
+        dirSettings = null;
+    }
+    if (dirSettings == null) return Usage("--keys-from-fmodel: no game folder with keys in the Studio's settings; start the Studio once");
     string pk = Directory.Exists(Path.Combine(gd, "Content", "Paks")) ? Path.Combine(gd, "Content", "Paks") : gd;
     cfg["paks"] = pk;
     cfg["mainKey"] = dirSettings["AesKeys"]?["mainKey"];

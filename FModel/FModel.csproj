@@ -6,7 +6,7 @@
     <UseWPF>true</UseWPF>
     <ApplicationIcon>FModel.ico</ApplicationIcon>
     <Version>4.4.4.0</Version>
-    <InformationalVersion>4.4.4-wuwa.4</InformationalVersion>
+    <InformationalVersion>4.4.4-wuwa.5</InformationalVersion>
     <AssemblyVersion>4.4.4.0</AssemblyVersion>
     <FileVersion>4.4.4.0</FileVersion>
     <IsPackable>false</IsPackable>
@@ -259,6 +259,10 @@
   <ItemGroup>
     <!-- the garbage collector compacts the large-object heap when it fragments, so one-time builds hand their memory back -->
     <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+    <!-- exports read and write many files at once; with one collector heap their threads wait for each other -->
+    <RuntimeHostConfigurationOption Include="System.GC.Server" Value="true" />
+    <RuntimeHostConfigurationOption Include="System.GC.HeapCount" Value="4" />
+    <RuntimeHostConfigurationOption Include="System.GC.NoAffinitize" Value="true" />
   </ItemGroup>
   <!-- Animations export only with this library, and the build of it is skipped quietly when CMake is missing: stop instead of shipping without it. -->
   <Target Name="RequireNatives" AfterTargets="Build">

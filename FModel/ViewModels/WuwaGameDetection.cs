@@ -103,6 +103,18 @@ public static class WuwaGameDetection
         return dir;
     }
 
+    /// <summary>A saved Wuthering Waves folder without settings of its own (taken over from another FModel on the first start) gets
+    /// the usual ones, so the folder is not asked for again. Any other folder comes back unchanged.</summary>
+    public static string Known(string gameDirectory)
+    {
+        var perDirectory = UserSettings.Default.PerDirectory;
+        if (string.IsNullOrEmpty(gameDirectory) || perDirectory.ContainsKey(gameDirectory) || InstallOf(gameDirectory) is not { } root) return gameDirectory;
+        string dir = GameDirectory(root);
+        dir = perDirectory.Keys.FirstOrDefault(k => Path.IsPathRooted(k) && SamePath(k, dir)) ?? dir;
+        if (!perDirectory.ContainsKey(dir)) perDirectory[dir] = DirectorySettings.Default(GameName, dir, ue: EGame.GAME_WutheringWaves);
+        return UserSettings.Default.GameDirectory = dir;
+    }
+
     /// <summary>True when a game directory holds pak files (in Content\Paks, Content\HD or below it).</summary>
     static bool HasPaks(string gameDirectory)
     {

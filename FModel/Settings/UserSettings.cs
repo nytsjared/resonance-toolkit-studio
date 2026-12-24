@@ -22,9 +22,9 @@ public sealed class UserSettings : ViewModel
 #if DEBUG
     public bool SuppressViewerLogs { get; set; }
 
-    public static readonly string FilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FModel", "AppSettings_Debug.json");
+    public static readonly string FilePath = Path.Combine(WuwaData.Roaming, "AppSettings_Debug.json");   // WuWa fork: the Studio's own folder
 #else
-    public static readonly string FilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FModel", "AppSettings.json");
+    public static readonly string FilePath = Path.Combine(WuwaData.Roaming, "AppSettings.json");   // WuWa fork: the Studio's own folder
 #endif
 
     static UserSettings()
@@ -37,7 +37,10 @@ public sealed class UserSettings : ViewModel
     {
         if (!_bSave || Default == null) return;
         Default.PerDirectory[Default.CurrentDir.GameDirectory] = Default.CurrentDir;
-        File.WriteAllText(FilePath, JsonConvert.SerializeObject(Default, Formatting.Indented));
+        // WuWa fork: through a second file, so a crash while saving cannot leave half a settings file
+        Directory.CreateDirectory(WuwaData.Roaming);
+        File.WriteAllText(FilePath + ".tmp", JsonConvert.SerializeObject(Default, Formatting.Indented));
+        File.Move(FilePath + ".tmp", FilePath, true);
     }
 
     public static void Delete()

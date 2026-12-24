@@ -1752,6 +1752,10 @@ public partial class WuwaCharacterPicker
 
     private object _exportTip;
 
+    /// <summary>"; failed: A, B and 3 more" for the message after a selection, or nothing.</summary>
+    private static string FailedNames(List<string> failed) =>
+        failed.Count == 0 ? "" : "; failed: " + string.Join(", ", failed.Take(5)) + (failed.Count > 5 ? $" and {failed.Count - 5} more" : "");
+
     private async void OnExport(object sender, RoutedEventArgs e)
     {
         if (_exporting) { OnCancel(); return; }
@@ -1768,6 +1772,7 @@ public partial class WuwaCharacterPicker
         _exportTip ??= ExportButton.ToolTip; ExportButton.ToolTip = "Stop this export";
         ResultButton.Visibility = Visibility.Collapsed;
         int done = 0;
+        var failed = new List<string>();   // one entry that fails does not stop the rest of the selection
         SetProgress(0);
         bool finished = false;
         try
@@ -1789,11 +1794,12 @@ public partial class WuwaCharacterPicker
                 bool ok = await WuwaChainExport.RunCharacterAsync(new ChainExport.CharacterRequest(x.Blueprint, body, fx, animations, x.Meshes, x.WeaponName, x.Setup, x.Icon), x.DisplayName + of,
                                                                   Progress(x.DisplayName + of, done, sel.Count), _exportCts.Token);
                 SetProgress((double)(done + 1) / sel.Count);
-                if (!ok || _cancelled)
+                if (_cancelled)
                 {
-                    MessageText.Text = $"Stopped at {x.DisplayName}{of}: {(_cancelled ? "cancelled" : "failed, see FModel's log")}. {done} of {sel.Count} done.";
+                    MessageText.Text = $"Cancelled at {x.DisplayName}{of}. {done - failed.Count} of {sel.Count} exported{FailedNames(failed)}.";
                     return;
                 }
+                if (!ok) failed.Add(x.DisplayName);
                 done++;
             }
             // a bike: the bike table with its icons, effects, accessories and every wrap, for the add-on's Import Vehicle
@@ -1814,8 +1820,9 @@ public partial class WuwaCharacterPicker
                 await Task.Run(() => MechDiy.Run(Provider, ExportRoot, WuwaChainExport.LogLine, version, token, withParts: true));
                 if (_cancelled) { MessageText.Text = "Cancelled while writing the mech's table and parts."; return; }
             }
-            finished = true;
-            MessageText.Text = (sel.Count > 1 ? $"Exported {done} entries" : $"Exported {sel[0].Entry.DisplayName}") + ". The details of each are in FModel's log.";
+            finished = failed.Count < sel.Count;
+            MessageText.Text = (finished ? sel.Count > 1 ? $"Exported {done - failed.Count} of {sel.Count} entries{FailedNames(failed)}" : $"Exported {sel[0].Entry.DisplayName}"
+                                         : sel.Count > 1 ? "None of the entries could be exported" : $"{sel[0].Entry.DisplayName} could not be exported") + ". The details are in FModel's log.";
         }
         finally
         {

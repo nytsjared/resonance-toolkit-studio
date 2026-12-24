@@ -120,7 +120,7 @@ Map exports can be large. Start with a small area to see how long it takes.
 
 ## Essentials
 
-- **Shader assets and tables:** the shared textures the add-on's shaders use. Export them once, and again after a game update. The parts that are ticked at first are the ones you need. The Studio finds the add-on's list by itself once the add-on is installed in Blender. If it doesn't, for example with a portable Blender, press **Change…** and choose `shader_assets.json` in the add-on's `data` folder. The usual place is `%APPDATA%\Blender Foundation\Blender\5.3\extensions\user_default\ww_setup\data`. Two of the parts are not textures:
+- **Shader assets and tables:** the shared textures the add-on's shaders use. Export them once, and again after a game update. The parts that are ticked at first are the ones you need. Beside each part you can see whether it is already in your export folder, and a part that is missing or from before the last game update is ticked for you. The Studio finds the add-on's list by itself once the add-on is installed in Blender. If it doesn't, for example with a portable Blender, press **Change…** and choose `shader_assets.json` in the add-on's `data` folder. The usual place is `%APPDATA%\Blender Foundation\Blender\5.3\extensions\user_default\ww_setup\data`. Two of the parts are not textures:
   - **Add-on icons:** the game's icons for the add-on's panels, as small pictures. Takes a few seconds.
   - **Model names:** the model, monster and weapon name lists the add-on uses, with the icons of the exported models and of all bikes, mechs and accessories. Takes a few minutes.
 - **Thumbnails:** pictures of your exported models for the add-on's model library.

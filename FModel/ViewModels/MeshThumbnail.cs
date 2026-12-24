@@ -73,8 +73,11 @@ public static class MeshThumbnail
 
     // ---------------------------------------------------------------- disk cache
 
-    private static string CacheDirectory => Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FModel", "MeshThumbs");
+    private static string CacheDirectory => Path.Combine(WuwaData.Local, "MeshThumbs");
+
+    // pictures drawn before the Studio had a folder of its own: read from the earlier place, unless cleared since
+    private static readonly bool HasEarlier = Directory.Exists(WuwaData.EarlierPictures);
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> Cleared = new();
 
     private static string CacheFile(GameFile asset, string variant = null)
     {
@@ -92,6 +95,9 @@ public static class MeshThumbnail
         try
         {
             var file = CacheFile(asset, variant);
+            if (File.Exists(file)) return File.ReadAllBytes(file);
+            if (!HasEarlier || Cleared.ContainsKey(file)) return null;
+            file = Path.Combine(WuwaData.EarlierPictures, Path.GetFileName(file));
             return File.Exists(file) ? File.ReadAllBytes(file) : null;
         }
         catch
@@ -103,7 +109,7 @@ public static class MeshThumbnail
     /// <summary>Throws the cached picture of one mesh away (the World Asset Picker's Clear cache).</summary>
     public static void DeleteCache(GameFile asset)
     {
-        try { var file = CacheFile(asset); if (File.Exists(file)) File.Delete(file); }
+        try { var file = CacheFile(asset); Cleared[file] = true; if (File.Exists(file)) File.Delete(file); }
         catch { }
     }
 

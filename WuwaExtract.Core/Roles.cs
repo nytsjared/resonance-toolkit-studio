@@ -467,18 +467,18 @@ public static class Roles
         // are kept per blueprint for the prop owners (only the names: keeping every blueprint's exports doubled the memory)
         status?.Invoke("Reading the blueprints' meshes ...");
         var bpAttached = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
-        for (int i = 0; i < list.Count; i++)
+        (List<MeshPart> parts, List<string> attached) MeshesOf(RoleEntry e)
         {
-            var e = list[i];
-            if (e.Type != EntryType.Blueprint || !prov.TryGetGameFile(e.Blueprint, out var gf)) continue;
+            if (e.Type != EntryType.Blueprint || !prov.TryGetGameFile(e.Blueprint, out var gf)) return default;
             JArray exports;
             try { exports = ComponentExports(prov.LoadPackage(gf)); }
-            catch (Exception) { continue; }
+            catch (Exception) { return default; }
             var parts = new List<MeshPart>();
             var attached = new List<string>();
             try
             {
-                if (Blueprint.ReadCharacterMesh(exports) is { } body) parts.Add(new MeshPart(body.Component, body.ComponentClass, body.Mesh, body.Visible, null, null));
+                if ((Blueprint.ReadCharacterMesh(exports) ?? (e.Kind.Equals("Role", StringComparison.OrdinalIgnoreCase) && Weapons.TableBody(prov, e.Blueprint) != null
+                        ? Body(prov, e.Blueprint) : null)) is { } body) parts.Add(new MeshPart(body.Component, body.ComponentClass, body.Mesh, body.Visible, null, null));
                 foreach (var a in Blueprint.ReadAttachments(exports))
                 {
                     parts.Add(new MeshPart(a.Component, a.ComponentClass, a.Mesh, a.Visible, a.Parent, a.Bone));
@@ -486,12 +486,16 @@ public static class Roles
                 }
             }
             catch (Exception) { /* an odd blueprint JSON: no components */ }
+            return (parts, attached);
+        }
+        int bpCount = 0;
+        foreach (var (e, (parts, attached)) in ReadAhead.Run(list.ToList(), MeshesOf))
+        {
+            int i = bpCount++;
+            if (parts == null) continue;
             bpAttached[e.Blueprint] = attached;
             if (parts.Count > 0) list[i] = e with { Components = parts, Meshes = parts.Select(p => p.Mesh).Distinct(StringComparer.OrdinalIgnoreCase).ToList() };
             if ((i + 1) % 300 == 0) status?.Invoke($"Reading the blueprints' meshes ... {i + 1}");
-            // each package read leaves large buffers that only a full collection frees; without a memory limit the runtime
-            // runs one rarely, so the build would grow by gigabytes: ask for a background one every 100 blueprints
-            if ((i + 1) % 100 == 0) GC.Collect(GC.MaxGeneration, GCCollectionMode.Forced, false);
         }
 
         // ---- NPC looks: one entry per PD_NpcSetupData DataAsset. Name = the most common TidName of the templates using it, else
@@ -505,9 +509,8 @@ public static class Roles
         static string MostCommon(IEnumerable<string> names) => names.Where(n => n != null && !PlacedEntities.IsPlaceholder(n)).GroupBy(n => n, StringComparer.Ordinal)
             .OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal).Select(g => g.Key).FirstOrDefault();
         int lookCount = 0;
-        foreach (var setup in NpcLooks.SetupPackages(prov))
+        foreach (var (setup, look) in ReadAhead.Run(NpcLooks.SetupPackages(prov).ToList(), s => NpcLooks.Read(prov, s)))
         {
-            var look = NpcLooks.Read(prov, setup);
             if (look == null) continue;
             looks?.TryAdd(setup, look);
             lookTemplates.TryGetValue(setup, out var tpls);
@@ -976,7 +979,8 @@ public static class Roles
     }
 
     /// <summary>The body component of a blueprint. A child blueprint saves it only when it changes it: otherwise the nearest
-    /// parent blueprint that sets a mesh gives it, as in the game. null = none of them names one. parents = filled with the parent blueprints looked at.</summary>
+    /// parent blueprint that sets a mesh gives it, as in the game; when none does, the game's model table names it (Weapons.TableBody).
+    /// null = no body anywhere. parents = filled with the parent blueprints looked at.</summary>
     public static Attachment Body(IFileProvider prov, string blueprint, List<string> parents = null)
     {
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -989,7 +993,8 @@ public static class Roles
             bp = ParentBlueprint(package);
             if (bp != null) parents?.Add(bp);
         }
-        return null;
+        return Weapons.TableBody(prov, Rules.Normalize(blueprint, out _) ?? blueprint) is { } mesh
+            ? new Attachment("CharacterMesh0", "SkeletalMeshComponent", mesh, null, null, null, null, null, true, null) : null;
     }
 
     /// <summary>The package of the blueprint a blueprint is a child of; null when its parent is an engine or script class.</summary>
@@ -1012,7 +1017,7 @@ public static class Roles
     }
 
     static readonly System.Text.RegularExpressions.Regex ModelStem = new(@"^(?<stem>.+?Md\d+)(?:_(?<part>.+))?$");
-    static readonly System.Text.RegularExpressions.Regex NotAPart = new(@"PhysicsAsset|Skeleton|LOD\d|Morph|Anim", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    static readonly System.Text.RegularExpressions.Regex NotAPart = new(@"Physics|PoseAsset|Skeleton|LOD\d|Morph|Anim", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
 
     /// <summary>Some characters ship their model whole and in parts side by side (R2T1ZanniMd10011 is the outfit complete,
     /// _Up1 / _Up2 / _Up3 its pieces; the blueprint names a piece and adds the others itself). For a mesh of such a model:

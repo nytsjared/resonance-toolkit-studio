@@ -78,9 +78,8 @@ public static class ShaderAssets
     static IEnumerable<string> FolderPackages(IFileProvider prov, string folder)
     {
         string prefix = folder.Trim('/') + "/";
-        foreach (var k in prov.Files.Keys)
-            if (k.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && k.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase))
-                yield return k.Substring(0, k.Length - ".uasset".Length);
+        return prov.Files.Keys.Where(k => k.StartsWith(prefix, StringComparison.OrdinalIgnoreCase) && k.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase))
+            .Select(k => k.Substring(0, k.Length - ".uasset".Length)).Distinct(StringComparer.OrdinalIgnoreCase);   // a package a patch archive replaces is listed once per archive
     }
 
     /// <summary>The packages a list names: folders (whole, minus NotWhole), packages, defaults, template_only.</summary>

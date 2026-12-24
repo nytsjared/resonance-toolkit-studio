@@ -18,7 +18,7 @@ public static class WuwaWorldAssetCache
     /// <summary>Bump whenever SceneCatalog's rules change, so catalogs written by older rules are rebuilt.</summary>
     private const int CodeVersion = 5;   // 5: Map_4 procedural maps under New Federation; 2: kits per folder; 3: a package in two archives listed once; 4: meshes from outside Scene/Assets
 
-    private static string Dir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FModel", "WuwaWorldAssets");
+    private static string Dir => Path.Combine(WuwaData.Local, "WuwaWorldAssets");
     private static string PreviousFile => Path.Combine(Dir, "previous.json");
     private static string FavouritesFile => Path.Combine(Dir, "favourites.json");
 

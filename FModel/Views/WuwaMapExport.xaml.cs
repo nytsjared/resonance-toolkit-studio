@@ -149,7 +149,7 @@ public partial class WuwaMapExport
     }
 
     // the old place, read once into WuwaSettings.json
-    static string SettingsPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "FModel", "WuwaMapExport.json");
+    static string SettingsPath => Path.Combine(FModel.ViewModels.WuwaData.Local, "WuwaMapExport.json");
     static string CliPath => Path.Combine(AppContext.BaseDirectory, "wuwa_extract", "wuwa_extract.exe");
     static string Leaf(string p) => p == null ? null : p.Substring(p.LastIndexOf('/') + 1);
     /// <summary>A world's level name without its prefixes ("WP_3_5_JGZD" gives "JGZD", "WP_MengZhou" gives "MengZhou").</summary>
@@ -167,13 +167,13 @@ public partial class WuwaMapExport
     /// <summary>A typed output folder: its previous exports are listed when the box is left.</summary>
     void OnOutLeft(object sender, RoutedEventArgs e) => RefreshHistory();
 
-    /// <summary>Memory at a loading step, appended to wuwa_map_mem.txt in FModel's local folder (for finding what a map open costs).</summary>
+    /// <summary>Memory at a loading step, appended to wuwa_map_mem.txt in the Studio's local folder (for finding what a map open costs).</summary>
     internal static void Mem(string step)
     {
         if (Environment.GetEnvironmentVariable("WUWA_MAP_MEM") == null) return;   // memory notes only when asked for
         try
         {
-            string f = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "FModel", "wuwa_map_mem.txt");
+            string f = Path.Combine(FModel.ViewModels.WuwaData.Local, "wuwa_map_mem.txt");
             File.AppendAllText(f, $"{DateTime.Now:HH:mm:ss.fff} {step}: working set {Environment.WorkingSet / 1048576.0:0} MB, managed {GC.GetTotalMemory(false) / 1048576.0:0} MB{Environment.NewLine}");
         }
         catch (Exception) { }

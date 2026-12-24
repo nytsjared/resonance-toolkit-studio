@@ -55,10 +55,13 @@ Everything goes under the Exports root (the folder that holds `Client\`), at eac
 
 ## Caches and settings
 
-- `%LOCALAPPDATA%\FModel\WuwaSettings.json`: one settings file for the WuWa windows (`ViewModels\WuwaSettings.cs`).
-- `%LOCALAPPDATA%\FModel\WuwaCatalog\`: the character catalog and icons. The key covers the game version, asset language, archive names, sizes and times, and a `CodeVersion` constant in `WuwaCatalogCache.cs`. Bump that constant when the catalog rules change.
-- `%LOCALAPPDATA%\FModel\WuwaWorldAssets\`: the scene catalog per game build, the previous build's catalog (for "new in this version"), and favourites.
-- `%LOCALAPPDATA%\FModel\WuwaSelfTest\`: self-test reports.
+- `%APPDATA%\ResonanceToolkitStudio\AppSettings.json`: FModel's own settings file, kept apart from a stock FModel's (`ViewModels\WuwaData.cs`). At the first start the game folder is taken over from a stock FModel's file, and an earlier Studio's output folders, window choices and caches; never keys, key addresses, the engine version or export formats. FModel's folders are only read.
+- The key address is a constant (`EndpointSettings.Default`); an address in the settings file is asked only when that one gives no answer.
+- Environment variable `RESONANCE_STUDIO_DATA`: one other folder for the settings and all caches below, for a portable copy or a test.
+- `%LOCALAPPDATA%\ResonanceToolkitStudio\WuwaSettings.json`: one settings file for the WuWa windows (`ViewModels\WuwaSettings.cs`).
+- `%LOCALAPPDATA%\ResonanceToolkitStudio\WuwaCatalog\`: the character catalog and icons. The key covers the game version, asset language, archive names, sizes and times, and a `CodeVersion` constant in `WuwaCatalogCache.cs`. Bump that constant when the catalog rules change.
+- `%LOCALAPPDATA%\ResonanceToolkitStudio\WuwaWorldAssets\`: the scene catalog per game build, the previous build's catalog (for "new in this version"), and favourites.
+- `%LOCALAPPDATA%\ResonanceToolkitStudio\WuwaSelfTest\`: self-test reports.
 - `<map data folder>\.panel_cache\`: slim world indexes and map pictures for the Map export mode.
 
 ## Setup defaults
