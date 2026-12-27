@@ -326,7 +326,7 @@ public partial class WuwaStudio
         }
         if (_mode >= 0 && _views[_mode] != null)
         {
-            if (Keyboard.FocusedElement is DependencyObject f && _views[_mode].IsAncestorOf(f)) _focus[_mode] = (IInputElement)f;
+            if (Keyboard.FocusedElement is Visual f && _views[_mode].IsAncestorOf(f)) _focus[_mode] = (IInputElement)f;
             _views[_mode].Visibility = Visibility.Collapsed;
             // what a hidden mode holds is let go: the map's read-ahead indexes, the pickers' off-screen tile pictures
             long before = Environment.WorkingSet;
