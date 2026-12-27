@@ -239,10 +239,12 @@ if (keysFromStudio)
 var pakDirs = (Environment.GetEnvironmentVariable("WUWA_PAKS")?.Split(';', StringSplitOptions.RemoveEmptyEntries)
     ?? (cfg["paks"] is JArray pa ? pa.Select(x => (string)x).ToArray() : cfg["paks"] != null ? new[] { (string)cfg["paks"] } : Array.Empty<string>())).ToArray();
 string paks = pakDirs.FirstOrDefault();
-// add the sibling HD folder when the config lists only Paks (most character/prop textures live only in HD)
-if (paks != null && Directory.Exists(Path.Combine(paks, "..", "HD")) &&
-    !pakDirs.Any(d => Path.GetFileName(Path.TrimEndingDirectorySeparator(d)).Equals("HD", StringComparison.OrdinalIgnoreCase)))
-    pakDirs = pakDirs.Append(Path.GetFullPath(Path.Combine(paks, "..", "HD"))).ToArray();
+// add the sibling HD / UHD folder (the game's texture quality option) when the config lists only Paks (most character/prop textures
+// live only there)
+foreach (string quality in new[] { "HD", "UHD" })
+    if (paks != null && Directory.Exists(Path.Combine(paks, "..", quality)) &&
+        !pakDirs.Any(d => Path.GetFileName(Path.TrimEndingDirectorySeparator(d)).Equals(quality, StringComparison.OrdinalIgnoreCase)))
+        pakDirs = pakDirs.Append(Path.GetFullPath(Path.Combine(paks, "..", quality))).ToArray();
 // and the option packs the launcher downloads into Client\Saved\Resources\<version>\<pack> (maps, languages: 46 GB in 3.8,
 // one folder per pack)
 if (paks != null && Directory.Exists(Path.Combine(paks, "..", "..", "Saved", "Resources")) &&
