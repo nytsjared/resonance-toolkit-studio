@@ -52,6 +52,8 @@
     <Resource Include="Resources\Studio.ico" />
     <!-- the add-on's list of shared files, for a user who has not installed the add-on yet -->
     <Content Include="Resources\shader_assets.json" Link="Data\shader_assets.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the launcher for Linux goes beside the program, so it is in every build and download -->
+    <Content Include="Linux\resonance-studio.sh" Link="resonance-studio.sh" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

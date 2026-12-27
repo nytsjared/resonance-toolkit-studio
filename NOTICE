@@ -16,6 +16,7 @@ This software includes material developed by the following third-party libraries
 - CommunityToolkit.HighPerformance (https://github.com/CommunityToolkit/dotnet) - Copyright (c) .NET Foundation and Contributors. MIT License.
 - CUE4Parse (https://github.com/FabianFG/CUE4Parse) - Copyright 2023 CUE4Parse Contributors. Apache License 2.0. The copy used here is changed. The libraries it includes are listed in its own NOTICE file (CUE4Parse/NOTICE in the source, licences/CUE4Parse-NOTICE.txt in the download).
 - Detex (https://github.com/hglm/detex) - Copyright (c) 2015 Harm Hanemaaijer. ISC License. It is inside CUE4Parse-Conversion.dll.
+- Fluent UI System Icons (https://github.com/microsoft/fluentui-system-icons) - Copyright (c) 2020 Microsoft Corporation. MIT License. 16 of them, as a font, are inside resonance-studio.sh.
 - FixedMathSharp - Copyright (c) 2024-present David Oravsky (mrdav30). MIT License.
 - Fmod5Sharp (https://github.com/SamboyCoding/Fmod5Sharp) - Sam Byass. MIT License.
 - GenericReader, OffiUtils, Oodle.NET, OodleSharp, Zlib-ng.NET - Copyright (c) 2025-2026 NotOfficer. MIT License.
