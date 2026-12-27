@@ -25,6 +25,8 @@ You need Windows 10 or 11 (64-bit), the [.NET 10 Desktop Runtime](https://dotnet
 2. Start `ResonanceToolkitStudio.exe`. It finds the game from Steam, the Kuro launcher or Epic by itself; otherwise choose the game folder.
 3. Follow **First steps** on the start page. They take you from the game to your first model in Blender.
 
+**On Linux:** unzip it the same way and run `bash resonance-studio.sh` in that folder. See [Linux](GUIDE.md#linux).
+
 **Coming from version 4.4.4?** Don't unzip it over the old folder. The new Studio takes over your game folder, exports folder, lists and favourites on its first start. See [Coming from version 4.4.4](GUIDE.md#coming-from-version-444).
 
 **Updates:** the Studio looks for a new version once a day and shows it at the top. It downloads and installs one only when you press the button.

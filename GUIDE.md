@@ -19,12 +19,13 @@ The Studio takes characters, objects and map areas out of your own copy of Wuthe
 11. [Updates of the Studio](#updates-of-the-studio)
 12. [After a game update](#after-a-game-update)
 13. [Troubleshooting](#troubleshooting)
+14. [Linux](#linux)
 
 ## Before you start
 
 You need:
 
-- **Windows 10 or 11** with the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+- **Windows 10 or 11** with the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0). On Linux, see [Linux](#linux).
 - **Wuthering Waves installed** from Steam, the Kuro launcher or Epic. The Studio only reads the game's files. It never changes them.
 - **An internet connection for the first start.** The Studio then gets the keys of the game files and a small library it needs to open them.
 - **The Resonance Toolkit add-on** in Blender, to use what you export.
@@ -208,3 +209,21 @@ If **Check now** reports problems, the Studio may need an update for the new gam
 **Found a bug?** Please report it [here](https://github.com/nytsjared/resonance-toolkit-studio/issues). Say what you exported and which options were ticked, and add the lines from **Log**.
 
 This is a fan project and is not made by or affiliated with Kuro Games or the FModel team. It contains no game files.
+
+## Linux
+
+The Studio runs on Linux through Proton. `resonance-studio.sh`, beside `ResonanceToolkitStudio.exe`, sets everything up. Open a terminal in the Studio's folder and run:
+
+```
+bash resonance-studio.sh
+```
+
+You need a 64-bit PC, bash, Python 3.10 or newer, and your graphics drivers. Nothing is installed on the system. The first start downloads the .NET Desktop Runtime, and umu-launcher and GE-Proton when they are missing. The Studio's own Wine prefix and .NET are in `~/.local/share/resonance-studio`; umu-launcher keeps its runtime in `~/.local/share/umu` and puts GE-Proton with Steam's other compatibility tools. The game's prefix and files are not changed.
+
+The game is found in your Steam libraries. If it is somewhere else, choose its folder in the Studio, or name it at the start: `WUWA_DIR="/path/to/Wuthering Waves" bash resonance-studio.sh`.
+
+Good to know:
+
+- **Delete exported** cannot use the Recycle Bin. Wine asks first, then the files are deleted for good.
+- **Updates:** installing one from inside the Studio has not been tested on Linux. Unzipping the new version yourself is the safe way.
+- To start over, delete `~/.local/share/resonance-studio`. Your exports are not in there, unless you chose a folder inside it.

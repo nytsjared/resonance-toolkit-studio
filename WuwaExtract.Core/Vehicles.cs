@@ -82,14 +82,14 @@ public static class Vehicles
             if (!prov.TryGetGameFile("Client/Content/Aki/ConfigDB/db_Mecha.db", out _)) return;   // before 4.0
             var models = Weapons.Table(prov, "db_Mecha.db", "mechamodel", "Id");
             var presets = Weapons.Table(prov, "db_Mecha.db", "mechapreset", "Id");
-            // MechaModel: 1 Name, 3 the avatar picture, 8 ModelId
+            // MechaModel: 1 Name, 3 the avatar picture, 7 ModelId
             static List<string> Keys(Weapons.Fb r) => Enumerable.Range(1, 3).Select(i => { try { return r.Str(i); } catch (Exception) { return null; } }).Where(k => k != null && k.StartsWith("MechaColor_", StringComparison.Ordinal)).ToList();
             var keys = models.Select(m => m.row.Str(1)).Concat(presets.SelectMany(p => Keys(p.row))).Where(k => !string.IsNullOrEmpty(k)).Distinct().ToList();
             var text = Roles.Names(prov, language, keys);
-            var pre = Roles.Preload(prov, models.Select(m => m.row.Int(8)).ToHashSet());
+            var pre = Roles.Preload(prov, models.Select(m => m.row.Int(7)).ToHashSet());
             foreach (var (id, r) in models)
             {
-                string bp = Roles.BlueprintOf(pre.GetValueOrDefault(r.Int(8)));
+                string bp = Roles.BlueprintOf(pre.GetValueOrDefault(r.Int(7)));
                 if (bp == null || text.GetValueOrDefault(r.Str(1) ?? "") is not { Length: > 0 } name) continue;
                 string icon = r.Str(3);
                 result[bp] = new Bike(id, name, bp, string.IsNullOrEmpty(icon) ? null : Rules.Normalize(icon, out _), 0, null,

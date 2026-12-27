@@ -76,7 +76,7 @@ public static class MechDiy
         var models = Weapons.Table(prov, Db, "mechamodel", "Id");
         if (models.Count == 0) return null;
         var row = models[0].row;
-        string bp = Roles.BlueprintOf(Roles.Preload(prov, new HashSet<int> { row.Int(8) }).GetValueOrDefault(row.Int(8)));
+        string bp = Roles.BlueprintOf(Roles.Preload(prov, new HashSet<int> { row.Int(7) }).GetValueOrDefault(row.Int(7)));
         if (bp == null) return null;
         string folder = bp.Substring(0, bp.LastIndexOf('/')), body = folder + "/Model/" + Leaf(folder);
         var exports = Roles.ComponentExports(prov.LoadPackage(bp + ".uasset"));
@@ -87,7 +87,7 @@ public static class MechDiy
                         && carried.All(a => a.Component != (string)p["InternalVariableName"])).ToList();
         var meshes = prov.Files.Keys.Where(k => k.StartsWith(Root, StringComparison.OrdinalIgnoreCase) && k.Contains("/Model/", StringComparison.OrdinalIgnoreCase)
                                                 && k.EndsWith(".uasset", StringComparison.OrdinalIgnoreCase)).Select(k => k.Substring(0, k.Length - 7)).ToList();
-        var defaults = row.Tables(13).ToDictionary(t => t.Int(0), t => t.Int(1));
+        var defaults = row.Tables(12).ToDictionary(t => t.Int(0), t => t.Int(1));
         var rows = Weapons.Table(prov, Db, "mechapart", "Id").OrderBy(x => x.key).ToList();
         var parts = new List<Part>();
         var weaponCarrier = new Dictionary<int, Attachment>();   // part type -> the component of its default mesh
@@ -176,12 +176,12 @@ public static class MechDiy
         }
         JArray SlotRows(PartMesh p) => new(p.Slots.Select((n, i) => new JObject { ["index"] = i, ["slot"] = n, ["material"] = i < p.Materials.Count ? p.Materials[i] : null }));
         var hex = colors.ToDictionary(c => (int)c.key, c => c.row.Str(5));
-        var defaults = models.ToDictionary(m => (int)m.key, m => m.row.Tables(13).ToDictionary(t => t.Int(0), t => t.Int(1)));
+        var defaults = models.ToDictionary(m => (int)m.key, m => m.row.Tables(12).ToDictionary(t => t.Int(0), t => t.Int(1)));
 
         var mechRows = new JArray(models.Select(m =>
         {
             var o = Named(m.key, m.row.Str(1));
-            o["model_id"] = m.row.Int(8);
+            o["model_id"] = m.row.Int(7);
             o["blueprint"] = model.Blueprint; o["body_mesh"] = model.Body;
             o["icons"] = Icons(("avatar", m.row.Str(3)), ("title", m.row.Str(2)));
             o["default_parts"] = new JObject(defaults[(int)m.key].Select(d => new JProperty(d.Key.ToString(), d.Value)));
